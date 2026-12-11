@@ -86,7 +86,7 @@ export function AssignmentsPageClient() {
     <>
       {!showForm ? (
         <>
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between sm:items-center mb-4">
             {/* Tab Navigation */}
             <div className="flex gap-2 border-b border-slate-200 dark:border-slate-700">
               <button

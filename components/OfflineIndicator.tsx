@@ -66,7 +66,7 @@ export function OfflineIndicator() {
     <div className="fixed bottom-0 left-0 right-0 z-50 md:left-auto md:right-4 md:bottom-4 md:w-80">
       <div
         className={`
-          p-3 sm:p-4 shadow-lg rounded-t-lg md:rounded-xl border-t md:border
+          p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))] md:pb-4 shadow-lg rounded-t-lg md:rounded-xl border-t md:border
           ${
             isOffline
               ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'

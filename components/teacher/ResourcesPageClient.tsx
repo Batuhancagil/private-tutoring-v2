@@ -245,8 +245,8 @@ export function ResourcesPageClient() {
         />
       ) : (
         <>
-          <div className="flex justify-between items-center mb-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="flex gap-2">
                 <Button
                   variant={scope === 'all' ? 'primary' : 'outline'}

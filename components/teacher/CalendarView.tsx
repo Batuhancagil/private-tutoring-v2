@@ -540,7 +540,7 @@ export function CalendarView({
           <span className="text-sm font-medium hidden sm:inline">View:</span>
           <button
             onClick={() => onViewTypeChange?.('monthly')}
-            className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
+            className={`min-h-9 px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'monthly'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -550,7 +550,7 @@ export function CalendarView({
           </button>
           <button
             onClick={() => onViewTypeChange?.('weekly')}
-            className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
+            className={`min-h-9 px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'weekly'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -560,7 +560,7 @@ export function CalendarView({
           </button>
           <button
             onClick={() => onViewTypeChange?.('daily')}
-            className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
+            className={`min-h-9 px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'daily'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -573,14 +573,14 @@ export function CalendarView({
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-end">
           <button
             onClick={handlePrev}
-            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-h-[32px] min-w-[32px]"
+            className="min-h-9 px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-w-9"
             aria-label="Previous"
           >
             ←
           </button>
           <button
             onClick={handleToday}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
+            className="min-h-9 px-2 sm:px-3 py-1 text-xs sm:text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Today
           </button>
@@ -589,7 +589,7 @@ export function CalendarView({
           </span>
           <button
             onClick={handleNext}
-            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-h-[32px] min-w-[32px]"
+            className="min-h-9 px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-w-9"
             aria-label="Next"
           >
             →
