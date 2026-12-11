@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ProgressIndicator } from './ProgressIndicator';
 import { getProgressColorClasses } from '@/lib/progress-helpers';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface TopicProgress {
   topicId: string;
@@ -125,7 +127,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading progress table...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading progress table...</div>
         </CardContent>
       </Card>
     );
@@ -159,13 +161,14 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
         {/* Filters */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label className="text-sm font-medium text-foreground/80">
               Lesson:
             </label>
-            <select
+            <NativeSelect
               value={lessonFilter}
               onChange={(e) => setLessonFilter(e.target.value)}
-              className="px-3 py-1 border rounded-md text-sm"
+              containerClassName="w-auto"
+              className="h-9"
             >
               <option value="all">All Lessons</option>
               {data.map((lesson) => (
@@ -173,81 +176,83 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                   {lesson.lessonName}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label className="text-sm font-medium text-foreground/80">
               Status:
             </label>
-            <select
+            <NativeSelect
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="px-3 py-1 border rounded-md text-sm"
+              containerClassName="w-auto"
+              className="h-9"
             >
               <option value="all">All</option>
               <option value="green">On Track</option>
               <option value="yellow">Needs Attention</option>
               <option value="red">Struggling</option>
-            </select>
+            </NativeSelect>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label className="text-sm font-medium text-foreground/80">
               Sort by:
             </label>
-            <select
+            <NativeSelect
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-3 py-1 border rounded-md text-sm"
+              containerClassName="w-auto"
+              className="h-9"
             >
               <option value="lesson">Lesson</option>
               <option value="topic">Topic</option>
               <option value="accuracy">Accuracy</option>
-            </select>
+            </NativeSelect>
           </div>
         </div>
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
                   Lesson
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Topic
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Status
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Accuracy
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Questions
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Breakdown
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Last Updated
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {tableRows.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                <TableRow>
+                  <TableCell colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                     No progress data found
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ) : (
                 tableRows.map((row) => {
                   const colorClasses = getProgressColorClasses(row.color);
                   return (
-                    <tr
+                    <TableRow
                       key={`${row.lessonId}-${row.topicId}`}
-                      className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
+                      className={`border-b border-border hover:bg-muted/50 ${
                         row.color === 'red'
                           ? 'bg-red-50/50 dark:bg-red-900/10'
                           : row.color === 'yellow'
@@ -255,41 +260,41 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                           : ''
                       }`}
                     >
-                      <td className="px-4 py-3 text-sm text-slate-900 dark:text-white">
+                      <TableCell>
                         {row.lessonName}
-                      </td>
-                      <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
+                      </TableCell>
+                      <TableCell>
                         {row.topicName}
-                      </td>
-                      <td className="px-4 py-3">
+                      </TableCell>
+                      <TableCell>
                         <ProgressIndicator
                           accuracy={row.accuracy}
                           threshold={threshold}
                           showLabel={false}
                           size="sm"
                         />
-                      </td>
-                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                      </TableCell>
+                      <TableCell>
                         {row.accuracy !== null ? `${row.accuracy.toFixed(1)}%` : 'N/A'}
-                      </td>
-                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                      </TableCell>
+                      <TableCell>
                         {row.totalQuestions.toLocaleString()}
-                      </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-500">
+                      </TableCell>
+                      <TableCell>
                         R:{row.rightCount} W:{row.wrongCount} E:{row.emptyCount}
                         {row.bonusCount > 0 && ` B:${row.bonusCount}`}
-                      </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-500">
+                      </TableCell>
+                      <TableCell>
                         {row.lastUpdated
                           ? new Date(row.lastUpdated).toLocaleDateString()
                           : 'Never'}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </CardContent>
     </Card>

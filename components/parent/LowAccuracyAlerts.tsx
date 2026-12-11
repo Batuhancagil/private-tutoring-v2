@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
 interface Alert {
   id: string;
@@ -71,7 +71,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading alerts...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading alerts...</div>
         </CardContent>
       </Card>
     );
@@ -97,7 +97,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
           <CardTitle>Low Accuracy Alerts</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">
+          <div className="text-center py-8 text-muted-foreground">
             <p className="mb-2">No active alerts.</p>
             <p className="text-sm">Your children are performing well!</p>
           </div>
@@ -127,7 +127,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
         <div className="space-y-6">
           {childrenWithAlerts.map((childData) => (
             <div key={childData.child.id} className="space-y-3">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground">
                 {childData.child.username}
               </h3>
               <div className="space-y-2">

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { ConfirmDialog } from '@/components/ui/Dialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface Parent {
   id: string;
@@ -95,7 +95,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-4 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-4 text-center text-muted-foreground">
             Loading parents...
           </div>
         </CardContent>
@@ -123,7 +123,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
           <CardTitle>Assigned Parents</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="py-4 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-4 text-center text-muted-foreground">
             <p>No parents assigned to this student.</p>
           </div>
         </CardContent>
@@ -142,18 +142,18 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
             {parents.map((parent) => (
               <div
                 key={parent.id}
-                className="flex items-center justify-between p-3 border border-slate-200 dark:border-slate-700 rounded-xl"
+                className="flex items-center justify-between p-3 border border-border rounded-xl"
               >
                 <div>
-                  <p className="font-medium text-slate-900 dark:text-white">
+                  <p className="font-medium text-foreground">
                     {parent.username}
                   </p>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     Added {formatDate(parent.createdAt)}
                   </p>
                 </div>
                 <Button
-                  variant="danger"
+                  variant="destructive"
                   size="sm"
                   onClick={() =>
                     setDeleteConfirm({ open: true, parent })
@@ -179,7 +179,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
         message={`Are you sure you want to remove ${deleteConfirm.parent?.username} from this student?`}
         confirmText="Remove"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

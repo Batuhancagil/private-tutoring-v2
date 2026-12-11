@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ResourceHierarchy } from './ResourceHierarchy';
 import { LessonForm } from './LessonForm';
 import { TopicForm } from './TopicForm';
 import { ResourceForm } from './ResourceForm';
-import { ConfirmDialog } from '@/components/ui/Dialog';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface Lesson {
   id: string;
@@ -198,7 +198,7 @@ export function ResourcesPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             Loading resources...
           </div>
         </CardContent>
@@ -245,34 +245,34 @@ export function ResourcesPageClient() {
         />
       ) : (
         <>
-          <div className="flex justify-between items-center mb-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="flex gap-2">
                 <Button
-                  variant={scope === 'all' ? 'primary' : 'outline'}
+                  variant={scope === 'all' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setScope('all')}
                 >
                   All
                 </Button>
                 <Button
-                  variant={scope === 'global' ? 'primary' : 'outline'}
+                  variant={scope === 'global' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setScope('global')}
                 >
                   Global
                 </Button>
                 <Button
-                  variant={scope === 'custom' ? 'primary' : 'outline'}
+                  variant={scope === 'custom' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setScope('custom')}
                 >
                   Custom
                 </Button>
               </div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">
+              <div className="text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
-                  <span className="px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded">
+                  <span className="px-2 py-0.5 text-xs font-medium bg-accent text-accent-foreground rounded">
                     Global
                   </span>
                   <span>= Pre-built resources</span>
@@ -327,7 +327,7 @@ export function ResourcesPageClient() {
         } This action cannot be undone.`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

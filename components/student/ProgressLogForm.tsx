@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import { Button } from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
 import { useOnlineStatus } from '@/lib/hooks/useOnlineStatus';
 import { saveOfflineLog } from '@/lib/offline-storage';
 import { syncPendingLogs } from '@/lib/sync-manager';
@@ -316,10 +316,10 @@ export function ProgressLogForm() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4 animate-pulse">
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
-            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
+            <div className="h-12 bg-muted rounded-md"></div>
+            <div className="h-12 bg-muted rounded-md"></div>
+            <div className="h-12 bg-muted rounded-md"></div>
+            <div className="h-12 bg-muted rounded-md"></div>
           </div>
         </CardContent>
       </Card>
@@ -333,7 +333,7 @@ export function ProgressLogForm() {
           <CardTitle>Log Progress</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             No assignment available for today. Check back later!
           </p>
         </CardContent>
@@ -363,11 +363,14 @@ export function ProgressLogForm() {
                 onChange={handleDateChange}
                 max={getMaxDate()}
                 min={getMinDate()}
-                error={validationErrors.date}
+                aria-invalid={validationErrors.date ? true : undefined}
                 className="h-12 text-lg"
               />
+              {validationErrors.date && (
+                <p className="mt-1 text-sm text-destructive" role="alert">{validationErrors.date}</p>
+              )}
               {selectedDate !== getTodayDateString() && (
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Logging for a past date
                 </p>
               )}
@@ -375,10 +378,10 @@ export function ProgressLogForm() {
 
           {assignment && (
             <div>
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <p className="text-sm font-medium text-foreground/80">
                 Topic: {assignment.topic}
               </p>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Daily Target: {assignment.questionTarget} questions
               </p>
             </div>
@@ -398,9 +401,12 @@ export function ProgressLogForm() {
               min="0"
               value={formData.rightCount}
               onChange={(e) => handleInputChange('rightCount', e.target.value)}
-              error={validationErrors.rightCount}
+              aria-invalid={validationErrors.rightCount ? true : undefined}
               className="h-12 text-lg"
             />
+            {validationErrors.rightCount && (
+              <p className="mt-1 text-sm text-destructive" role="alert">{validationErrors.rightCount}</p>
+            )}
           </div>
 
           <div>
@@ -414,9 +420,12 @@ export function ProgressLogForm() {
               min="0"
               value={formData.wrongCount}
               onChange={(e) => handleInputChange('wrongCount', e.target.value)}
-              error={validationErrors.wrongCount}
+              aria-invalid={validationErrors.wrongCount ? true : undefined}
               className="h-12 text-lg"
             />
+            {validationErrors.wrongCount && (
+              <p className="mt-1 text-sm text-destructive" role="alert">{validationErrors.wrongCount}</p>
+            )}
           </div>
 
           <div>
@@ -430,9 +439,12 @@ export function ProgressLogForm() {
               min="0"
               value={formData.emptyCount}
               onChange={(e) => handleInputChange('emptyCount', e.target.value)}
-              error={validationErrors.emptyCount}
+              aria-invalid={validationErrors.emptyCount ? true : undefined}
               className="h-12 text-lg"
             />
+            {validationErrors.emptyCount && (
+              <p className="mt-1 text-sm text-destructive" role="alert">{validationErrors.emptyCount}</p>
+            )}
           </div>
 
           <div className="border-l-4 border-green-600 dark:border-green-500 pl-4 bg-green-50 dark:bg-green-900/10 py-3 rounded-r-md">
@@ -449,14 +461,17 @@ export function ProgressLogForm() {
               min="0"
               value={formData.bonusCount}
               onChange={(e) => handleInputChange('bonusCount', e.target.value)}
-              error={validationErrors.bonusCount}
+              aria-invalid={validationErrors.bonusCount ? true : undefined}
               className="h-12 text-lg border-green-300 dark:border-green-700 focus:ring-green-500"
             />
+            {validationErrors.bonusCount && (
+              <p className="mt-1 text-sm text-destructive" role="alert">{validationErrors.bonusCount}</p>
+            )}
           </div>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
+          <div className="pt-2 border-t border-border space-y-2">
             <div className="flex justify-between items-center">
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-sm text-foreground/80">
                 Assigned: <span className="font-semibold">{totalQuestions - formData.bonusCount}</span>
               </p>
               {formData.bonusCount > 0 && (
@@ -465,7 +480,7 @@ export function ProgressLogForm() {
                 </p>
               )}
             </div>
-            <p className="text-base font-semibold text-slate-900 dark:text-white">
+            <p className="text-base font-semibold text-foreground">
               Total: <span className="text-lg">{totalQuestions}</span> questions
             </p>
             {validationErrors.total && (

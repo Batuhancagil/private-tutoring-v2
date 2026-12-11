@@ -13,7 +13,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { DateRange } from './DateRangeSelector';
 
 interface ProgressDataPoint {
@@ -154,7 +154,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-slate-500">Loading graphs...</div>
+          <div className="text-center py-12 text-muted-foreground">Loading graphs...</div>
         </CardContent>
       </Card>
     );
@@ -167,7 +167,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
           <CardTitle>Progress Graphs</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-12 text-slate-500">
+          <div className="text-center py-12 text-muted-foreground">
             <p className="mb-2">No progress data available for the selected date range.</p>
             <p className="text-sm">Try selecting a different date range or wait for progress data to be logged.</p>
           </div>
@@ -189,12 +189,12 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
     if (value === null) return null;
     
     const isPositive = value > 0;
-    const color = trend === 'improving' ? 'text-green-600' : trend === 'declining' ? 'text-red-600' : 'text-slate-600';
+    const color = trend === 'improving' ? 'text-green-600' : trend === 'declining' ? 'text-red-600' : 'text-muted-foreground';
     const arrow = trend === 'improving' ? '↑' : trend === 'declining' ? '↓' : '→';
     
     return (
       <div className="flex items-center gap-2">
-        <span className="text-sm text-slate-600 dark:text-slate-400">{label}:</span>
+        <span className="text-sm text-muted-foreground">{label}:</span>
         <span className={`text-sm font-semibold ${color}`}>
           {arrow} {Math.abs(value).toFixed(1)}%
         </span>
@@ -224,11 +224,11 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
                   trend={trendAnalysis.overallTrend} 
                 />
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-slate-600 dark:text-slate-400">Overall Trend:</span>
+                  <span className="text-sm text-muted-foreground">Overall Trend:</span>
                   <span className={`text-sm font-semibold ${
                     trendAnalysis.overallTrend === 'improving' ? 'text-green-600' :
                     trendAnalysis.overallTrend === 'declining' ? 'text-red-600' :
-                    'text-slate-600'
+                    'text-muted-foreground'
                   }`}>
                     {trendAnalysis.overallTrend === 'improving' ? '↑ Improving' :
                      trendAnalysis.overallTrend === 'declining' ? '↓ Declining' :

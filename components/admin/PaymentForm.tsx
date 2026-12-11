@@ -1,10 +1,13 @@
 'use client';
 
 import { useState, FormEvent, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Textarea } from '@/components/ui/textarea';
+import { Alert } from '@/components/ui/alert';
 
 interface Payment {
   id?: string;
@@ -134,21 +137,20 @@ export function PaymentForm({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-200">
+            <Alert variant="destructive">
               {error}
-            </div>
+            </Alert>
           )}
 
           <div>
             <Label htmlFor="subscriptionId" required>
               Subscription
             </Label>
-            <select
+            <NativeSelect
               id="subscriptionId"
               value={subscriptionId}
               onChange={(e) => setSubscriptionId(e.target.value)}
               disabled={loading || loadingSubscriptions || !!initialSubscriptionId}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               required
             >
               <option value="">Select a subscription</option>
@@ -157,7 +159,7 @@ export function PaymentForm({
                   {sub.teacher.username} ({new Date(sub.startDate).toLocaleDateString()} - {new Date(sub.endDate).toLocaleDateString()})
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
 
           <div>
@@ -196,13 +198,12 @@ export function PaymentForm({
             <Label htmlFor="notes">
               Notes (Optional)
             </Label>
-            <textarea
+            <Textarea
               id="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               disabled={loading}
               rows={3}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
             />
           </div>
 

@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, FormEvent, useEffect, useMemo } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface User {
   id: string;
@@ -262,7 +263,7 @@ export function AssignmentForm({
     return (
       <Card>
         <CardContent className="p-6">
-          <p className="text-slate-600 dark:text-slate-400">Loading form data...</p>
+          <p className="text-muted-foreground">Loading form data...</p>
         </CardContent>
       </Card>
     );
@@ -292,8 +293,8 @@ export function AssignmentForm({
 
           {/* Exam mode restriction notice */}
           {isEditMode && examMode && (
-            <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
-              <p className="text-sm text-blue-800 dark:text-blue-200">
+            <div className="p-3 bg-accent border border-primary/20 rounded-md">
+              <p className="text-sm text-accent-foreground">
                 🔒 Exam Mode: Date modifications are disabled for exam mode assignments. You can still modify question counts and daily targets.
               </p>
             </div>
@@ -301,11 +302,10 @@ export function AssignmentForm({
 
           <div>
             <Label htmlFor="studentId">Student *</Label>
-            <select
+            <NativeSelect
               id="studentId"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               required
               disabled={isEditMode}
             >
@@ -315,16 +315,15 @@ export function AssignmentForm({
                   {student.username}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
 
           <div>
             <Label htmlFor="topicId">Topic *</Label>
-            <select
+            <NativeSelect
               id="topicId"
               value={topicId}
               onChange={(e) => setTopicId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               required
             >
               <option value="">Select a topic</option>
@@ -333,16 +332,15 @@ export function AssignmentForm({
                   {topic.name} {topic.lesson.teacherId === null ? '(Global)' : ''}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
 
           <div>
             <Label htmlFor="resourceId">Resource (Optional)</Label>
-            <select
+            <NativeSelect
               id="resourceId"
               value={resourceId}
               onChange={(e) => setResourceId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               disabled={!topicId}
             >
               <option value="">No resource (optional)</option>
@@ -351,9 +349,9 @@ export function AssignmentForm({
                   {resource.name}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
             {!topicId && (
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Select a topic first to see available resources
               </p>
             )}
@@ -371,7 +369,7 @@ export function AssignmentForm({
               className={isEditMode && examMode ? 'opacity-50 cursor-not-allowed' : ''}
             />
             {isEditMode && examMode && (
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Start date cannot be modified for exam mode assignments
               </p>
             )}
@@ -401,7 +399,7 @@ export function AssignmentForm({
               placeholder="e.g., 100"
               required
             />
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-muted-foreground">
               End date will be calculated automatically based on question count and daily target
             </p>
           </div>
@@ -412,7 +410,7 @@ export function AssignmentForm({
               type="checkbox"
               checked={examMode}
               onChange={(e) => setExamMode(e.target.checked)}
-              className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded"
+              className="h-4 w-4 rounded border-input accent-primary"
             />
             <Label htmlFor="examMode" className="ml-2 mb-0">
               Exam Mode (Fixed deadlines)

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface Recipient {
   id: string;
@@ -130,7 +131,7 @@ export function RecipientSelector({
 
   if (loading) {
     return (
-      <div className="text-sm text-slate-500 dark:text-slate-400">
+      <div className="text-sm text-muted-foreground">
         Loading recipients...
       </div>
     );
@@ -146,7 +147,7 @@ export function RecipientSelector({
 
   if (recipients.length === 0) {
     return (
-      <div className="text-sm text-slate-500 dark:text-slate-400">
+      <div className="text-sm text-muted-foreground">
         {currentUserRole === 'TEACHER'
           ? 'No students or parents available'
           : currentUserRole === 'STUDENT'
@@ -158,15 +159,14 @@ export function RecipientSelector({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+      <label className="block text-sm font-medium text-foreground/80">
         {currentUserRole === 'TEACHER' ? 'Select Recipient' : currentUserRole === 'PARENT' ? 'Teacher' : 'Teacher'}
       </label>
       {currentUserRole === 'TEACHER' ? (
-        <select
+        <NativeSelect
           value={selectedRecipientId || ''}
           onChange={(e) => onSelectRecipient(e.target.value)}
           disabled={disabled}
-          className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">Select a recipient...</option>
           <optgroup label="Students">
@@ -185,30 +185,23 @@ export function RecipientSelector({
               ))}
             </optgroup>
           )}
-        </select>
+        </NativeSelect>
+      ) : recipients.length > 1 ? (
+        <NativeSelect
+          value={selectedRecipientId || ''}
+          onChange={(e) => onSelectRecipient(e.target.value)}
+          disabled={disabled}
+        >
+          <option value="">Select a teacher...</option>
+          {recipients.map((recipient) => (
+            <option key={recipient.id} value={recipient.id}>
+              {recipient.username}
+            </option>
+          ))}
+        </NativeSelect>
       ) : (
-        <div className="px-3 py-2 border rounded-md bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white">
-          {recipients.length > 0 ? (
-            recipients.length === 1 ? (
-              recipients[0].username
-            ) : (
-              <select
-                value={selectedRecipientId || ''}
-                onChange={(e) => onSelectRecipient(e.target.value)}
-                disabled={disabled}
-                className="w-full bg-transparent border-0 text-slate-900 dark:text-white"
-              >
-                <option value="">Select a teacher...</option>
-                {recipients.map((recipient) => (
-                  <option key={recipient.id} value={recipient.id}>
-                    {recipient.username}
-                  </option>
-                ))}
-              </select>
-            )
-          ) : (
-            'No teacher assigned'
-          )}
+        <div className="flex h-10 items-center rounded-lg border bg-muted/50 px-3 text-sm text-foreground">
+          {recipients.length === 1 ? recipients[0].username : 'No teacher assigned'}
         </div>
       )}
     </div>

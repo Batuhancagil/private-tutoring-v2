@@ -20,6 +20,14 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // The service worker must always be revalidated so updates roll out promptly
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+        ],
+      },
+      {
         // Apply security headers to all routes
         source: '/:path*',
         headers: [
@@ -62,6 +70,8 @@ const nextConfig = {
               "img-src 'self' data: https:",
               "font-src 'self' data:",
               "connect-src 'self'",
+              "worker-src 'self'",
+              "manifest-src 'self'",
               "frame-ancestors 'none'",
             ].join('; '),
           },

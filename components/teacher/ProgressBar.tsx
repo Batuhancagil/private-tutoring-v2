@@ -56,12 +56,12 @@ export function ProgressBar({
       {(label || showPercentage) && (
         <div className="flex justify-between items-center mb-1">
           {label && (
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <span className="text-sm font-medium text-foreground/80">
               {label}
             </span>
           )}
           {showPercentage && (
-            <span className="text-sm font-semibold text-slate-900 dark:text-white">
+            <span className="text-sm font-semibold text-foreground">
               {percentageText}
             </span>
           )}
@@ -69,7 +69,7 @@ export function ProgressBar({
       )}
 
       {/* Progress bar */}
-      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4 overflow-hidden">
+      <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
         <div
           className={`h-full ${colorClasses.bg} transition-all duration-500 ease-out rounded-full`}
           style={{ width: `${animatedValue}%` }}

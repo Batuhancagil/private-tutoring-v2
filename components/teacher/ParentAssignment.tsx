@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ParentForm } from './ParentForm';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Alert } from '@/components/ui/alert';
 
 interface Parent {
   id: string;
@@ -145,9 +147,9 @@ export function ParentAssignment({
         </CardHeader>
         <CardContent>
           {error && (
-            <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-200">
+            <Alert variant="destructive" className="mb-4">
               {error}
-            </div>
+            </Alert>
           )}
           <ParentForm
             onSuccess={handleParentCreated}
@@ -169,17 +171,17 @@ export function ParentAssignment({
         </CardHeader>
         <CardContent>
           {error && (
-            <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-200">
+            <Alert variant="destructive" className="mb-4">
               {error}
-            </div>
+            </Alert>
           )}
 
           {loading && availableParents.length === 0 ? (
-            <div className="py-4 text-center text-slate-600 dark:text-slate-400">
+            <div className="py-4 text-center text-muted-foreground">
               Loading parents...
             </div>
           ) : availableParents.length === 0 ? (
-            <div className="py-4 text-center text-slate-600 dark:text-slate-400">
+            <div className="py-4 text-center text-muted-foreground">
               <p className="mb-4">No parents available.</p>
               <Button onClick={() => {
                 setShowSelectForm(false);
@@ -194,12 +196,11 @@ export function ParentAssignment({
                 <Label htmlFor="parent" required>
                   Select Parent
                 </Label>
-                <select
+                <NativeSelect
                   id="parent"
                   value={selectedParentId}
                   onChange={(e) => setSelectedParentId(e.target.value)}
                   disabled={loading}
-                  className="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   required
                 >
                   <option value="">-- Select a parent --</option>
@@ -208,7 +209,7 @@ export function ParentAssignment({
                       {parent.username}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
