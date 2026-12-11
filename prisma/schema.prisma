@@ -22,24 +22,26 @@ model User {
   username  String   @unique
   password  String
   role      UserRole
-  teacherId String?  // For multi-tenant: links students/parents to teacher
+  teacherId String? // For multi-tenant: links students/parents to teacher
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   // Relations
-  teacher        User?   @relation("TeacherStudents", fields: [teacherId], references: [id])
-  students       User[]  @relation("TeacherStudents")
-  parentStudentsAsParent  ParentStudent[] @relation("ParentRelation")
-  parentStudentsAsStudent ParentStudent[] @relation("StudentRelation")
-  subscriptions  Subscription[]
-  assignments    Assignment[]
-  progressLogs   ProgressLog[]
-  messages       Message[] @relation("MessageSender")
-  receivedMessages Message[] @relation("MessageReceiver")
-  accuracyAlerts AccuracyAlert[]
-  teacherNotesAsTeacher TeacherNote[] @relation("TeacherNotes")
-  teacherNotesAsStudent TeacherNote[] @relation("StudentNotes")
-  preferences    UserPreference[]
+  teacher                 User?                @relation("TeacherStudents", fields: [teacherId], references: [id])
+  students                User[]               @relation("TeacherStudents")
+  parentStudentsAsParent  ParentStudent[]      @relation("ParentRelation")
+  parentStudentsAsStudent ParentStudent[]      @relation("StudentRelation")
+  subscriptions           Subscription[]
+  assignments             Assignment[]
+  progressLogs            ProgressLog[]
+  messages                Message[]            @relation("MessageSender")
+  receivedMessages        Message[]            @relation("MessageReceiver")
+  accuracyAlerts          AccuracyAlert[]
+  teacherNotesAsTeacher   TeacherNote[]        @relation("TeacherNotes")
+  teacherNotesAsStudent   TeacherNote[]        @relation("StudentNotes")
+  preferences             UserPreference[]
+  mockExams               MockExam[]           @relation("StudentMockExams")
+  assignmentTemplates     AssignmentTemplate[]
 
   @@index([teacherId])
   @@index([role])
@@ -62,11 +64,11 @@ model ParentStudent {
 model Lesson {
   id        String   @id @default(cuid())
   name      String
-  teacherId String?  // null = pre-built (global), non-null = teacher-specific
+  teacherId String? // null = pre-built (global), non-null = teacher-specific
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  topics Topic[]
+  topics         Topic[]
   accuracyAlerts AccuracyAlert[]
 
   @@index([teacherId])
@@ -79,22 +81,23 @@ model Topic {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  lesson      Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-  resources   Resource[]
-  assignments Assignment[]
+  lesson         Lesson                   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  resources      Resource[]
+  assignments    Assignment[]
   accuracyAlerts AccuracyAlert[]
+  templateItems  AssignmentTemplateItem[]
 
   @@index([lessonId])
 }
 
 model Resource {
-  id           String   @id @default(cuid())
-  name         String
-  description  String?
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
   questionCount Int?
-  topicId      String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  topicId       String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
 
@@ -102,20 +105,20 @@ model Resource {
 }
 
 model Assignment {
-  id           String    @id @default(cuid())
-  studentId    String
-  topicId      String
-  resourceId   String?
-  startDate    DateTime
-  endDate      DateTime
+  id            String   @id @default(cuid())
+  studentId     String
+  topicId       String
+  resourceId    String?
+  startDate     DateTime
+  endDate       DateTime
   questionCount Int
-  dailyTarget  Int       @default(100) // Questions per day
-  examMode     Boolean   @default(false)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  dailyTarget   Int      @default(100) // Questions per day
+  examMode      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  student User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  topic   Topic     @relation(fields: [topicId], references: [id])
+  student User          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  topic   Topic         @relation(fields: [topicId], references: [id])
   logs    ProgressLog[]
 
   @@index([studentId])
@@ -125,16 +128,16 @@ model Assignment {
 }
 
 model ProgressLog {
-  id           String    @id @default(cuid())
+  id           String   @id @default(cuid())
   studentId    String
   assignmentId String
-  date         DateTime  @db.Date
-  rightCount   Int       @default(0)
-  wrongCount   Int       @default(0)
-  emptyCount   Int       @default(0)
-  bonusCount   Int       @default(0)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  date         DateTime @db.Date
+  rightCount   Int      @default(0)
+  wrongCount   Int      @default(0)
+  emptyCount   Int      @default(0)
+  bonusCount   Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   student    User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
   assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
@@ -153,19 +156,19 @@ model Subscription {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  teacher User      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  teacher  User      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
   payments Payment[]
 
   @@index([endDate])
 }
 
 model Message {
-  id        String   @id @default(cuid())
-  senderId  String
+  id         String   @id @default(cuid())
+  senderId   String
   receiverId String
-  content   String
-  read      Boolean  @default(false)
-  createdAt DateTime @default(now())
+  content    String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
 
   sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
   receiver User @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
@@ -176,15 +179,15 @@ model Message {
 }
 
 model AccuracyAlert {
-  id        String   @id @default(cuid())
-  studentId String
-  topicId   String?
-  lessonId  String?
-  accuracy  Float
-  threshold Float    @default(70)
-  resolved  Boolean  @default(false)
+  id         String    @id @default(cuid())
+  studentId  String
+  topicId    String?
+  lessonId   String?
+  accuracy   Float
+  threshold  Float     @default(70)
+  resolved   Boolean   @default(false)
   resolvedAt DateTime?
-  createdAt DateTime @default(now())
+  createdAt  DateTime  @default(now())
 
   student User    @relation(fields: [studentId], references: [id], onDelete: Cascade)
   topic   Topic?  @relation(fields: [topicId], references: [id], onDelete: Cascade)
@@ -214,13 +217,13 @@ model TeacherNote {
 }
 
 model Payment {
-  id            String       @id @default(cuid())
+  id             String   @id @default(cuid())
   subscriptionId String
-  amount        Decimal      @db.Decimal(10, 2)
-  paymentDate   DateTime
-  notes         String?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
+  amount         Decimal  @db.Decimal(10, 2)
+  paymentDate    DateTime
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
 
@@ -243,3 +246,75 @@ model UserPreference {
   @@index([key])
 }
 
+enum MockExamType {
+  TYT
+  AYT
+  LGS
+  YDT
+  OTHER
+}
+
+/// A practice exam (deneme sınavı) taken by a student
+model MockExam {
+  id          String       @id @default(cuid())
+  studentId   String
+  createdById String // student or teacher who entered it
+  name        String
+  examType    MockExamType @default(TYT)
+  date        DateTime     @db.Date
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  student User             @relation("StudentMockExams", fields: [studentId], references: [id], onDelete: Cascade)
+  results MockExamResult[]
+
+  @@index([studentId, date])
+}
+
+/// Per-subject counts for a mock exam (net is computed, not stored)
+model MockExamResult {
+  id         String @id @default(cuid())
+  examId     String
+  subject    String
+  rightCount Int    @default(0)
+  wrongCount Int    @default(0)
+  emptyCount Int    @default(0)
+
+  exam MockExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, subject])
+  @@index([examId])
+}
+
+/// Reusable study plan a teacher can apply to one or more students
+model AssignmentTemplate {
+  id          String   @id @default(cuid())
+  teacherId   String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  teacher User                     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  items   AssignmentTemplateItem[]
+
+  @@index([teacherId])
+}
+
+model AssignmentTemplateItem {
+  id            String  @id @default(cuid())
+  templateId    String
+  topicId       String
+  resourceId    String?
+  questionCount Int
+  dailyTarget   Int     @default(100)
+  examMode      Boolean @default(false)
+  offsetDays    Int     @default(0) // start day relative to the plan start
+  order         Int     @default(0)
+
+  template AssignmentTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  topic    Topic              @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([templateId])
+}

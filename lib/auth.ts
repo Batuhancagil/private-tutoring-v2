@@ -138,3 +138,25 @@ export function validatePassword(password: string): {
   };
 }
 
+
+/**
+ * Generate a random password that passes validatePassword()
+ * (used for bulk-imported accounts; shown to the teacher once).
+ */
+export function generatePassword(length: number = 10): string {
+  const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const lower = 'abcdefghijkmnopqrstuvwxyz';
+  const digits = '23456789';
+  const all = upper + lower + digits;
+  const bytes = new Uint32Array(Math.max(length, 8));
+  crypto.getRandomValues(bytes);
+  const pick = (set: string, n: number) => set[n % set.length];
+  const chars = [pick(upper, bytes[0]), pick(lower, bytes[1]), pick(digits, bytes[2])];
+  for (let i = 3; i < bytes.length; i++) chars.push(pick(all, bytes[i]));
+  // Shuffle so the guaranteed classes are not always first
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = bytes[i] % (i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
+}
