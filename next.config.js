@@ -1,3 +1,6 @@
+// Sentry is optional: it is only wired in when a DSN is configured at build time.
+const sentryEnabled = Boolean(process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -13,6 +16,8 @@ const nextConfig = {
   },
   // Experimental features for performance
   experimental: {
+    // Needed on Next 14 for instrumentation.ts (optional Sentry monitoring)
+    instrumentationHook: true,
     // optimizeCss: true, // Disabled - requires critters package
   },
   // Note: secrets (DATABASE_URL, JWT_SECRET) are read from process.env at runtime
@@ -69,7 +74,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline'", // Tailwind CSS requires unsafe-inline
               "img-src 'self' data: https:",
               "font-src 'self' data:",
-              "connect-src 'self'",
+              sentryEnabled ? "connect-src 'self' https://*.sentry.io" : "connect-src 'self'",
               "worker-src 'self'",
               "manifest-src 'self'",
               "frame-ancestors 'none'",
@@ -81,5 +86,16 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+if (sentryEnabled) {
+  const { withSentryConfig } = require('@sentry/nextjs/config');
+  module.exports = withSentryConfig(nextConfig, {
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    silent: !process.env.CI,
+    sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+  });
+} else {
+  module.exports = nextConfig;
+}
 

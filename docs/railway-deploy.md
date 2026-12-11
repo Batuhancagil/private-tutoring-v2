@@ -205,6 +205,23 @@ Railway provides:
 
 Access via Railway dashboard → Your Service → Logs/Metrics
 
+### Error monitoring with Sentry (optional)
+
+Sentry is off unless a DSN is set. To turn it on, add these variables and redeploy
+(the client DSN is baked in at build time, so a rebuild is required):
+
+```
+SENTRY_DSN=https://<key>@<org>.ingest.sentry.io/<project>
+NEXT_PUBLIC_SENTRY_DSN=<same DSN>
+# optional
+SENTRY_ENVIRONMENT=production
+SENTRY_TRACES_SAMPLE_RATE=0.1
+# optional, uploads source maps for readable stack traces
+SENTRY_ORG=<org-slug>
+SENTRY_PROJECT=<project-slug>
+SENTRY_AUTH_TOKEN=<token>
+```
+
 ## Next Steps After Deployment
 
 1. ✅ Database is set up and connected

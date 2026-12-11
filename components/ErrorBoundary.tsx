@@ -45,6 +45,15 @@ export class ErrorBoundary extends Component<Props, State> {
       }
     );
 
+    // Report to Sentry when monitoring is configured (no-op otherwise)
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+      import('@sentry/nextjs')
+        .then((Sentry) =>
+          Sentry.captureException(error, { extra: { componentStack: errorInfo.componentStack } })
+        )
+        .catch(() => {});
+    }
+
     // Log component stack
     if (process.env.NODE_ENV !== 'production') {
       console.error('Error Boundary - Component Stack:', errorInfo.componentStack);
