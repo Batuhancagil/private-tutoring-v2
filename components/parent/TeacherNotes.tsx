@@ -55,12 +55,12 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch notes');
+          throw new Error(result.error || 'Notlar alınamadı');
         }
 
         setNotesData(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load notes');
+        setError(err instanceof Error ? err.message : 'Notlar yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -95,7 +95,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading notes...</div>
+          <div className="text-center py-8 text-muted-foreground">Notlar yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -105,7 +105,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -114,7 +114,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
   // Format date helper
   const formatDate = (date: Date | string) => {
     const d = typeof date === 'string' ? new Date(date) : date;
-    return d.toLocaleDateString('en-US', {
+    return d.toLocaleDateString('tr-TR', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -137,15 +137,15 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Teacher Notes</CardTitle>
+          <CardTitle>Öğretmen Notları</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
-            <p className="mb-2">No teacher notes available.</p>
+            <p className="mb-2">Öğretmen notu yok.</p>
             <p className="text-sm">
               {searchQuery
-                ? 'No notes match your search.'
-                : 'Notes will appear here when teachers add them.'}
+                ? 'Aramanızla eşleşen not yok.'
+                : 'Öğretmenler not eklediğinde burada görünecek.'}
             </p>
           </div>
         </CardContent>
@@ -157,12 +157,12 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     <Card>
       <CardHeader>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <CardTitle>Teacher Notes</CardTitle>
+          <CardTitle>Öğretmen Notları</CardTitle>
           <div className="flex flex-col sm:flex-row gap-2">
             {/* Search */}
             <Input
               type="text"
-              placeholder="Search notes..."
+              placeholder="Notlarda ara..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="sm:w-64"
@@ -177,7 +177,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                     : 'bg-muted text-foreground/80 hover:bg-muted'
                 }
               >
-                Newest
+                En yeni
               </Button>
               <Button
                 onClick={() => setSortOrder('oldest')}
@@ -187,7 +187,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                     : 'bg-muted text-foreground/80 hover:bg-muted'
                 }
               >
-                Oldest
+                En eski
               </Button>
             </div>
           </div>
@@ -214,7 +214,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                         <div className="text-xs text-muted-foreground">
                           {formatDate(note.createdAt)}
                           {note.updatedAt.getTime() !== note.createdAt.getTime() && (
-                            <span className="ml-2">(updated)</span>
+                            <span className="ml-2">(güncellendi)</span>
                           )}
                         </div>
                       </div>

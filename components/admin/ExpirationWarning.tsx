@@ -19,9 +19,9 @@ export function ExpirationWarning({ daysUntilExpiration, status }: ExpirationWar
   let message: string;
   if (status === 'expired') {
     const daysAgo = Math.abs(daysUntilExpiration);
-    message = `Expired ${daysAgo} day${daysAgo !== 1 ? 's' : ''} ago`;
+    message = `${daysAgo} gün önce sona erdi`;
   } else {
-    message = `${daysUntilExpiration} day${daysUntilExpiration !== 1 ? 's' : ''} remaining`;
+    message = `${daysUntilExpiration} gün kaldı`;
   }
 
   return (

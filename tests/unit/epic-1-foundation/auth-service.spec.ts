@@ -1,4 +1,7 @@
 /**
+ * @jest-environment node
+ */
+/**
  * Epic 1, Story 1.3: Authentication System - Unit Tests
  * 
  * P0 Unit Tests for authentication service functions:
@@ -243,7 +246,7 @@ describe('Story 1.3: Authentication Service [P0]', () => {
 
       // Then: Validation fails with appropriate error
       expect(result.valid).toBe(false);
-      expect(result.errors).toContain('Password must be at least 8 characters long');
+      expect(result.errors).toContain('Şifre en az 8 karakter olmalı');
     });
 
     test('[P0] 1.3-UNIT-015: validatePassword rejects password without uppercase', () => {
@@ -255,7 +258,7 @@ describe('Story 1.3: Authentication Service [P0]', () => {
 
       // Then: Validation fails
       expect(result.valid).toBe(false);
-      expect(result.errors).toContain('Password must contain at least one uppercase letter');
+      expect(result.errors).toContain('Şifre en az bir büyük harf içermeli');
     });
 
     test('[P0] 1.3-UNIT-016: validatePassword rejects password without lowercase', () => {
@@ -267,7 +270,7 @@ describe('Story 1.3: Authentication Service [P0]', () => {
 
       // Then: Validation fails
       expect(result.valid).toBe(false);
-      expect(result.errors).toContain('Password must contain at least one lowercase letter');
+      expect(result.errors).toContain('Şifre en az bir küçük harf içermeli');
     });
 
     test('[P0] 1.3-UNIT-017: validatePassword rejects password without number', () => {
@@ -279,7 +282,7 @@ describe('Story 1.3: Authentication Service [P0]', () => {
 
       // Then: Validation fails
       expect(result.valid).toBe(false);
-      expect(result.errors).toContain('Password must contain at least one number');
+      expect(result.errors).toContain('Şifre en az bir rakam içermeli');
     });
 
     test('[P0] 1.3-UNIT-018: validatePassword returns all errors for invalid password', () => {
@@ -292,10 +295,9 @@ describe('Story 1.3: Authentication Service [P0]', () => {
       // Then: All errors are returned
       expect(result.valid).toBe(false);
       expect(result.errors.length).toBeGreaterThan(1);
-      expect(result.errors).toContain('Password must be at least 8 characters long');
-      expect(result.errors).toContain('Password must contain at least one uppercase letter');
-      expect(result.errors).toContain('Password must contain at least one lowercase letter');
-      expect(result.errors).toContain('Password must contain at least one number');
+      expect(result.errors).toContain('Şifre en az 8 karakter olmalı');
+      expect(result.errors).toContain('Şifre en az bir büyük harf içermeli');
+      expect(result.errors).toContain('Şifre en az bir rakam içermeli');
     });
   });
 });

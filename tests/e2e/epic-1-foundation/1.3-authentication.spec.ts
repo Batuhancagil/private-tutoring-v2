@@ -170,7 +170,9 @@ test.describe('Story 1.3: Authentication System [P0]', () => {
       const cookies = await page.context().cookies();
       const authCookie = cookies.find(cookie => cookie.name === 'auth-token');
       // Cookie should be cleared (empty value or expired)
-      expect(authCookie?.value).toBe('') || expect(authCookie).toBeUndefined();
+      if (authCookie) {
+        expect(authCookie.value).toBe('');
+      }
     });
 
     test('[P0] 1.3-E2E-006: Login form validation works (empty fields)', async ({ page }) => {
@@ -226,7 +228,7 @@ test.describe('Story 1.3: Authentication System [P0]', () => {
       expect(body.user.role).toBe(user.role);
 
       // And: Auth token cookie is set
-      const cookies = response.headers()['set-cookie'] || [];
+      const cookies = (response.headers()['set-cookie'] || '').split('\n').filter(Boolean);
       const authCookie = cookies.find((cookie: string) => cookie.startsWith('auth-token='));
       expect(authCookie).toBeDefined();
     });
@@ -295,7 +297,7 @@ test.describe('Story 1.3: Authentication System [P0]', () => {
       expect(loginResponse.status()).toBe(200);
 
       // Extract auth token cookie
-      const cookies = loginResponse.headers()['set-cookie'] || [];
+      const cookies = (loginResponse.headers()['set-cookie'] || '').split('\n').filter(Boolean);
       const authCookie = cookies.find((cookie: string) => cookie.startsWith('auth-token='));
       expect(authCookie).toBeDefined();
 
@@ -314,7 +316,7 @@ test.describe('Story 1.3: Authentication System [P0]', () => {
       expect(body.success).toBe(true);
 
       // And: Auth token cookie is cleared (check set-cookie header)
-      const logoutCookies = logoutResponse.headers()['set-cookie'] || [];
+      const logoutCookies = (logoutResponse.headers()['set-cookie'] || '').split('\n').filter(Boolean);
       const clearedCookie = logoutCookies.find((cookie: string) => 
         cookie.startsWith('auth-token=') && (cookie.includes('Max-Age=0') || cookie.includes('expires='))
       );
@@ -365,7 +367,7 @@ test.describe('Story 1.3: Authentication System [P0]', () => {
       expect(loginResponse.status()).toBe(200);
 
       // Extract cookies for authenticated request
-      const cookies = loginResponse.headers()['set-cookie'] || [];
+      const cookies = (loginResponse.headers()['set-cookie'] || '').split('\n').filter(Boolean);
       const cookieHeader = cookies.join('; ');
 
       // When: GET request to /api/auth/me

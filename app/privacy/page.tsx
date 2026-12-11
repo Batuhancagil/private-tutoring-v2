@@ -7,70 +7,70 @@ export default function PrivacyPage() {
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Privacy Policy
+            Gizlilik Politikası
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Last updated: {new Date().toLocaleDateString()}
+            Son güncelleme: {new Date().toLocaleDateString('tr-TR')}
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Data Collection and Use</CardTitle>
+            <CardTitle>Veri Toplama ve Kullanım</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              We collect and use student progress data, assignment information, and communication
-              data to provide our tutoring services. All data is stored securely and is only
-              accessible to authorized teachers, students, and parents within the same tenant.
+              Özel ders hizmetlerimizi sunmak için öğrenci ilerleme verilerini, ödev bilgilerini ve
+              iletişim verilerini toplar ve kullanırız. Tüm veriler güvenle saklanır ve yalnızca
+              aynı hesaptaki yetkili öğretmen, öğrenci ve velilerin erişimine açıktır.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>COPPA Compliance</CardTitle>
+            <CardTitle>COPPA Uyumu</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              For students under 13 years of age, we require parental consent before collecting
-              any personal information. Parents can review and manage their child&apos;s data at any time.
+              13 yaşından küçük öğrenciler için kişisel bilgi toplanmadan önce veli onayı alınır.
+              Veliler çocuklarının verilerini istedikleri zaman inceleyip yönetebilir.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>GDPR Compliance</CardTitle>
+            <CardTitle>GDPR Uyumu</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              Users have the right to access, export, and delete their data. Teachers can export
-              all tenant data through the data export feature. Data is encrypted at rest and in transit.
+              Kullanıcılar verilerine erişme, dışa aktarma ve silme hakkına sahiptir. Öğretmenler
+              tüm verilerini dışa aktarma özelliğiyle alabilir. Veriler depolanırken ve aktarılırken şifrelenir.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Data Security</CardTitle>
+            <CardTitle>Veri Güvenliği</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              All data is encrypted using industry-standard encryption methods. Data in transit
-              is protected by HTTPS/TLS, and data at rest is encrypted by the database provider.
+              Tüm veriler endüstri standardı yöntemlerle şifrelenir. Aktarım sırasındaki veriler
+              HTTPS/TLS ile korunur, depolanan veriler ise veritabanı sağlayıcısı tarafından şifrelenir.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Contact</CardTitle>
+            <CardTitle>İletişim</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              For questions about this privacy policy or to exercise your data rights, please
-              contact your teacher or system administrator.
+              Bu gizlilik politikasıyla ilgili sorularınız veya veri haklarınızı kullanmak için
+              lütfen öğretmeninizle ya da sistem yöneticisiyle iletişime geçin.
             </p>
           </CardContent>
         </Card>

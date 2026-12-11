@@ -19,10 +19,10 @@ export default async function SubscriptionsPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Subscription Management
+            Abonelik Yönetimi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Create and manage teacher subscriptions
+            Öğretmen aboneliklerini oluşturun ve yönetin
           </p>
         </div>
 

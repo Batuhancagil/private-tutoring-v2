@@ -68,19 +68,19 @@ export function PastAssignmentsView({ onEdit, onDelete }: PastAssignmentsViewPro
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Past Assignments</CardTitle>
+          <CardTitle>Geçmiş Ödevler</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground mb-4">
-            View and manage assignments that have ended. You can adjust question counts and other details for past assignments.
+            Süresi biten ödevleri görüntüleyin ve yönetin. Geçmiş ödevlerin soru sayısı ve diğer ayrıntılarını düzenleyebilirsiniz.
           </p>
 
           {/* Date Range Picker */}
           <div className="mb-4 p-4 bg-muted/50 rounded-xl">
-            <Label className="mb-2 block">Filter by Date Range (Optional)</Label>
+            <Label className="mb-2 block">Tarih Aralığına Göre Filtrele (İsteğe bağlı)</Label>
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
-                <Label htmlFor="pastStartDate" className="mb-2 block text-sm">Start Date</Label>
+                <Label htmlFor="pastStartDate" className="mb-2 block text-sm">Başlangıç Tarihi</Label>
                 <Input
                   id="pastStartDate"
                   type="date"
@@ -89,7 +89,7 @@ export function PastAssignmentsView({ onEdit, onDelete }: PastAssignmentsViewPro
                 />
               </div>
               <div className="flex-1">
-                <Label htmlFor="pastEndDate" className="mb-2 block text-sm">End Date</Label>
+                <Label htmlFor="pastEndDate" className="mb-2 block text-sm">Bitiş Tarihi</Label>
                 <Input
                   id="pastEndDate"
                   type="date"
@@ -103,7 +103,7 @@ export function PastAssignmentsView({ onEdit, onDelete }: PastAssignmentsViewPro
                   onClick={handleDateRangeFilter}
                   className="w-full sm:w-auto"
                 >
-                  Apply Filter
+                  Filtreyi Uygula
                 </Button>
               </div>
             </div>

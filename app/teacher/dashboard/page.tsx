@@ -11,10 +11,10 @@ export default async function TeacherDashboardPage() {
       <div className="space-y-4 sm:space-y-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Teacher Dashboard
+            Öğretmen Paneli
           </h1>
           <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">
-            Manage students, create assignments, and track progress
+            Öğrencileri yönetin, ödev oluşturun ve ilerlemeyi takip edin
           </p>
         </div>
 

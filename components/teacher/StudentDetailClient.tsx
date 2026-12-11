@@ -10,6 +10,11 @@ import { DualMetricsDisplay } from './DualMetricsDisplay';
 import { ProgressIndicator } from './ProgressIndicator';
 import { AlertList } from './AlertList';
 import { ProgressTable } from './ProgressTable';
+import { ResetPasswordButton } from './ResetPasswordButton';
+import { ExamsPanel } from '@/components/exams/ExamsPanel';
+import { AchievementsCard } from '@/components/achievements/AchievementsCard';
+import { AiSuggestionsButton } from '@/components/ai/AiSuggestionsButton';
+import { WeeklySummaryCard } from '@/components/ai/WeeklySummaryCard';
 
 interface Student {
   id: string;
@@ -39,12 +44,12 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch student detail');
+          throw new Error(result.error || 'Öğrenci ayrıntıları alınamadı');
         }
 
         setDetailData(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load student detail');
+        setError(err instanceof Error ? err.message : 'Öğrenci ayrıntıları yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -54,7 +59,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
   }, [student.id]);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -72,7 +77,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
     return (
       <div className="text-center py-12">
         <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
-        <p className="mt-4 text-muted-foreground">Loading student details...</p>
+        <p className="mt-4 text-muted-foreground">Öğrenci ayrıntıları yükleniyor...</p>
       </div>
     );
   }
@@ -81,7 +86,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -91,20 +96,24 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
     <div className="space-y-6">
       {/* Student Information */}
       <Card>
-        <CardHeader>
-          <CardTitle>Student Information</CardTitle>
+        <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
+          <CardTitle>Öğrenci Bilgileri</CardTitle>
+          <div className="flex flex-wrap items-center gap-2">
+            <AiSuggestionsButton studentId={student.id} username={student.username} />
+            <ResetPasswordButton userId={student.id} username={student.username} />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div>
               <label className="text-sm font-medium text-foreground/80">
-                Username
+                Kullanıcı adı
               </label>
               <p className="mt-1 text-foreground">{student.username}</p>
             </div>
             <div>
               <label className="text-sm font-medium text-foreground/80">
-                Created At
+                Oluşturulma Tarihi
               </label>
               <p className="mt-1 text-foreground">
                 {formatDate(student.createdAt)}
@@ -112,7 +121,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
             </div>
             <div>
               <label className="text-sm font-medium text-foreground/80">
-                Last Updated
+                Son Güncelleme
               </label>
               <p className="mt-1 text-foreground">
                 {formatDate(student.updatedAt)}
@@ -131,39 +140,39 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
           {detailData.questionCounts && (
             <Card>
               <CardHeader>
-                <CardTitle>Question Breakdown</CardTitle>
+                <CardTitle>Soru Dağılımı</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
-                    <p className="text-sm text-muted-foreground">Right</p>
+                    <p className="text-sm text-muted-foreground">Doğru</p>
                     <p className="text-2xl font-bold text-green-600 dark:text-green-400">
-                      {detailData.questionCounts.right.toLocaleString()}
+                      {detailData.questionCounts.right.toLocaleString('tr-TR')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Wrong</p>
+                    <p className="text-sm text-muted-foreground">Yanlış</p>
                     <p className="text-2xl font-bold text-red-600 dark:text-red-400">
-                      {detailData.questionCounts.wrong.toLocaleString()}
+                      {detailData.questionCounts.wrong.toLocaleString('tr-TR')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Empty</p>
+                    <p className="text-sm text-muted-foreground">Boş</p>
                     <p className="text-2xl font-bold text-muted-foreground">
-                      {detailData.questionCounts.empty.toLocaleString()}
+                      {detailData.questionCounts.empty.toLocaleString('tr-TR')}
                     </p>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Bonus</p>
                     <p className="text-2xl font-bold text-primary">
-                      {detailData.questionCounts.bonus.toLocaleString()}
+                      {detailData.questionCounts.bonus.toLocaleString('tr-TR')}
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 pt-4 border-t">
-                  <p className="text-sm text-muted-foreground">Total Questions</p>
+                  <p className="text-sm text-muted-foreground">Toplam Soru</p>
                   <p className="text-2xl font-bold text-foreground">
-                    {detailData.questionCounts.total.toLocaleString()}
+                    {detailData.questionCounts.total.toLocaleString('tr-TR')}
                   </p>
                 </div>
               </CardContent>
@@ -179,7 +188,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
           {detailData.topics && detailData.topics.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle>Progress by Topic</CardTitle>
+                <CardTitle>Konuya Göre İlerleme</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -204,15 +213,15 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
                             )}
                           </div>
                           <p className="text-sm text-muted-foreground">
-                            Lesson: {topic.lesson.name}
+                            Ders: {topic.lesson.name}
                           </p>
                           {topic.progress && (
                             <div className="mt-2 text-sm text-muted-foreground">
                               <p>
-                                Accuracy: {topic.progress.accuracy !== null ? `${topic.progress.accuracy.toFixed(1)}%` : 'N/A'}
+                                Doğruluk: {topic.progress.accuracy !== null ? `${topic.progress.accuracy.toFixed(1)}%` : 'N/A'}
                               </p>
                               <p>
-                                Questions: {topic.progress.totalQuestions.toLocaleString()}
+                                Sorular: {topic.progress.totalQuestions.toLocaleString('tr-TR')}
                               </p>
                             </div>
                           )}
@@ -230,6 +239,18 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
         </>
       )}
 
+      {/* AI weekly summary (only when AI is configured) */}
+      <WeeklySummaryCard studentId={student.id} description="Öğrencinin son haftasının yapay zekâ ile hazırlanmış özeti" />
+
+      {/* Streaks & badges */}
+      <AchievementsCard url={`/api/teacher/students/${student.id}/achievements`} />
+
+      {/* Mock exams */}
+      <ExamsPanel
+        apiBase={`/api/teacher/students/${student.id}/exams`}
+        description="Öğrencinin deneme sonuçları. Öğrenci de kendi hesabından ekleyebilir."
+      />
+
       {/* Parent Assignment */}
       <ParentAssignment
         studentId={student.id}
@@ -246,7 +267,7 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
       {/* Back Button */}
       <div className="flex justify-end">
         <Button variant="outline" onClick={() => router.push('/teacher/students')}>
-          Back to Students
+          Öğrencilere Dön
         </Button>
       </div>
     </div>

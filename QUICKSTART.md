@@ -76,7 +76,7 @@ Your app is now live on Railway! 🎉
 
 ## 📚 Next Steps
 
-1. See `RAILWAY_DEPLOY.md` for detailed deployment guide
+1. See `docs/railway-deploy.md` for detailed deployment guide
 2. See `docs/epics.md` for implementation plan
 3. Start building features from Epic 1!
 
@@ -91,6 +91,6 @@ Your app is now live on Railway! 🎉
 - Verify Node.js 18+ is being used
 
 **Need help?**
-- See `RAILWAY_DEPLOY.md` for detailed guide
+- See `docs/railway-deploy.md` for detailed guide
 - Check Railway docs: docs.railway.app
 

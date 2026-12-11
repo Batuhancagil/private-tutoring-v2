@@ -38,7 +38,7 @@ export function ProgressIndicator({
       : 'N/A';
 
   // Screen reader text
-  const ariaLabel = `Status: ${status}, Accuracy: ${accuracyText}`;
+  const ariaLabel = `Durum: ${status}, Doğruluk: ${accuracyText}`;
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -57,7 +57,7 @@ export function ProgressIndicator({
       {showLabel && (
         <span
           className={`text-sm font-medium ${colorClasses.text}`}
-          aria-label={`Status: ${status}`}
+          aria-label={`Durum: ${status}`}
         >
           {status}
         </span>

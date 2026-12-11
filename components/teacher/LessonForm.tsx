@@ -34,7 +34,7 @@ export function LessonForm({
     setError(null);
 
     if (!name.trim()) {
-      setError('Lesson name is required');
+      setError('Ders adı zorunludur');
       return;
     }
 
@@ -58,14 +58,14 @@ export function LessonForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save lesson');
+        throw new Error(data.error || 'Ders kaydedilemedi');
       }
 
       setName('');
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -75,7 +75,7 @@ export function LessonForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Lesson' : 'Create Lesson'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Dersi Düzenle' : 'Ders Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -87,7 +87,7 @@ export function LessonForm({
 
           <div>
             <Label htmlFor="name" required>
-              Lesson Name
+              Ders Adı
             </Label>
             <Input
               id="name"
@@ -101,10 +101,10 @@ export function LessonForm({
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+              {loading ? 'Saving...' : isEditMode ? 'Güncelle' : 'Oluştur'}
             </Button>
           </div>
         </form>

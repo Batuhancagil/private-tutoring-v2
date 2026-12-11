@@ -6,6 +6,11 @@ import { trackPerformance } from '@/lib/performance-monitor';
 import { checkSubscriptionAccess } from '@/lib/auth-helpers';
 import { UserRole } from '@prisma/client';
 import { z } from 'zod';
+import { rateLimit, resetRateLimit, getClientIp } from '@/lib/rate-limit';
+
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_IP_LIMIT = 30; // attempts per IP per window
+const LOGIN_USER_LIMIT = 10; // attempts per username per window
 
 const loginSchema = z.object({
   username: z.string().min(1, 'Username is required'),
@@ -22,6 +27,25 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { username, password } = loginSchema.parse(body);
 
+    // Brute-force protection: limit attempts per IP and per username
+    const ip = getClientIp(request.headers);
+    const userKey = `login:user:${username.toLowerCase()}`;
+    const ipLimit = rateLimit(`login:ip:${ip}`, LOGIN_IP_LIMIT, LOGIN_WINDOW_MS);
+    const userLimit = rateLimit(userKey, LOGIN_USER_LIMIT, LOGIN_WINDOW_MS);
+    if (!ipLimit.allowed || !userLimit.allowed) {
+      statusCode = 429;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      const retryAfter = Math.max(ipLimit.retryAfterSeconds, userLimit.retryAfterSeconds);
+      return NextResponse.json(
+        {
+          error: 'Çok fazla giriş denemesi. Lütfen biraz sonra tekrar deneyin.',
+          code: 'RATE_LIMITED',
+          retryAfterSeconds: retryAfter,
+        },
+        { status: 429, headers: { 'Retry-After': String(retryAfter) } }
+      );
+    }
+
     // Find user by username
     const user = await prisma.user.findUnique({
       where: { username },
@@ -33,7 +57,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', 'Authentication failed - user not found', new Error('User not found'), request);
       return NextResponse.json(
-        { error: 'Invalid username or password' },
+        { error: 'Kullanıcı adı veya şifre hatalı' },
         { status: 401 }
       );
     }
@@ -47,7 +71,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', `Authentication failed for username: ${username}`, new Error('Invalid password'), request);
       return NextResponse.json(
-        { error: 'Invalid username or password' },
+        { error: 'Kullanıcı adı veya şifre hatalı' },
         { status: 401 }
       );
     }
@@ -70,7 +94,7 @@ export async function POST(request: NextRequest) {
         logApiError('Login', 'Subscription expired', new Error('Subscription expired'), request);
         return NextResponse.json(
           { 
-            error: 'Subscription expired',
+            error: 'Aboneliğin süresi doldu',
             code: 'SUBSCRIPTION_EXPIRED',
             redirect: '/subscription-expired'
           },
@@ -78,6 +102,9 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+
+    // Successful login clears the per-username counter
+    resetRateLimit(userKey);
 
     // Generate JWT token
     const token = await generateToken({
@@ -122,7 +149,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -131,7 +158,7 @@ export async function POST(request: NextRequest) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('Login', 'Internal server error during login', error, request);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Sunucu hatası' },
       { status: 500 }
     );
   }

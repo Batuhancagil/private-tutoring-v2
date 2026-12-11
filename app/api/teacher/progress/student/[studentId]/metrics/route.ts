@@ -30,7 +30,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Student ID is required' },
+        { error: 'Öğrenci kimliği zorunludur' },
         { status: 400 }
       );
     }
@@ -59,7 +59,7 @@ async function GETHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -109,7 +109,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch dual metrics: ${errorMessage}` },
+      { error: `Metrikler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

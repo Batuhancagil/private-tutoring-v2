@@ -76,7 +76,7 @@ async function GETHandler(request: NextRequest, user: any) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[LessonList]', 'Failed to fetch lessons', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch lessons' },
+      { error: 'Dersler alınamadı' },
       { status: 500 }
     );
   }
@@ -133,7 +133,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[LessonCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -142,7 +142,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[LessonCreation]', 'Failed to create lesson', error, request);
     return NextResponse.json(
-      { error: 'Failed to create lesson' },
+      { error: 'Ders oluşturulamadı' },
       { status: 500 }
     );
   }

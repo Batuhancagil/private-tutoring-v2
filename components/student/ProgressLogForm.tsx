@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { useOnlineStatus } from '@/lib/hooks/useOnlineStatus';
 import { saveOfflineLog } from '@/lib/offline-storage';
 import { syncPendingLogs } from '@/lib/sync-manager';
+import { todayISO, toISODate, addDays, parseDateOnly } from '@/lib/date-utils';
 
 interface TodaysAssignment {
   id: string;
@@ -36,9 +37,7 @@ export function ProgressLogForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string>(
-    new Date().toISOString().split('T')[0]
-  );
+  const [selectedDate, setSelectedDate] = useState<string>(() => todayISO());
 
   const [formData, setFormData] = useState<ProgressLogData>({
     rightCount: 0,
@@ -58,15 +57,13 @@ export function ProgressLogForm() {
 
   // Get today's date in YYYY-MM-DD format
   const getTodayDateString = () => {
-    return new Date().toISOString().split('T')[0];
+    return todayISO();
   };
 
   // Get max date (today) and min date (1 year ago) for date picker
   const getMaxDate = () => getTodayDateString();
   const getMinDate = () => {
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    return oneYearAgo.toISOString().split('T')[0];
+    return toISODate(addDays(parseDateOnly(todayISO()), -365));
   };
 
   // Fetch assignment and existing log for selected date
@@ -86,7 +83,7 @@ export function ProgressLogForm() {
       const assignmentResponse = await fetch(`/api/student/assignments?date=${date}`);
       if (!assignmentResponse.ok) {
         const errorResult = await assignmentResponse.json();
-        throw new Error(errorResult.error || 'Failed to fetch assignment');
+        throw new Error(errorResult.error || 'Ödev alınamadı');
       }
       const assignmentResult = await assignmentResponse.json();
       
@@ -97,7 +94,7 @@ export function ProgressLogForm() {
           questionTarget: assignmentResult.data.today.questionTarget,
         });
       } else {
-        setError('No assignment found for selected date');
+        setError('Seçilen tarih için ödev bulunamadı');
         setLoading(false);
         return;
       }
@@ -119,7 +116,7 @@ export function ProgressLogForm() {
         });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : 'Bir hata oluştu');
     } finally {
       setLoading(false);
     }
@@ -150,7 +147,7 @@ export function ProgressLogForm() {
     if (newDate > today) {
       setValidationErrors((prev) => ({
         ...prev,
-        date: 'Cannot log progress for future dates',
+        date: 'Gelecek tarihler için ilerleme girilemez',
       }));
       return;
     }
@@ -160,7 +157,7 @@ export function ProgressLogForm() {
     if (newDate < minDate) {
       setValidationErrors((prev) => ({
         ...prev,
-        date: 'Cannot log progress for dates more than 1 year ago',
+        date: '1 yıldan eski tarihler için ilerleme girilemez',
       }));
       return;
     }
@@ -180,19 +177,19 @@ export function ProgressLogForm() {
 
     // Validate non-negative numbers
     if (formData.rightCount < 0) {
-      errors.rightCount = 'Right count cannot be negative';
+      errors.rightCount = 'Doğru sayısı negatif olamaz';
       isValid = false;
     }
     if (formData.wrongCount < 0) {
-      errors.wrongCount = 'Wrong count cannot be negative';
+      errors.wrongCount = 'Yanlış sayısı negatif olamaz';
       isValid = false;
     }
     if (formData.emptyCount < 0) {
-      errors.emptyCount = 'Empty count cannot be negative';
+      errors.emptyCount = 'Boş sayısı negatif olamaz';
       isValid = false;
     }
     if (formData.bonusCount < 0) {
-      errors.bonusCount = 'Bonus count cannot be negative';
+      errors.bonusCount = 'Bonus sayısı negatif olamaz';
       isValid = false;
     }
 
@@ -203,7 +200,7 @@ export function ProgressLogForm() {
       formData.emptyCount +
       formData.bonusCount;
     if (total > 1000) {
-      errors.total = `Total questions cannot exceed 1000 (current: ${total})`;
+      errors.total = `Toplam soru 1000'i geçemez (şu an: ${total})`;
       isValid = false;
     }
 
@@ -226,7 +223,7 @@ export function ProgressLogForm() {
     if (selectedDate > today) {
       setValidationErrors((prev) => ({
         ...prev,
-        date: 'Cannot log progress for future dates',
+        date: 'Gelecek tarihler için ilerleme girilemez',
       }));
       return;
     }
@@ -270,7 +267,7 @@ export function ProgressLogForm() {
 
       if (!response.ok) {
         const result = await response.json();
-        throw new Error(result.error || 'Failed to save progress');
+        throw new Error(result.error || 'İlerleme kaydedilemedi');
       }
 
       setSuccess(true);
@@ -285,7 +282,7 @@ export function ProgressLogForm() {
         console.error('Failed to sync pending logs:', syncError);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : 'Bir hata oluştu');
     } finally {
       setSubmitting(false);
     }
@@ -315,7 +312,7 @@ export function ProgressLogForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Log Progress</CardTitle>
+          <CardTitle>İlerleme Gir</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4 animate-pulse">
@@ -333,11 +330,11 @@ export function ProgressLogForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Log Progress</CardTitle>
+          <CardTitle>İlerleme Gir</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            No assignment available for today. Check back later!
+            Bugün için ödev yok. Daha sonra tekrar bak!
           </p>
         </CardContent>
       </Card>
@@ -353,12 +350,12 @@ export function ProgressLogForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Log Progress</CardTitle>
+        <CardTitle>İlerleme Gir</CardTitle>
       </CardHeader>
       <CardContent>
           <div className="mb-4 space-y-3">
             <div>
-              <Label htmlFor="logDate">Date</Label>
+              <Label htmlFor="logDate">Tarih</Label>
               <Input
                 id="logDate"
                 type="date"
@@ -374,7 +371,7 @@ export function ProgressLogForm() {
               )}
               {selectedDate !== getTodayDateString() && (
                 <p className="text-xs text-muted-foreground mt-1">
-                  Logging for a past date
+                  Geçmiş bir tarih için giriş yapıyorsun
                 </p>
               )}
             </div>
@@ -382,10 +379,10 @@ export function ProgressLogForm() {
           {assignment && (
             <div>
               <p className="text-sm font-medium text-foreground/80">
-                Topic: {assignment.topic}
+                Konu: {assignment.topic}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                Daily Target: {assignment.questionTarget} questions
+                Günlük Hedef: {assignment.questionTarget} soru
               </p>
             </div>
           )}
@@ -395,7 +392,7 @@ export function ProgressLogForm() {
           <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
           <div>
             <Label htmlFor="rightCount" required>
-              Right Answers
+              Doğru Cevaplar
             </Label>
             <Input
               id="rightCount"
@@ -414,7 +411,7 @@ export function ProgressLogForm() {
 
           <div>
             <Label htmlFor="wrongCount" required>
-              Wrong Answers
+              Yanlış Cevaplar
             </Label>
             <Input
               id="wrongCount"
@@ -433,7 +430,7 @@ export function ProgressLogForm() {
 
           <div>
             <Label htmlFor="emptyCount" required>
-              Empty Answers
+              Boş Cevaplar
             </Label>
             <Input
               id="emptyCount"
@@ -452,10 +449,10 @@ export function ProgressLogForm() {
 
           <div className="border-l-4 border-green-600 dark:border-green-500 pl-4 bg-green-50 dark:bg-green-900/10 py-3 rounded-r-md">
             <Label htmlFor="bonusCount" className="text-green-700 dark:text-green-400 font-semibold">
-              ⭐ Bonus Questions (Optional)
+              ⭐ Bonus Sorular (İsteğe bağlı)
             </Label>
             <p className="text-xs text-green-600 dark:text-green-400 mb-2">
-              Extra work beyond your daily target
+              Günlük hedefinin üzerindeki ekstra çalışma
             </p>
             <Input
               id="bonusCount"
@@ -475,7 +472,7 @@ export function ProgressLogForm() {
           <div className="pt-2 border-t border-border space-y-2">
             <div className="flex justify-between items-center">
               <p className="text-sm text-foreground/80">
-                Assigned: <span className="font-semibold">{totalQuestions - formData.bonusCount}</span>
+                Hedef: <span className="font-semibold">{totalQuestions - formData.bonusCount}</span>
               </p>
               {formData.bonusCount > 0 && (
                 <p className="text-sm text-green-700 dark:text-green-400 font-semibold">
@@ -484,7 +481,7 @@ export function ProgressLogForm() {
               )}
             </div>
             <p className="text-base font-semibold text-foreground">
-              Total: <span className="text-lg">{totalQuestions}</span> questions
+              Toplam: <span className="text-lg">{totalQuestions}</span> soru
             </p>
             {validationErrors.total && (
               <p className="text-sm text-red-600 dark:text-red-400 mb-2">
@@ -502,10 +499,10 @@ export function ProgressLogForm() {
           {success && (
             <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-md" role="alert" aria-live="polite">
               <p className="text-base font-medium text-green-600 dark:text-green-400">
-                ✓ Progress saved successfully!
+                ✓ İlerleme başarıyla kaydedildi!
               </p>
               <p className="text-sm text-green-600 dark:text-green-400 mt-1">
-                You can continue logging or update your progress anytime.
+                İstediğin zaman giriş yapmaya devam edebilir veya ilerlemeni güncelleyebilirsin.
               </p>
             </div>
           )}
@@ -513,10 +510,10 @@ export function ProgressLogForm() {
           {offlineSaved && (
             <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md" role="alert" aria-live="polite">
               <p className="text-base font-medium text-yellow-600 dark:text-yellow-400">
-                ⚠ Progress saved offline
+                ⚠ İlerleme çevrimdışı kaydedildi
               </p>
               <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                Your progress has been saved locally and will sync automatically when you&apos;re back online.
+                İlerlemen cihazına kaydedildi; tekrar çevrimiçi olduğunda otomatik senkronize edilecek.
               </p>
             </div>
           )}
@@ -533,8 +530,8 @@ export function ProgressLogForm() {
                     formData.emptyCount +
                     formData.bonusCount >
                   0
-                  ? 'Update Progress'
-                  : 'Log Progress'}
+                  ? 'İlerlemeyi Güncelle'
+                  : 'İlerleme Gir'}
             </Button>
           </form>
         )}

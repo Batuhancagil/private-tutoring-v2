@@ -7,57 +7,57 @@ export default function TermsPage() {
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Terms of Service
+            Kullanım Koşulları
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Last updated: {new Date().toLocaleDateString()}
+            Son güncelleme: {new Date().toLocaleDateString('tr-TR')}
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Acceptance of Terms</CardTitle>
+            <CardTitle>Koşulların Kabulü</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              By using this tutoring platform, you agree to these terms of service. If you do not
-              agree, please do not use the service.
+              Bu özel ders platformunu kullanarak bu kullanım koşullarını kabul etmiş olursunuz.
+              Kabul etmiyorsanız lütfen hizmeti kullanmayın.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>User Responsibilities</CardTitle>
+            <CardTitle>Kullanıcı Sorumlulukları</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              Users are responsible for maintaining the confidentiality of their account credentials
-              and for all activities that occur under their account.
+              Kullanıcılar hesap bilgilerinin gizliliğinden ve hesapları altında gerçekleşen
+              tüm işlemlerden sorumludur.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Data Usage</CardTitle>
+            <CardTitle>Veri Kullanımı</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              Student progress data and assignments are used solely for educational purposes within
-              the tutoring platform. Data is not shared with third parties without explicit consent.
+              Öğrenci ilerleme verileri ve ödevler yalnızca platform içinde eğitim amacıyla kullanılır.
+              Veriler açık onay olmadan üçüncü taraflarla paylaşılmaz.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Limitation of Liability</CardTitle>
+            <CardTitle>Sorumluluğun Sınırlandırılması</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              The platform is provided &quot;as is&quot; without warranties. We are not liable for any
-              damages arising from the use of the platform.
+              Platform &quot;olduğu gibi&quot; sunulur ve herhangi bir garanti verilmez. Platformun
+              kullanımından doğabilecek zararlardan sorumluluk kabul edilmez.
             </p>
           </CardContent>
         </Card>

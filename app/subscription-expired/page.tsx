@@ -21,16 +21,16 @@ export default async function SubscriptionExpiredPage() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl text-center text-red-600 dark:text-red-400">
-            Subscription Expired
+            Aboneliğin Süresi Doldu
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="text-center space-y-2">
             <p className="text-foreground/80">
-              Your subscription has expired. Please contact your administrator to renew your subscription.
+              Aboneliğinizin süresi doldu. Yenilemek için lütfen yöneticinizle iletişime geçin.
             </p>
             <p className="text-sm text-muted-foreground">
-              Once your subscription is renewed, you will be able to access all features again.
+              Aboneliğiniz yenilendiğinde tüm özelliklere yeniden erişebileceksiniz.
             </p>
           </div>
           

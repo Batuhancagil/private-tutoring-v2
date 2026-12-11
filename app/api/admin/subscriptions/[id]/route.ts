@@ -45,7 +45,7 @@ async function GETHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Subscription not found' },
+        { error: 'Abonelik bulunamadı' },
         { status: 404 }
       );
     }
@@ -84,7 +84,7 @@ async function GETHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[SubscriptionGet]', `Failed to fetch subscription: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch subscription: ${errorMessage}` },
+      { error: `Abonelik alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -119,7 +119,7 @@ async function PUTHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Subscription not found' },
+        { error: 'Abonelik bulunamadı' },
         { status: 404 }
       );
     }
@@ -134,7 +134,7 @@ async function PUTHandler(
         const responseTime = Date.now() - startTime;
         trackPerformance(endpoint, method, responseTime, statusCode);
         return NextResponse.json(
-          { error: 'Invalid start date format' },
+          { error: 'Geçersiz başlangıç tarihi' },
           { status: 400 }
         );
       }
@@ -148,7 +148,7 @@ async function PUTHandler(
         const responseTime = Date.now() - startTime;
         trackPerformance(endpoint, method, responseTime, statusCode);
         return NextResponse.json(
-          { error: 'Invalid end date format' },
+          { error: 'Geçersiz bitiş tarihi' },
           { status: 400 }
         );
       }
@@ -164,7 +164,7 @@ async function PUTHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'End date must be after start date' },
+        { error: 'Bitiş tarihi başlangıç tarihinden sonra olmalı' },
         { status: 400 }
       );
     }
@@ -202,7 +202,7 @@ async function PUTHandler(
       statusCode = 400;
       logApiError('[SubscriptionUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -210,7 +210,7 @@ async function PUTHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[SubscriptionUpdate]', `Failed to update subscription: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to update subscription: ${errorMessage}` },
+      { error: `Abonelik güncellenemedi: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -243,7 +243,7 @@ async function DELETEHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Subscription not found' },
+        { error: 'Abonelik bulunamadı' },
         { status: 404 }
       );
     }
@@ -270,7 +270,7 @@ async function DELETEHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[SubscriptionDelete]', `Failed to delete subscription: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to delete subscription: ${errorMessage}` },
+      { error: `Abonelik silinemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

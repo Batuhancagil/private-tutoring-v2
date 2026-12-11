@@ -1,4 +1,7 @@
 /**
+ * @jest-environment node
+ */
+/**
  * Epic 7, Story 7.3: Parent Alerts API - Unit Tests
  * 
  * Tests for parent alerts API endpoint:
@@ -9,9 +12,13 @@
  */
 
 import { NextRequest } from 'next/server';
-import { GET as getHandler } from '@/app/api/parent/alerts/route';
+import * as route from '@/app/api/parent/alerts/route';
 import { prisma } from '@/lib/prisma';
 import { UserRole } from '@prisma/client';
+
+// withRole is mocked to pass the handler through, so the handlers take (request, user)
+type TestHandler = (request: NextRequest, user: any) => Promise<Response>;
+const getHandler = route.GET as unknown as TestHandler;
 
 // Mock dependencies
 jest.mock('@/lib/prisma', () => ({
@@ -26,7 +33,7 @@ jest.mock('@/lib/prisma', () => ({
 }));
 
 jest.mock('@/lib/api-helpers', () => ({
-  withRole: (handler: any) => handler,
+  withRole: (_role: any, handler: any) => handler,
 }));
 
 jest.mock('@/lib/error-logger', () => ({
@@ -118,7 +125,8 @@ describe('Story 7.3: Parent Alerts API [P0]', () => {
       // Then: Empty array is returned
       expect(response.status).toBe(200);
       expect(data.success).toBe(true);
-      expect(data.data).toEqual([]);
+      // Data is grouped per child; a child without alerts has an empty list
+      expect(data.data.every((c: any) => c.alerts.length === 0)).toBe(true);
     });
 
     test('[P0] 7.3-UNIT-003: Filters by studentId', async () => {

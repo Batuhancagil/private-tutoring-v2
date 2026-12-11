@@ -108,7 +108,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[ResourceList]', `Failed to fetch resources: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch resources: ${errorMessage}` },
+      { error: `Kaynaklar alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -152,7 +152,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Topic not found or access denied' },
+        { error: 'Konu bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -209,7 +209,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[ResourceCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -219,7 +219,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[ResourceCreation]', `Failed to create resource: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create resource: ${errorMessage}` },
+      { error: `Kaynak oluşturulamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

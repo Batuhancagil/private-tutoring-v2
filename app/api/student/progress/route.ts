@@ -6,6 +6,7 @@ import { logApiError } from '@/lib/error-logger';
 import { trackPerformance } from '@/lib/performance-monitor';
 import { invalidateStudentTopicProgressCache, invalidateDualMetricsCache } from '@/lib/progress-calculator';
 import { z } from 'zod';
+import { parseDateOnly, todayDate, addDays } from '@/lib/date-utils';
 
 const progressLogSchema = z.object({
   assignmentId: z.string().min(1, 'Assignment ID is required'),
@@ -29,32 +30,35 @@ async function GETHandler(request: NextRequest, user: any) {
 
   try {
     const dateParam = request.nextUrl.searchParams.get('date');
-    const targetDate = dateParam ? new Date(dateParam) : new Date();
-    targetDate.setHours(0, 0, 0, 0);
+    let targetDate: Date;
+    try {
+      targetDate = dateParam ? parseDateOnly(dateParam) : todayDate();
+    } catch {
+      statusCode = 400;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
+    }
 
     // Validate date is not in the future
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayDate();
     if (targetDate > today) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot retrieve progress for future dates' },
+        { error: 'Gelecek tarihler için ilerleme alınamaz' },
         { status: 400 }
       );
     }
 
     // Validate date is not too far in the past (max 1 year)
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    oneYearAgo.setHours(0, 0, 0, 0);
+    const oneYearAgo = addDays(today, -365);
     if (targetDate < oneYearAgo) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot retrieve progress for dates more than 1 year ago' },
+        { error: '1 yıldan eski tarihler için ilerleme alınamaz' },
         { status: 400 }
       );
     }
@@ -73,7 +77,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'No active assignment found for this date' },
+        { error: 'Bu tarih için aktif ödev bulunamadı' },
         { status: 404 }
       );
     }
@@ -122,7 +126,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch progress: ${errorMessage}` },
+      { error: `İlerleme alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -154,24 +158,29 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Total questions cannot exceed 1000 per day', details: { totalQuestions } },
+        { error: 'Günlük toplam soru 1000\'i geçemez', details: { totalQuestions } },
         { status: 400 }
       );
     }
 
     // Determine target date (default to today if not provided)
-    const targetDate = validatedData.date ? new Date(validatedData.date) : new Date();
-    targetDate.setHours(0, 0, 0, 0);
+    let targetDate: Date;
+    try {
+      targetDate = validatedData.date ? parseDateOnly(validatedData.date) : todayDate();
+    } catch {
+      statusCode = 400;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
+    }
 
     // Validate date is not in the future
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayDate();
     if (targetDate > today) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot log progress for future dates' },
+        { error: 'Gelecek tarihler için ilerleme girilemez' },
         { status: 400 }
       );
     }
@@ -197,7 +206,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Assignment not found or access denied' },
+        { error: 'Ödev bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -273,7 +282,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[StudentProgressPost]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -288,7 +297,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to save progress: ${errorMessage}` },
+      { error: `İlerleme kaydedilemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

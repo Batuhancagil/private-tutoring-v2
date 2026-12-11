@@ -47,7 +47,7 @@ export function TeachersPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete teacher');
+        throw new Error(data.error || 'Öğretmen silinemedi');
       }
 
       // Refresh the page to update the list
@@ -58,7 +58,7 @@ export function TeachersPageClient() {
       alert(
         error instanceof Error
           ? error.message
-          : 'Failed to delete teacher. Please try again.'
+          : 'Öğretmen silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -80,7 +80,7 @@ export function TeachersPageClient() {
       {!showForm ? (
         <>
           <div className="flex justify-end mb-4">
-            <Button onClick={handleCreateClick}>Create Teacher</Button>
+            <Button onClick={handleCreateClick}>Öğretmen Oluştur</Button>
           </div>
           <TeacherList onEdit={handleEdit} onDelete={handleDelete} />
         </>
@@ -99,10 +99,10 @@ export function TeachersPageClient() {
           setDeletingTeacher(null);
         }}
         onConfirm={handleDeleteConfirm}
-        title="Delete Teacher"
-        message={`Are you sure you want to delete teacher "${deletingTeacher?.username}"? This action cannot be undone.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title="Öğretmeni Sil"
+        message={`"${deletingTeacher?.username}" adlı öğretmeni silmek istediğinize emin misiniz? Bu işlem geri alınamaz.`}
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>
