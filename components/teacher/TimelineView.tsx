@@ -468,12 +468,12 @@ export function TimelineView({
       )}
 
       {/* Controls */}
-      <div className="flex items-center justify-between mb-4 p-2 bg-slate-50 dark:bg-slate-800 rounded">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 p-2 bg-slate-50 dark:bg-slate-800 rounded">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm font-medium">View:</span>
           <button
             onClick={() => onViewTypeChange?.('daily')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`min-h-9 px-3 py-1 text-sm rounded ${
               viewType === 'daily'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -483,7 +483,7 @@ export function TimelineView({
           </button>
           <button
             onClick={() => onViewTypeChange?.('weekly')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`min-h-9 px-3 py-1 text-sm rounded ${
               viewType === 'weekly'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -493,7 +493,7 @@ export function TimelineView({
           </button>
           <button
             onClick={() => onViewTypeChange?.('monthly')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`min-h-9 px-3 py-1 text-sm rounded ${
               viewType === 'monthly'
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
@@ -502,7 +502,7 @@ export function TimelineView({
             Monthly
           </button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => {
               const today = new Date();
@@ -511,13 +511,13 @@ export function TimelineView({
                 timelineRef.current.scrollLeft = todayPos - timelineRef.current.clientWidth / 2;
               }
             }}
-            className="px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
+            className="min-h-9 px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Today
           </button>
           <button
             onClick={handleZoomOut}
-            className="px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
+            className="min-h-9 min-w-9 px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
             disabled={zoom <= MIN_ZOOM}
           >
             −
@@ -525,14 +525,14 @@ export function TimelineView({
           <span className="text-sm w-16 text-center">{Math.round(zoom * 100)}%</span>
           <button
             onClick={handleZoomIn}
-            className="px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
+            className="min-h-9 min-w-9 px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
             disabled={zoom >= MAX_ZOOM}
           >
             +
           </button>
           <button
             onClick={handleZoomReset}
-            className="px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
+            className="min-h-9 px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Reset Zoom
           </button>
