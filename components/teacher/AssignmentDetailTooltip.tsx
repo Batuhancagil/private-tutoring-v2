@@ -43,7 +43,7 @@ export function AssignmentDetailTooltip({
 
   return (
     <div
-      className="absolute z-50 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-4 min-w-[280px] max-w-[320px]"
+      className="absolute z-50 bg-card border border-border rounded-xl shadow-lg p-4 min-w-[280px] max-w-[320px]"
       style={{
         left: `${position.x}px`,
         top: `${position.y - 10}px`,
@@ -52,25 +52,25 @@ export function AssignmentDetailTooltip({
     >
       <div className="space-y-2">
         <div>
-          <h4 className="font-semibold text-slate-900 dark:text-white text-sm">
+          <h4 className="font-semibold text-foreground text-sm">
             {assignment.topic.name}
           </h4>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-muted-foreground">
             {assignment.topic.lesson.name}
           </p>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-700 pt-2 space-y-1.5">
+        <div className="border-t border-border pt-2 space-y-1.5">
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">Student:</span>
-            <span className="text-slate-900 dark:text-white font-medium">
+            <span className="text-muted-foreground">Student:</span>
+            <span className="text-foreground font-medium">
               {assignment.student.username}
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">Start Date:</span>
-            <span className="text-slate-900 dark:text-white">
+            <span className="text-muted-foreground">Start Date:</span>
+            <span className="text-foreground">
               {startDate.toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
@@ -80,8 +80,8 @@ export function AssignmentDetailTooltip({
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">End Date:</span>
-            <span className="text-slate-900 dark:text-white">
+            <span className="text-muted-foreground">End Date:</span>
+            <span className="text-foreground">
               {endDate.toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric',
@@ -91,22 +91,22 @@ export function AssignmentDetailTooltip({
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">Duration:</span>
-            <span className="text-slate-900 dark:text-white">
+            <span className="text-muted-foreground">Duration:</span>
+            <span className="text-foreground">
               {duration} {duration === 1 ? 'day' : 'days'}
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">Questions:</span>
-            <span className="text-slate-900 dark:text-white font-medium">
+            <span className="text-muted-foreground">Questions:</span>
+            <span className="text-foreground font-medium">
               {assignment.questionCount}
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-slate-600 dark:text-slate-400">Daily Target:</span>
-            <span className="text-slate-900 dark:text-white">
+            <span className="text-muted-foreground">Daily Target:</span>
+            <span className="text-foreground">
               {assignment.dailyTarget} questions/day
             </span>
           </div>
@@ -120,10 +120,10 @@ export function AssignmentDetailTooltip({
           )}
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-700 pt-2">
+        <div className="border-t border-border pt-2">
           <Link
             href={`/teacher/assignments/${assignment.id}`}
-            className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="text-xs text-primary hover:underline"
           >
             View Details →
           </Link>

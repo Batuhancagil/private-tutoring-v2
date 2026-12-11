@@ -1,6 +1,7 @@
 'use client';
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface Payment {
   id: string;
@@ -57,7 +58,7 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
           <CardTitle>Payment History</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">
+          <div className="text-center py-8 text-muted-foreground">
             <p>No payments recorded yet.</p>
           </div>
         </CardContent>
@@ -71,7 +72,7 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
         <div className="flex justify-between items-center">
           <CardTitle>Payment History</CardTitle>
           {filteredPayments.length > 0 && (
-            <div className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <div className="text-sm font-semibold text-foreground/80">
               Total: {formatCurrency(totalAmount.toString())}
             </div>
           )}
@@ -79,61 +80,61 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-700">
+          <Table>
+            <TableHeader>
+              <TableRow>
                 {!subscriptionId && (
-                  <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                  <TableHead>
                     Teacher
-                  </th>
+                  </TableHead>
                 )}
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                <TableHead>
                   Date
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   Amount
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   Notes
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {filteredPayments.map((payment) => (
-                <tr
+                <TableRow
                   key={payment.id}
-                  className="border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                  
                 >
                   {!subscriptionId && (
-                    <td className="py-3 px-4 text-slate-900 dark:text-white">
+                    <TableCell>
                       {payment.subscription?.teacher.username || 'N/A'}
-                    </td>
+                    </TableCell>
                   )}
-                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                  <TableCell>
                     {formatDate(payment.paymentDate)}
-                  </td>
-                  <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                  </TableCell>
+                  <TableCell>
                     {formatCurrency(payment.amount)}
-                  </td>
-                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                  </TableCell>
+                  <TableCell>
                     {payment.notes || '-'}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
+            </TableBody>
             {filteredPayments.length > 0 && (
-              <tfoot>
-                <tr className="border-t-2 border-slate-300 dark:border-slate-600 font-semibold">
-                  {!subscriptionId && <td className="py-3 px-4"></td>}
-                  <td className="py-3 px-4 text-slate-900 dark:text-white">Total</td>
-                  <td className="py-3 px-4 text-slate-900 dark:text-white">
+              <TableFooter>
+                <TableRow className="border-t-2 font-semibold">
+                  {!subscriptionId && <TableCell></TableCell>}
+                  <TableCell>Total</TableCell>
+                  <TableCell>
                     {formatCurrency(totalAmount.toString())}
-                  </td>
-                  <td className="py-3 px-4"></td>
-                </tr>
-              </tfoot>
+                  </TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+              </TableFooter>
             )}
-          </table>
+          </Table>
         </div>
       </CardContent>
     </Card>

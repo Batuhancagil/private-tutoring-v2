@@ -4,10 +4,11 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { CalendarView } from './CalendarView';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { getStudentColor } from '@/lib/utils';
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, startOfDay, endOfDay } from 'date-fns';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface Assignment {
   id: string;
@@ -145,8 +146,8 @@ export function CalendarPageClient() {
       <Card>
         <CardContent className="flex items-center justify-center h-64">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto mb-4"></div>
-            <p className="text-slate-600 dark:text-slate-400">Loading calendar...</p>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading calendar...</p>
           </div>
         </CardContent>
       </Card>
@@ -173,14 +174,14 @@ export function CalendarPageClient() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <span className="text-sm font-medium text-foreground/80">
                 View Mode:
               </span>
               <Link href="/teacher/timeline">
                 <Button
                   variant="outline"
                   size="sm"
-                  className={pathname === '/teacher/timeline' ? 'bg-indigo-100 dark:bg-indigo-900' : ''}
+                  className={pathname === '/teacher/timeline' ? 'bg-accent' : ''}
                 >
                   Timeline
                 </Button>
@@ -189,7 +190,7 @@ export function CalendarPageClient() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className={pathname === '/teacher/calendar' ? 'bg-indigo-100 dark:bg-indigo-900' : ''}
+                  className={pathname === '/teacher/calendar' ? 'bg-accent' : ''}
                 >
                   Calendar
                 </Button>
@@ -204,13 +205,14 @@ export function CalendarPageClient() {
         <CardContent className="p-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label className="text-sm font-medium text-foreground/80">
                 Student:
               </label>
-              <select
+              <NativeSelect
                 value={selectedStudentId || ''}
                 onChange={(e) => setSelectedStudentId(e.target.value || null)}
-                className="px-3 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
+                containerClassName="w-auto"
+                className="h-9"
               >
                 <option value="">All Students</option>
                 {students.map((student) => (
@@ -218,7 +220,7 @@ export function CalendarPageClient() {
                     {student.name}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </div>
 
             <Button onClick={handleClearFilters} variant="outline" size="sm">
@@ -251,7 +253,7 @@ export function CalendarPageClient() {
       {students.length > 0 && (
         <Card>
           <CardContent className="p-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
+            <h3 className="text-sm font-semibold text-foreground mb-3">
               Student Colors
             </h3>
             <div className="flex flex-wrap gap-4">
@@ -263,7 +265,7 @@ export function CalendarPageClient() {
                       className="w-4 h-4 rounded"
                       style={{ backgroundColor: color }}
                     />
-                    <span className="text-sm text-slate-700 dark:text-slate-300">
+                    <span className="text-sm text-foreground/80">
                       {student.name}
                     </span>
                   </div>

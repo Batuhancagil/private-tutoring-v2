@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, FormEvent, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Alert } from '@/components/ui/alert';
 
 interface Subscription {
   id?: string;
@@ -162,21 +164,20 @@ export function SubscriptionForm({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-200">
+            <Alert variant="destructive">
               {error}
-            </div>
+            </Alert>
           )}
 
           <div>
             <Label htmlFor="teacherId" required>
               Teacher
             </Label>
-            <select
+            <NativeSelect
               id="teacherId"
               value={teacherId}
               onChange={(e) => setTeacherId(e.target.value)}
               disabled={loading || loadingTeachers || isEditMode}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               required
             >
               <option value="">Select a teacher</option>
@@ -185,9 +186,9 @@ export function SubscriptionForm({
                   {teacher.username}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
             {isEditMode && (
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Teacher cannot be changed for existing subscriptions
               </p>
             )}

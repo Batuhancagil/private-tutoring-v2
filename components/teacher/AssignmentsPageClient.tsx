@@ -4,8 +4,8 @@ import { useState, useRef } from 'react';
 import { AssignmentList, AssignmentListRef } from './AssignmentList';
 import { PastAssignmentsView } from './PastAssignmentsView';
 import { AssignmentForm } from './AssignmentForm';
-import { ConfirmDialog } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Button } from '@/components/ui/button';
 
 interface Assignment {
   id: string;
@@ -88,13 +88,13 @@ export function AssignmentsPageClient() {
         <>
           <div className="flex justify-between items-center mb-4">
             {/* Tab Navigation */}
-            <div className="flex gap-2 border-b border-slate-200 dark:border-slate-700">
+            <div className="flex gap-2 border-b border-border">
               <button
                 onClick={() => setViewType('all')}
                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                   viewType === 'all'
-                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
                 All Assignments
@@ -103,8 +103,8 @@ export function AssignmentsPageClient() {
                 onClick={() => setViewType('past')}
                 className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                   viewType === 'past'
-                    ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Past Assignments
@@ -138,7 +138,7 @@ export function AssignmentsPageClient() {
         message={`Are you sure you want to delete this assignment? This action cannot be undone and will also delete all associated progress logs.`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

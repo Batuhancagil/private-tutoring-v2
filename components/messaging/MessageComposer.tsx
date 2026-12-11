@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 
 interface MessageComposerProps {
   receiverId: string;
@@ -29,14 +30,14 @@ export function MessageComposer({ receiverId, onSend, disabled }: MessageCompose
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2 p-4 border-t dark:border-slate-700">
-      <textarea
+    <form onSubmit={handleSubmit} className="flex gap-2 p-4 border-t">
+      <Textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
         placeholder="Type your message..."
         disabled={sending || disabled}
         rows={3}
-        className="flex-1 px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white resize-none"
+        className="flex-1 resize-none"
       />
       <Button type="submit" disabled={!content.trim() || sending || disabled}>
         {sending ? 'Sending...' : 'Send'}

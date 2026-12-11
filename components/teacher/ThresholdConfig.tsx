@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 /**
  * ThresholdConfig Component
@@ -85,7 +85,7 @@ export function ThresholdConfig() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading threshold...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading threshold...</div>
         </CardContent>
       </Card>
     );
@@ -114,7 +114,7 @@ export function ThresholdConfig() {
               }}
               className="mt-1"
             />
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-muted-foreground">
               Set the accuracy threshold for color coding and alerts (0-100%). Default: 70%
             </p>
             {threshold < 0 || threshold > 100 ? (

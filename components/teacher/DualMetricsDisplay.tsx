@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ProgressBar } from './ProgressBar';
 import { ProgressIndicator } from './ProgressIndicator';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -62,7 +62,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading metrics...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading metrics...</div>
         </CardContent>
       </Card>
     );
@@ -82,7 +82,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">No metrics available</div>
+          <div className="text-center py-8 text-muted-foreground">No metrics available</div>
         </CardContent>
       </Card>
     );
@@ -109,7 +109,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
             {/* Program Progress */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                <h4 className="text-sm font-medium text-foreground/80 flex items-center gap-2">
                   Program Progress
                   <ProgressIndicator
                     accuracy={metrics.programProgress}
@@ -126,7 +126,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
                 color="auto"
                 threshold={70}
               />
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {metrics.totalSolved.toLocaleString()} / {metrics.totalAssigned.toLocaleString()} questions solved
               </p>
             </div>
@@ -134,7 +134,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
             {/* Concept Mastery */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                <h4 className="text-sm font-medium text-foreground/80 flex items-center gap-2">
                   Concept Mastery
                   {metrics.conceptMastery !== null && (
                     <ProgressIndicator
@@ -153,7 +153,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
                 color={metrics.conceptMastery !== null ? 'auto' : 'red'}
                 threshold={70}
               />
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {metrics.totalRight.toLocaleString()} / {metrics.totalAttempted.toLocaleString()} correct
               </p>
             </div>

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 interface Note {
   id: string;
@@ -94,7 +95,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading notes...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading notes...</div>
         </CardContent>
       </Card>
     );
@@ -139,7 +140,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
           <CardTitle>Teacher Notes</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">
+          <div className="text-center py-8 text-muted-foreground">
             <p className="mb-2">No teacher notes available.</p>
             <p className="text-sm">
               {searchQuery
@@ -159,12 +160,12 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
           <CardTitle>Teacher Notes</CardTitle>
           <div className="flex flex-col sm:flex-row gap-2">
             {/* Search */}
-            <input
+            <Input
               type="text"
               placeholder="Search notes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+              className="sm:w-64"
             />
             {/* Sort */}
             <div className="flex gap-2">
@@ -172,8 +173,8 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                 onClick={() => setSortOrder('newest')}
                 className={
                   sortOrder === 'newest'
-                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-primary text-white hover:bg-primary/90'
+                    : 'bg-muted text-foreground/80 hover:bg-muted'
                 }
               >
                 Newest
@@ -182,8 +183,8 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                 onClick={() => setSortOrder('oldest')}
                 className={
                   sortOrder === 'oldest'
-                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-primary text-white hover:bg-primary/90'
+                    : 'bg-muted text-foreground/80 hover:bg-muted'
                 }
               >
                 Oldest
@@ -196,21 +197,21 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
         <div className="space-y-6">
           {childrenWithNotes.map((childData) => (
             <div key={childData.child.id} className="space-y-3">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-foreground">
                 {childData.child.username}
               </h3>
               <div className="space-y-4">
                 {childData.notes.map((note) => (
                   <div
                     key={note.id}
-                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="p-4 rounded-xl border border-border bg-card"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
                       <div className="flex-1">
-                        <div className="text-sm font-medium text-slate-900 dark:text-white mb-1">
+                        <div className="text-sm font-medium text-foreground mb-1">
                           {note.teacher.username}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400">
+                        <div className="text-xs text-muted-foreground">
                           {formatDate(note.createdAt)}
                           {note.updatedAt.getTime() !== note.createdAt.getTime() && (
                             <span className="ml-2">(updated)</span>
@@ -218,7 +219,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                         </div>
                       </div>
                     </div>
-                    <div className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+                    <div className="text-foreground/80 whitespace-pre-wrap">
                       {formatNoteContent(note.note)}
                     </div>
                   </div>

@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ProgressIndicator } from './ProgressIndicator';
 import { getProgressColorClasses } from '@/lib/progress-helpers';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface StudentWithProgress {
   id: string;
@@ -116,7 +118,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             Loading students...
           </div>
         </CardContent>
@@ -141,7 +143,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             <p className="mb-2">No students found.</p>
             <p className="text-sm">Create your first student account to get started.</p>
           </div>
@@ -159,65 +161,67 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
         {/* Filters and Sorting */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label className="text-sm font-medium text-foreground/80">
               Filter:
             </label>
-            <select
+            <NativeSelect
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="px-3 py-1 border rounded-md text-sm"
+              containerClassName="w-auto"
+              className="h-9"
             >
               <option value="all">All</option>
               <option value="green">On Track</option>
               <option value="yellow">Needs Attention</option>
               <option value="red">Struggling</option>
-            </select>
+            </NativeSelect>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label className="text-sm font-medium text-foreground/80">
               Sort by:
             </label>
-            <select
+            <NativeSelect
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-3 py-1 border rounded-md text-sm"
+              containerClassName="w-auto"
+              className="h-9"
             >
               <option value="name">Name</option>
               <option value="status">Status</option>
               <option value="accuracy">Accuracy</option>
-            </select>
+            </NativeSelect>
           </div>
         </div>
 
         {/* Students Table */}
         <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
                   Status
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Username
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Accuracy
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Created
-                </th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead className="text-right">
                   Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {filteredAndSortedStudents.map((student) => {
                 const colorClasses = getProgressColorClasses(student.color);
                 return (
-                  <tr
+                  <TableRow
                     key={student.id}
-                    className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
+                    className={`border-b border-border hover:bg-muted/50 ${
                       student.color === 'red'
                         ? 'bg-red-50/50 dark:bg-red-900/10'
                         : student.color === 'yellow'
@@ -225,26 +229,26 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
                         : ''
                     }`}
                   >
-                    <td className="px-4 py-3">
+                    <TableCell>
                       <ProgressIndicator
                         accuracy={student.accuracy}
                         threshold={threshold}
                         showLabel={true}
                         size="sm"
                       />
-                    </td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       {student.username}
-                    </td>
-                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                    </TableCell>
+                    <TableCell>
                       {student.accuracy !== null
                         ? `${student.accuracy.toFixed(1)}%`
                         : 'N/A'}
-                    </td>
-                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                    </TableCell>
+                    <TableCell>
                       {formatDate(student.createdAt)}
-                    </td>
-                    <td className="px-4 py-3 text-right">
+                    </TableCell>
+                    <TableCell className="text-right">
                       <Button
                         variant="outline"
                         size="sm"
@@ -252,12 +256,12 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
                       >
                         View
                       </Button>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 );
               })}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </CardContent>
     </Card>

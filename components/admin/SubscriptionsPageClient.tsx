@@ -5,9 +5,10 @@ import { SubscriptionList } from './SubscriptionList';
 import { SubscriptionForm } from './SubscriptionForm';
 import { PaymentForm } from './PaymentForm';
 import { PaymentHistory } from './PaymentHistory';
-import { ConfirmDialog } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface Subscription {
   id: string;
@@ -185,7 +186,7 @@ export function SubscriptionsPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-slate-500">Loading subscriptions...</div>
+          <div className="text-center py-12 text-muted-foreground">Loading subscriptions...</div>
         </CardContent>
       </Card>
     );
@@ -211,7 +212,7 @@ export function SubscriptionsPageClient() {
               <CardContent className="pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">
+                    <h3 className="text-lg font-semibold text-foreground mb-2">
                       Expiration Summary
                     </h3>
                     <div className="flex flex-wrap gap-4 text-sm">
@@ -221,29 +222,30 @@ export function SubscriptionsPageClient() {
                       <span className="text-yellow-600 dark:text-yellow-400">
                         Warning ({subscriptions.filter(s => s.expirationInfo?.status === 'warning').length})
                       </span>
-                      <span className="text-blue-600 dark:text-blue-400">
+                      <span className="text-primary">
                         Info ({subscriptions.filter(s => s.expirationInfo?.status === 'info').length})
                       </span>
-                      <span className="text-slate-600 dark:text-slate-400">
+                      <span className="text-muted-foreground">
                         Expired ({subscriptions.filter(s => s.expirationInfo?.status === 'expired').length})
                       </span>
                     </div>
                   </div>
                   <div className="flex gap-2">
                     <Button
-                      variant={showExpiringOnly ? 'primary' : 'outline'}
+                      variant={showExpiringOnly ? 'default' : 'outline'}
                       onClick={() => setShowExpiringOnly(!showExpiringOnly)}
                     >
                       {showExpiringOnly ? 'Show All' : 'Show Expiring Only'}
                     </Button>
-                    <select
+                    <NativeSelect
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as 'created' | 'expiration')}
-                      className="px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      containerClassName="w-auto"
+                      className="h-9"
                     >
                       <option value="created">Sort by Created</option>
                       <option value="expiration">Sort by Expiration</option>
-                    </select>
+                    </NativeSelect>
                   </div>
                 </div>
               </CardContent>
@@ -295,7 +297,7 @@ export function SubscriptionsPageClient() {
         message={`Are you sure you want to delete the subscription for "${deletingSubscription?.teacher.username}"? This action cannot be undone.`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

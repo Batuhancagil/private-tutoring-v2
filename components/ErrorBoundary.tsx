@@ -2,6 +2,7 @@
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { logError } from '@/lib/error-logger';
+import { Button } from '@/components/ui/button';
 
 interface Props {
   children: ReactNode;
@@ -59,8 +60,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
       // Default fallback UI
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
-          <div className="max-w-md w-full bg-white shadow-lg rounded-xl p-6">
+        <div className="min-h-screen flex items-center justify-center bg-muted/50 px-4">
+          <div className="max-w-md w-full bg-card shadow-lg rounded-xl p-6">
             <div className="flex items-center justify-center w-12 h-12 mx-auto bg-red-100 rounded-full mb-4">
               <svg
                 className="w-6 h-6 text-red-600"
@@ -76,34 +77,32 @@ export class ErrorBoundary extends Component<Props, State> {
                 />
               </svg>
             </div>
-            <h2 className="text-xl font-semibold text-slate-900 text-center mb-2">
+            <h2 className="text-xl font-semibold text-foreground text-center mb-2">
               Something went wrong
             </h2>
-            <p className="text-slate-600 text-center mb-6">
+            <p className="text-muted-foreground text-center mb-6">
               We&apos;re sorry, but something unexpected happened. Please try refreshing the page.
             </p>
             <div className="flex gap-3">
-              <button
-                onClick={() => window.location.reload()}
-                className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
-              >
+              <Button className="flex-1" onClick={() => window.location.reload()}>
                 Refresh Page
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="secondary"
+                className="flex-1"
                 onClick={() => {
                   this.setState({ hasError: false, error: null });
                 }}
-                className="flex-1 bg-slate-200 text-slate-800 px-4 py-2 rounded-md hover:bg-slate-300 transition-colors"
               >
                 Try Again
-              </button>
+              </Button>
             </div>
             {process.env.NODE_ENV !== 'production' && this.state.error && (
-              <details className="mt-4 p-4 bg-slate-50 rounded-md">
-                <summary className="cursor-pointer text-sm font-medium text-slate-700 mb-2">
+              <details className="mt-4 p-4 bg-muted/50 rounded-md">
+                <summary className="cursor-pointer text-sm font-medium text-foreground/80 mb-2">
                   Error Details (Development Only)
                 </summary>
-                <pre className="text-xs text-slate-600 overflow-auto">
+                <pre className="text-xs text-muted-foreground overflow-auto">
                   {this.state.error.toString()}
                   {this.state.error.stack && `\n\n${this.state.error.stack}`}
                 </pre>

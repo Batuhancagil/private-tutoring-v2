@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ParentAssignment } from './ParentAssignment';
 import { ParentList } from './ParentList';
 import { DualMetricsDisplay } from './DualMetricsDisplay';
@@ -71,8 +71,8 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
   if (loading) {
     return (
       <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900 dark:border-white"></div>
-        <p className="mt-4 text-slate-600 dark:text-slate-400">Loading student details...</p>
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
+        <p className="mt-4 text-muted-foreground">Loading student details...</p>
       </div>
     );
   }
@@ -97,24 +97,24 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
         <CardContent>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label className="text-sm font-medium text-foreground/80">
                 Username
               </label>
-              <p className="mt-1 text-slate-900 dark:text-white">{student.username}</p>
+              <p className="mt-1 text-foreground">{student.username}</p>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label className="text-sm font-medium text-foreground/80">
                 Created At
               </label>
-              <p className="mt-1 text-slate-900 dark:text-white">
+              <p className="mt-1 text-foreground">
                 {formatDate(student.createdAt)}
               </p>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label className="text-sm font-medium text-foreground/80">
                 Last Updated
               </label>
-              <p className="mt-1 text-slate-900 dark:text-white">
+              <p className="mt-1 text-foreground">
                 {formatDate(student.updatedAt)}
               </p>
             </div>
@@ -136,33 +136,33 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">Right</p>
+                    <p className="text-sm text-muted-foreground">Right</p>
                     <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                       {detailData.questionCounts.right.toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">Wrong</p>
+                    <p className="text-sm text-muted-foreground">Wrong</p>
                     <p className="text-2xl font-bold text-red-600 dark:text-red-400">
                       {detailData.questionCounts.wrong.toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">Empty</p>
-                    <p className="text-2xl font-bold text-slate-600 dark:text-slate-400">
+                    <p className="text-sm text-muted-foreground">Empty</p>
+                    <p className="text-2xl font-bold text-muted-foreground">
                       {detailData.questionCounts.empty.toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">Bonus</p>
-                    <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                    <p className="text-sm text-muted-foreground">Bonus</p>
+                    <p className="text-2xl font-bold text-primary">
                       {detailData.questionCounts.bonus.toLocaleString()}
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 pt-4 border-t">
-                  <p className="text-sm text-slate-600 dark:text-slate-400">Total Questions</p>
-                  <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                  <p className="text-sm text-muted-foreground">Total Questions</p>
+                  <p className="text-2xl font-bold text-foreground">
                     {detailData.questionCounts.total.toLocaleString()}
                   </p>
                 </div>
@@ -186,12 +186,12 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
                   {detailData.topics.map((topic: any) => (
                     <div
                       key={topic.id}
-                      className="p-4 border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800"
+                      className="p-4 border rounded-xl hover:bg-muted/50"
                     >
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
-                            <h4 className="font-semibold text-slate-900 dark:text-white">
+                            <h4 className="font-semibold text-foreground">
                               {topic.name}
                             </h4>
                             {topic.progress && (
@@ -203,11 +203,11 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
                               />
                             )}
                           </div>
-                          <p className="text-sm text-slate-600 dark:text-slate-400">
+                          <p className="text-sm text-muted-foreground">
                             Lesson: {topic.lesson.name}
                           </p>
                           {topic.progress && (
-                            <div className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                            <div className="mt-2 text-sm text-muted-foreground">
                               <p>
                                 Accuracy: {topic.progress.accuracy !== null ? `${topic.progress.accuracy.toFixed(1)}%` : 'N/A'}
                               </p>

@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import { ConversationList } from './ConversationList';
 import { MessageThread } from './MessageThread';
 import { RecipientSelector } from './RecipientSelector';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 import { UserRole } from '@prisma/client';
+import { Textarea } from '@/components/ui/textarea';
 
 interface Message {
   id: string;
@@ -239,10 +240,10 @@ export function MessagesPageClient() {
 
   return (
     <div className="flex flex-col md:flex-row h-[calc(100vh-180px)] sm:h-[calc(100vh-200px)] border rounded-xl overflow-hidden">
-      <div className="flex flex-col w-full md:w-80 border-r dark:border-slate-700">
-        <div className="p-3 sm:p-4 border-b dark:border-slate-700 bg-white dark:bg-slate-800">
+      <div className="flex flex-col w-full md:w-80 border-r">
+        <div className="p-3 sm:p-4 border-b bg-card">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-semibold text-foreground">
               Conversations
             </h2>
             <Button
@@ -262,12 +263,11 @@ export function MessagesPageClient() {
                 onSelectRecipient={setSelectedRecipientId}
                 disabled={sending}
               />
-              <textarea
+              <Textarea
                 placeholder="Message..."
                 value={newMessageContent}
                 onChange={(e) => setNewMessageContent(e.target.value)}
                 rows={2}
-                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                 required
               />
               <div className="flex gap-2">

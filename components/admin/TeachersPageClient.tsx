@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { TeacherList } from './TeacherList';
 import { TeacherForm } from './TeacherForm';
-import { ConfirmDialog } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 
 interface Teacher {
@@ -103,7 +103,7 @@ export function TeachersPageClient() {
         message={`Are you sure you want to delete teacher "${deletingTeacher?.username}"? This action cannot be undone.`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

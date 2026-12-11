@@ -20,10 +20,10 @@ export default async function StudentDashboardPage() {
     <DashboardLayout>
       <div className="space-y-4 sm:space-y-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Student Dashboard
           </h1>
-          <p className="mt-1 sm:mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">
             Log your daily progress and view your assignments
           </p>
         </div>
