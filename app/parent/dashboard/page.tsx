@@ -22,7 +22,7 @@ export default async function ParentDashboardPage() {
             Veli Paneli
           </h1>
           <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">
-            View your child&apos;s progress and communicate with teachers
+            Çocuğunuzun ilerlemesini görün ve öğretmenlerle iletişim kurun
           </p>
         </div>
 

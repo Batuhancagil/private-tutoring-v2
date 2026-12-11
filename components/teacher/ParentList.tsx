@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { ResetPasswordButton } from './ResetPasswordButton';
 
 interface Parent {
   id: string;
@@ -152,15 +153,18 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
                     Eklenme: {formatDate(parent.createdAt)}
                   </p>
                 </div>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() =>
-                    setDeleteConfirm({ open: true, parent })
-                  }
-                >
-                  Kaldır
-                </Button>
+                <div className="flex gap-2">
+                  <ResetPasswordButton userId={parent.id} username={parent.username} />
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() =>
+                      setDeleteConfirm({ open: true, parent })
+                    }
+                  >
+                    Kaldır
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

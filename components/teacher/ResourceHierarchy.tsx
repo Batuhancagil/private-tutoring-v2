@@ -162,7 +162,7 @@ export function ResourceHierarchy({
                 <div className="ml-6 mt-3 space-y-3">
                   {lesson.topics.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                      No topics yet. Click &quot;Add Topic&quot; to create one.
+                      Henüz konu yok. Eklemek için &quot;Konu Ekle&quot; düğmesine tıklayın.
                     </p>
                   ) : (
                     lesson.topics.map((topic) => (
@@ -211,7 +211,7 @@ export function ResourceHierarchy({
                           <div className="ml-6 mt-2 space-y-2">
                             {topic.resources.length === 0 ? (
                               <p className="text-sm text-muted-foreground">
-                                No resources yet. Click &quot;Add Resource&quot; to create one.
+                                Henüz kaynak yok. Eklemek için &quot;Kaynak Ekle&quot; düğmesine tıklayın.
                               </p>
                             ) : (
                               topic.resources.map((resource) => (

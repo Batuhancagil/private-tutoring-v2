@@ -33,8 +33,8 @@ export default function PrivacyPage() {
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              For students under 13 years of age, we require parental consent before collecting
-              any personal information. Parents can review and manage their child&apos;s data at any time.
+              13 yaşından küçük öğrenciler için kişisel bilgi toplanmadan önce veli onayı alınır.
+              Veliler çocuklarının verilerini istedikleri zaman inceleyip yönetebilir.
             </p>
           </CardContent>
         </Card>

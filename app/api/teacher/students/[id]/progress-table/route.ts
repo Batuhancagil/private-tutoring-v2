@@ -111,7 +111,7 @@ async function GETHandler(
                 wrongCount: 0,
                 emptyCount: 0,
                 bonusCount: 0,
-                status: 'No data',
+                status: 'Veri yok',
                 color: 'red' as const,
                 lastUpdated: null,
               };

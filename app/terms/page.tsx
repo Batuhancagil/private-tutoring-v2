@@ -56,8 +56,8 @@ export default function TermsPage() {
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none">
             <p>
-              The platform is provided &quot;as is&quot; without warranties. We are not liable for any
-              damages arising from the use of the platform.
+              Platform &quot;olduğu gibi&quot; sunulur ve herhangi bir garanti verilmez. Platformun
+              kullanımından doğabilecek zararlardan sorumluluk kabul edilmez.
             </p>
           </CardContent>
         </Card>

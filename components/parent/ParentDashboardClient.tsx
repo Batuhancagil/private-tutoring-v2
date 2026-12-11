@@ -7,6 +7,7 @@ import { DateRangeSelector, DateRange } from './DateRangeSelector';
 import { LowAccuracyAlerts } from './LowAccuracyAlerts';
 import { TeacherNotes } from './TeacherNotes';
 import { NativeSelect } from '@/components/ui/native-select';
+import { ChildInsights } from './ChildInsights';
 
 interface Child {
   id: string;
@@ -154,6 +155,9 @@ export function ParentDashboardClient() {
 
       {/* Progress Graphs */}
       <ProgressGraphs data={progressData} loading={loading} dateRange={dateRange} />
+
+      {/* Streaks, badges and mock exams */}
+      {selectedChildId && <ChildInsights studentId={selectedChildId} />}
 
       {/* Teacher Notes */}
       <TeacherNotes studentId={selectedChildId || undefined} />

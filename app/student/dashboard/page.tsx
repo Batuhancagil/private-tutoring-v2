@@ -4,6 +4,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { TodaysAssignmentCard } from '@/components/student/TodaysAssignmentCard';
 import { ProgressLogForm } from '@/components/student/ProgressLogForm';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
+import { AchievementsCard } from '@/components/achievements/AchievementsCard';
 
 export default async function StudentDashboardPage() {
   const user = await getCurrentUser();
@@ -30,6 +31,7 @@ export default async function StudentDashboardPage() {
 
         <TodaysAssignmentCard />
         <ProgressLogForm />
+        <AchievementsCard url="/api/student/achievements" />
       </div>
       <OfflineIndicator />
     </DashboardLayout>

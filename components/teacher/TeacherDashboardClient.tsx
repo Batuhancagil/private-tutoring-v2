@@ -174,7 +174,7 @@ export function TeacherDashboardClient() {
           {data.students.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground mb-4">
-                You don&apos;t have any students yet.
+                Henüz öğrenciniz yok.
               </p>
               <Link href="/teacher/students">
                 <Button>İlk Öğrencinizi Ekleyin</Button>

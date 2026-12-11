@@ -19,7 +19,7 @@ export interface Badge {
   description: string;
   earned: boolean;
   earnedOn?: string; // YYYY-MM-DD
-  progress?: { current: number; target: number };
+  progress?: { current: number; target: number; unit?: string };
 }
 
 export interface Achievements {
@@ -138,7 +138,10 @@ export function computeAchievements(logs: DailyLog[], today: Date): Achievements
       title: 'Keskin Nişancı',
       description: 'Son 7 günde en az 200 soruda %85 doğruluk',
       earned: weekAnswered >= 200 && (weekAccuracy ?? 0) >= 85,
-      progress: { current: Math.min(weekAnswered, 200), target: 200 },
+      progress:
+        weekAnswered >= 200
+          ? { current: Math.min(Math.round(weekAccuracy ?? 0), 85), target: 85, unit: '%' }
+          : { current: weekAnswered, target: 200 },
     },
   ];
 

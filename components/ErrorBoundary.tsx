@@ -81,7 +81,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Bir şeyler ters gitti
             </h2>
             <p className="text-muted-foreground text-center mb-6">
-              We&apos;re sorry, but something unexpected happened. Please try refreshing the page.
+              Beklenmeyen bir hata oluştu. Lütfen sayfayı yenileyin.
             </p>
             <div className="flex gap-3">
               <Button className="flex-1" onClick={() => window.location.reload()}>

@@ -66,7 +66,7 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="h-5 w-32 bg-muted rounded animate-pulse"></div>
@@ -82,7 +82,7 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
@@ -95,7 +95,7 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
@@ -113,7 +113,7 @@ export function TodaysAssignmentCard() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>

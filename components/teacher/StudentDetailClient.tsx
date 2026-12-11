@@ -10,6 +10,9 @@ import { DualMetricsDisplay } from './DualMetricsDisplay';
 import { ProgressIndicator } from './ProgressIndicator';
 import { AlertList } from './AlertList';
 import { ProgressTable } from './ProgressTable';
+import { ResetPasswordButton } from './ResetPasswordButton';
+import { ExamsPanel } from '@/components/exams/ExamsPanel';
+import { AchievementsCard } from '@/components/achievements/AchievementsCard';
 
 interface Student {
   id: string;
@@ -91,8 +94,9 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
     <div className="space-y-6">
       {/* Student Information */}
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
           <CardTitle>Öğrenci Bilgileri</CardTitle>
+          <ResetPasswordButton userId={student.id} username={student.username} />
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -229,6 +233,15 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
           <ProgressTable studentId={student.id} threshold={70} />
         </>
       )}
+
+      {/* Streaks & badges */}
+      <AchievementsCard url={`/api/teacher/students/${student.id}/achievements`} />
+
+      {/* Mock exams */}
+      <ExamsPanel
+        apiBase={`/api/teacher/students/${student.id}/exams`}
+        description="Öğrencinin deneme sonuçları. Öğrenci de kendi hesabından ekleyebilir."
+      />
 
       {/* Parent Assignment */}
       <ParentAssignment

@@ -124,7 +124,7 @@ function LoginForm() {
                     type="text"
                     autoComplete="username"
                     required
-                    placeholder="your.username"
+                    placeholder="kullanici.adi"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     disabled={loading}

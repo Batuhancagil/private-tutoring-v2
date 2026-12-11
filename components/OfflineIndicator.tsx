@@ -99,7 +99,7 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
-                You&apos;re offline
+                Çevrimdışısın
               </p>
               {pendingCount > 0 && (
                 <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">

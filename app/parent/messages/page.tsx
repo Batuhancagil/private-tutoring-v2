@@ -25,7 +25,7 @@ export default async function ParentMessagesPage() {
             Mesajlar
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Communicate with your child&apos;s teacher
+            Çocuğunuzun öğretmeniyle iletişim kurun
           </p>
         </div>
 

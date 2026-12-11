@@ -513,7 +513,7 @@ export function ProgressLogForm() {
                 ⚠ İlerleme çevrimdışı kaydedildi
               </p>
               <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">
-                Your progress has been saved locally and will sync automatically when you&apos;re back online.
+                İlerlemen cihazına kaydedildi; tekrar çevrimiçi olduğunda otomatik senkronize edilecek.
               </p>
             </div>
           )}

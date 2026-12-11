@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { StudentList, StudentListRef } from './StudentList';
 import { StudentForm } from './StudentForm';
+import { StudentImportDialog } from './StudentImportDialog';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Button } from '@/components/ui/button';
 
@@ -76,7 +77,8 @@ export function StudentsPageClient() {
     <>
       {!showForm ? (
         <>
-          <div className="flex justify-end mb-4">
+          <div className="flex flex-wrap justify-end gap-2 mb-4">
+            <StudentImportDialog onImported={() => studentListRef.current?.refresh()} />
             <Button onClick={handleCreateClick}>Öğrenci Oluştur</Button>
           </div>
           <StudentList ref={studentListRef} onEdit={handleEdit} onDelete={handleDelete} />
