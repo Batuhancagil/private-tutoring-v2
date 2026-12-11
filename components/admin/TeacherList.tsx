@@ -72,7 +72,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
         );
       default:
         return (
-          <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-gray-700 dark:text-gray-200">
+          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-800 dark:bg-slate-700 dark:text-slate-200">
             None
           </span>
         );
@@ -83,7 +83,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             Loading teachers...
           </div>
         </CardContent>
@@ -108,7 +108,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             <p className="mb-2">No teachers found.</p>
             <p className="text-sm">Create your first teacher account to get started.</p>
           </div>
@@ -126,17 +126,17 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+              <tr className="border-b border-slate-200 dark:border-slate-700">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Username
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Created
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Subscription
                 </th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-right text-sm font-medium text-slate-700 dark:text-slate-300">
                   Actions
                 </th>
               </tr>
@@ -145,12 +145,12 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
               {teachers.map((teacher) => (
                 <tr
                   key={teacher.id}
-                  className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                  className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50"
                 >
-                  <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">
+                  <td className="px-4 py-3 text-sm text-slate-900 dark:text-white">
                     {teacher.username}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+                  <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
                     {formatDate(teacher.createdAt)}
                   </td>
                   <td className="px-4 py-3 text-sm">

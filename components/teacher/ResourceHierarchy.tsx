@@ -85,7 +85,7 @@ export function ResourceHierarchy({
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             <p className="mb-2">No lessons found.</p>
             <p className="text-sm">Create your first lesson to get started.</p>
           </div>
@@ -104,17 +104,17 @@ export function ResourceHierarchy({
           {hierarchy.lessons.map((lesson) => (
             <div
               key={lesson.id}
-              className="border border-gray-200 dark:border-gray-700 rounded-lg p-4"
+              className="border border-slate-200 dark:border-slate-700 rounded-xl p-4"
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => toggleLesson(lesson.id)}
-                    className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                    className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   >
                     {expandedLessons.has(lesson.id) ? '▼' : '▶'}
                   </button>
-                  <h3 className="font-semibold text-lg text-gray-900 dark:text-white">
+                  <h3 className="font-semibold text-lg text-slate-900 dark:text-white">
                     {lesson.name}
                   </h3>
                   {(lesson.isGlobal ?? lesson.teacherId === null) && (
@@ -123,7 +123,7 @@ export function ResourceHierarchy({
                     </span>
                   )}
                   {!(lesson.isGlobal ?? lesson.teacherId === null) && (
-                    <span className="px-2 py-1 text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 rounded border border-gray-200 dark:border-gray-700">
+                    <span className="px-2 py-1 text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 rounded border border-slate-200 dark:border-slate-700">
                       Custom
                     </span>
                   )}
@@ -161,24 +161,24 @@ export function ResourceHierarchy({
               {expandedLessons.has(lesson.id) && lesson.topics && (
                 <div className="ml-6 mt-3 space-y-3">
                   {lesson.topics.length === 0 ? (
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
                       No topics yet. Click &quot;Add Topic&quot; to create one.
                     </p>
                   ) : (
                     lesson.topics.map((topic) => (
                       <div
                         key={topic.id}
-                        className="border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-800/50"
+                        className="border border-slate-200 dark:border-slate-700 rounded-xl p-3 bg-slate-50 dark:bg-slate-800/50"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => toggleTopic(topic.id)}
-                              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                              className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                             >
                               {expandedTopics.has(topic.id) ? '▼' : '▶'}
                             </button>
-                            <h4 className="font-medium text-gray-900 dark:text-white">
+                            <h4 className="font-medium text-slate-900 dark:text-white">
                               {topic.name}
                             </h4>
                           </div>
@@ -210,22 +210,22 @@ export function ResourceHierarchy({
                         {expandedTopics.has(topic.id) && topic.resources && (
                           <div className="ml-6 mt-2 space-y-2">
                             {topic.resources.length === 0 ? (
-                              <p className="text-sm text-gray-500 dark:text-gray-400">
+                              <p className="text-sm text-slate-500 dark:text-slate-400">
                                 No resources yet. Click &quot;Add Resource&quot; to create one.
                               </p>
                             ) : (
                               topic.resources.map((resource) => (
                                 <div
                                   key={resource.id}
-                                  className="flex items-center justify-between p-2 border border-gray-200 dark:border-gray-700 rounded bg-white dark:bg-gray-900"
+                                  className="flex items-center justify-between p-2 border border-slate-200 dark:border-slate-700 rounded bg-white dark:bg-slate-900"
                                 >
                                   <div>
-                                    <p className="font-medium text-sm text-gray-900 dark:text-white">
+                                    <p className="font-medium text-sm text-slate-900 dark:text-white">
                                       {resource.name}
                                     </p>
                                     {resource.questionCount !== null &&
                                       resource.questionCount !== undefined && (
-                                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
                                           {resource.questionCount} questions
                                         </p>
                                       )}

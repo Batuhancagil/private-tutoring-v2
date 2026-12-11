@@ -176,7 +176,7 @@ export function SubscriptionForm({
               value={teacherId}
               onChange={(e) => setTeacherId(e.target.value)}
               disabled={loading || loadingTeachers || isEditMode}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               required
             >
               <option value="">Select a teacher</option>
@@ -187,7 +187,7 @@ export function SubscriptionForm({
               ))}
             </select>
             {isEditMode && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Teacher cannot be changed for existing subscriptions
               </p>
             )}

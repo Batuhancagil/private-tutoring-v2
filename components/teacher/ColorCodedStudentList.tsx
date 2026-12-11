@@ -116,7 +116,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             Loading students...
           </div>
         </CardContent>
@@ -141,7 +141,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             <p className="mb-2">No students found.</p>
             <p className="text-sm">Create your first student account to get started.</p>
           </div>
@@ -159,7 +159,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
         {/* Filters and Sorting */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
               Filter:
             </label>
             <select
@@ -174,7 +174,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
             </select>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
               Sort by:
             </label>
             <select
@@ -193,20 +193,20 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+              <tr className="border-b border-slate-200 dark:border-slate-700">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Status
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Username
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Accuracy
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Created
                 </th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-right text-sm font-medium text-slate-700 dark:text-slate-300">
                   Actions
                 </th>
               </tr>
@@ -217,7 +217,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
                 return (
                   <tr
                     key={student.id}
-                    className={`border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 ${
+                    className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
                       student.color === 'red'
                         ? 'bg-red-50/50 dark:bg-red-900/10'
                         : student.color === 'yellow'
@@ -233,15 +233,15 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
                         size="sm"
                       />
                     </td>
-                    <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
+                    <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
                       {student.username}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
                       {student.accuracy !== null
                         ? `${student.accuracy.toFixed(1)}%`
                         : 'N/A'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+                    <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
                       {formatDate(student.createdAt)}
                     </td>
                     <td className="px-4 py-3 text-right">

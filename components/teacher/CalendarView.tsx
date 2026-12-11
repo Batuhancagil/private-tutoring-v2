@@ -173,7 +173,7 @@ export function CalendarView({
           {weekDays.map((day) => (
             <div
               key={day}
-              className="text-center text-xs font-semibold text-gray-600 dark:text-gray-400 py-2 hidden sm:block"
+              className="text-center text-xs font-semibold text-slate-600 dark:text-slate-400 py-2 hidden sm:block"
             >
               {day}
             </div>
@@ -183,7 +183,7 @@ export function CalendarView({
             {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, idx) => (
               <div
                 key={idx}
-                className="text-center text-xs font-semibold text-gray-600 dark:text-gray-400 py-2"
+                className="text-center text-xs font-semibold text-slate-600 dark:text-slate-400 py-2"
               >
                 {day}
               </div>
@@ -204,8 +204,8 @@ export function CalendarView({
                 key={index}
                 onClick={() => handleDayClick(day)}
                 className={`
-                  min-h-[80px] sm:min-h-[100px] border border-gray-200 dark:border-gray-700 rounded p-1 sm:p-2
-                  cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors
+                  min-h-[80px] sm:min-h-[100px] border border-slate-200 dark:border-slate-700 rounded p-1 sm:p-2
+                  cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors
                   ${!isCurrentMonthDay ? 'opacity-40' : ''}
                   ${isTodayDate ? 'ring-2 ring-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''}
                 `}
@@ -214,7 +214,7 @@ export function CalendarView({
                   <span
                     className={`
                       text-xs sm:text-sm font-medium
-                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-900 dark:text-white'}
+                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-900 dark:text-white'}
                     `}
                   >
                     {formatCalendarDate(day, 'd')}
@@ -235,7 +235,7 @@ export function CalendarView({
                       <div
                         key={assignment.id}
                         className={`text-[10px] sm:text-xs px-1 sm:px-1.5 py-0.5 rounded truncate ${
-                          isPast ? 'opacity-50 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400' : ''
+                          isPast ? 'opacity-50 bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-400' : ''
                         }`}
                         style={isPast ? {} : { backgroundColor: color + '40', color: color }}
                         onMouseEnter={(e) => handleAssignmentHover(assignment, e)}
@@ -249,7 +249,7 @@ export function CalendarView({
                     );
                   })}
                   {dayAssignments.length > 2 && (
-                    <div className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 px-1 sm:px-1.5">
+                    <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 px-1 sm:px-1.5">
                       +{dayAssignments.length - 2}
                     </div>
                   )}
@@ -281,21 +281,21 @@ export function CalendarView({
               <div
                 key={index}
                 className={`
-                  border border-gray-200 dark:border-gray-700 rounded p-3
+                  border border-slate-200 dark:border-slate-700 rounded p-3
                   ${isTodayDate ? 'ring-2 ring-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''}
                 `}
               >
                 <div className="text-center mb-2">
-                  <div className="text-xs text-gray-600 dark:text-gray-400">{day}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400">{day}</div>
                   <div
                     className={`
                       text-lg font-semibold mt-1
-                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-900 dark:text-white'}
+                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-900 dark:text-white'}
                     `}
                   >
                     {formatCalendarDate(calendarDay, 'd')}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
                     {formatCalendarDate(calendarDay, 'MMM')}
                   </div>
                 </div>
@@ -314,7 +314,7 @@ export function CalendarView({
                       <div
                         key={assignment.id}
                         className={`text-xs p-2 rounded border ${
-                          isPast ? 'opacity-50 border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800' : ''
+                          isPast ? 'opacity-50 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800' : ''
                         }`}
                         style={isPast ? {} : { borderColor: color, backgroundColor: color + '20' }}
                         onMouseEnter={(e) => handleAssignmentHover(assignment, e)}
@@ -323,19 +323,19 @@ export function CalendarView({
                       >
                         <div className="font-medium" style={isPast ? { color: '#6B7280' } : { color }}>
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-[10px] text-gray-500">(Past)</span>}
+                          {isPast && <span className="ml-2 text-[10px] text-slate-500">(Past)</span>}
                         </div>
-                        <div className="text-gray-700 dark:text-gray-300 mt-1">
+                        <div className="text-slate-700 dark:text-slate-300 mt-1">
                           {assignment.topic.name}
                         </div>
-                        <div className="text-gray-500 dark:text-gray-400 mt-1">
+                        <div className="text-slate-500 dark:text-slate-400 mt-1">
                           {assignment.questionCount} questions
                         </div>
                       </div>
                     );
                   })}
                   {dayAssignments.length === 0 && (
-                    <div className="text-xs text-gray-400 dark:text-gray-600 text-center py-4">
+                    <div className="text-xs text-slate-400 dark:text-slate-600 text-center py-4">
                       No assignments
                     </div>
                   )}
@@ -357,22 +357,22 @@ export function CalendarView({
                 key={index}
                 onClick={() => handleDayClick(calendarDay)}
                 className={`
-                  border border-gray-200 dark:border-gray-700 rounded-lg p-4
-                  cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors
+                  border border-slate-200 dark:border-slate-700 rounded-xl p-4
+                  cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors
                   ${isTodayDate ? 'ring-2 ring-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''}
                 `}
               >
                 <div className="text-center mb-3">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">{weekDaysShort[index]}</div>
+                  <div className="text-sm text-slate-600 dark:text-slate-400">{weekDaysShort[index]}</div>
                   <div
                     className={`
                       text-xl font-semibold mt-1
-                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-900 dark:text-white'}
+                      ${isTodayDate ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-900 dark:text-white'}
                     `}
                   >
                     {formatCalendarDate(calendarDay, 'd')}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
                     {formatCalendarDate(calendarDay, 'MMM yyyy')}
                   </div>
                 </div>
@@ -391,26 +391,26 @@ export function CalendarView({
                       <div
                         key={assignment.id}
                         className={`text-sm p-3 rounded border ${
-                          isPast ? 'opacity-50 border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800' : ''
+                          isPast ? 'opacity-50 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800' : ''
                         }`}
                         style={isPast ? {} : { borderColor: color, backgroundColor: color + '20' }}
                         onClick={(e) => handleAssignmentClick(assignment, e)}
                       >
                         <div className="font-medium" style={isPast ? { color: '#6B7280' } : { color }}>
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-xs text-gray-500">(Past)</span>}
+                          {isPast && <span className="ml-2 text-xs text-slate-500">(Past)</span>}
                         </div>
-                        <div className="text-gray-700 dark:text-gray-300 mt-1">
+                        <div className="text-slate-700 dark:text-slate-300 mt-1">
                           {assignment.topic.name}
                         </div>
-                        <div className="text-gray-500 dark:text-gray-400 mt-1">
+                        <div className="text-slate-500 dark:text-slate-400 mt-1">
                           {assignment.questionCount} questions
                         </div>
                       </div>
                     );
                   })}
                   {dayAssignments.length === 0 && (
-                    <div className="text-sm text-gray-400 dark:text-gray-600 text-center py-4">
+                    <div className="text-sm text-slate-400 dark:text-slate-600 text-center py-4">
                       No assignments
                     </div>
                   )}
@@ -434,12 +434,12 @@ export function CalendarView({
       <div className="w-full">
         <div
           className={`
-            border border-gray-200 dark:border-gray-700 rounded-lg p-6
+            border border-slate-200 dark:border-slate-700 rounded-xl p-6
             ${isTodayDate ? 'ring-2 ring-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : ''}
           `}
         >
           <div className="text-center mb-6">
-            <div className="text-2xl font-bold text-gray-900 dark:text-white">
+            <div className="text-2xl font-bold text-slate-900 dark:text-white">
               {formatCalendarDate(day, 'EEEE, MMMM d, yyyy')}
             </div>
             {isTodayDate && (
@@ -460,8 +460,8 @@ export function CalendarView({
               return (
                 <div
                   key={assignment.id}
-                  className={`p-4 rounded-lg border-2 cursor-pointer hover:shadow-md transition-shadow ${
-                    isPast ? 'opacity-50 border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900' : ''
+                  className={`p-4 rounded-xl border-2 cursor-pointer hover:shadow-md transition-shadow ${
+                    isPast ? 'opacity-50 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900' : ''
                   }`}
                   style={isPast ? {} : { borderColor: color }}
                   onMouseEnter={(e) => handleAssignmentHover(assignment, e)}
@@ -475,18 +475,18 @@ export function CalendarView({
                           className="w-3 h-3 rounded-full"
                           style={{ backgroundColor: color }}
                         />
-                        <span className="font-semibold text-gray-900 dark:text-white">
+                        <span className="font-semibold text-slate-900 dark:text-white">
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">(Past)</span>}
+                          {isPast && <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">(Past)</span>}
                         </span>
                       </div>
-                      <div className="text-lg font-medium text-gray-900 dark:text-white mb-1">
+                      <div className="text-lg font-medium text-slate-900 dark:text-white mb-1">
                         {assignment.topic.name}
                       </div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="text-sm text-slate-600 dark:text-slate-400">
                         {assignment.topic.lesson.name}
                       </div>
-                      <div className="mt-2 flex gap-4 text-sm text-gray-600 dark:text-gray-400">
+                      <div className="mt-2 flex gap-4 text-sm text-slate-600 dark:text-slate-400">
                         <span>{assignment.questionCount} questions</span>
                         <span>{assignment.dailyTarget} questions/day</span>
                         {assignment.examMode && (
@@ -495,7 +495,7 @@ export function CalendarView({
                           </span>
                         )}
                         {isPast && (
-                          <span className="px-2 py-0.5 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded text-xs">
+                          <span className="px-2 py-0.5 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 rounded text-xs">
                             Past Assignment
                           </span>
                         )}
@@ -506,7 +506,7 @@ export function CalendarView({
               );
             })}
             {dayAssignments.length === 0 && (
-              <div className="text-center py-12 text-gray-400 dark:text-gray-600">
+              <div className="text-center py-12 text-slate-400 dark:text-slate-600">
                 No assignments for this day
               </div>
             )}
@@ -535,7 +535,7 @@ export function CalendarView({
   return (
     <div className="w-full h-full flex flex-col">
       {/* Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 p-2 bg-gray-50 dark:bg-gray-800 rounded">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 p-2 bg-slate-50 dark:bg-slate-800 rounded">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm font-medium hidden sm:inline">View:</span>
           <button
@@ -543,7 +543,7 @@ export function CalendarView({
             className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'monthly'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Monthly
@@ -553,7 +553,7 @@ export function CalendarView({
             className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'weekly'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Weekly
@@ -563,7 +563,7 @@ export function CalendarView({
             className={`px-2 sm:px-3 py-1 text-xs sm:text-sm rounded ${
               viewType === 'daily'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Daily
@@ -573,23 +573,23 @@ export function CalendarView({
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-end">
           <button
             onClick={handlePrev}
-            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600 min-h-[32px] min-w-[32px]"
+            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-h-[32px] min-w-[32px]"
             aria-label="Previous"
           >
             ←
           </button>
           <button
             onClick={handleToday}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Today
           </button>
-          <span className="text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 min-w-[150px] sm:min-w-[200px] text-center">
+          <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 min-w-[150px] sm:min-w-[200px] text-center">
             {getPeriodLabel()}
           </span>
           <button
             onClick={handleNext}
-            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600 min-h-[32px] min-w-[32px]"
+            className="px-2 sm:px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 min-h-[32px] min-w-[32px]"
             aria-label="Next"
           >
             →
@@ -640,7 +640,7 @@ export function CalendarView({
       >
         <div className="space-y-3">
           {selectedDayAssignments.length === 0 ? (
-            <div className="text-center py-8 text-gray-400 dark:text-gray-600">
+            <div className="text-center py-8 text-slate-400 dark:text-slate-600">
               No assignments for this day
             </div>
           ) : (
@@ -651,7 +651,7 @@ export function CalendarView({
               return (
                 <div
                   key={assignment.id}
-                  className="p-4 rounded-lg border-2"
+                  className="p-4 rounded-xl border-2"
                   style={{ borderColor: color }}
                 >
                   <div className="flex items-start justify-between">
@@ -661,17 +661,17 @@ export function CalendarView({
                           className="w-3 h-3 rounded-full"
                           style={{ backgroundColor: color }}
                         />
-                        <span className="font-semibold text-gray-900 dark:text-white">
+                        <span className="font-semibold text-slate-900 dark:text-white">
                           {assignment.student.username}
                         </span>
                       </div>
-                      <div className="text-lg font-medium text-gray-900 dark:text-white mb-1">
+                      <div className="text-lg font-medium text-slate-900 dark:text-white mb-1">
                         {assignment.topic.name}
                       </div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                      <div className="text-sm text-slate-600 dark:text-slate-400 mb-2">
                         {assignment.topic.lesson.name}
                       </div>
-                      <div className="grid grid-cols-2 gap-4 text-sm text-gray-600 dark:text-gray-400">
+                      <div className="grid grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-400">
                         <div>
                           <span className="font-medium">Start:</span>{' '}
                           {startDate.toLocaleDateString('en-US', {

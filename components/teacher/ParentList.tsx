@@ -95,7 +95,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-4 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-4 text-center text-slate-600 dark:text-slate-400">
             Loading parents...
           </div>
         </CardContent>
@@ -123,7 +123,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
           <CardTitle>Assigned Parents</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="py-4 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-4 text-center text-slate-600 dark:text-slate-400">
             <p>No parents assigned to this student.</p>
           </div>
         </CardContent>
@@ -142,13 +142,13 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
             {parents.map((parent) => (
               <div
                 key={parent.id}
-                className="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg"
+                className="flex items-center justify-between p-3 border border-slate-200 dark:border-slate-700 rounded-xl"
               >
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-white">
+                  <p className="font-medium text-slate-900 dark:text-white">
                     {parent.username}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-slate-600 dark:text-slate-400">
                     Added {formatDate(parent.createdAt)}
                   </p>
                 </div>

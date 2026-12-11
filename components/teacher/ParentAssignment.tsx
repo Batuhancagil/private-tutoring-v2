@@ -175,11 +175,11 @@ export function ParentAssignment({
           )}
 
           {loading && availableParents.length === 0 ? (
-            <div className="py-4 text-center text-gray-600 dark:text-gray-400">
+            <div className="py-4 text-center text-slate-600 dark:text-slate-400">
               Loading parents...
             </div>
           ) : availableParents.length === 0 ? (
-            <div className="py-4 text-center text-gray-600 dark:text-gray-400">
+            <div className="py-4 text-center text-slate-600 dark:text-slate-400">
               <p className="mb-4">No parents available.</p>
               <Button onClick={() => {
                 setShowSelectForm(false);
@@ -199,7 +199,7 @@ export function ParentAssignment({
                   value={selectedParentId}
                   onChange={(e) => setSelectedParentId(e.target.value)}
                   disabled={loading}
-                  className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   required
                 >
                   <option value="">-- Select a parent --</option>

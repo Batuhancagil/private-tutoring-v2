@@ -58,7 +58,7 @@ export function SubscriptionList({
       case 'upcoming':
         return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400';
+        return 'bg-slate-100 text-slate-800 dark:bg-slate-900/20 dark:text-slate-400';
     }
   };
 
@@ -79,7 +79,7 @@ export function SubscriptionList({
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-gray-500">
+          <div className="text-center py-12 text-slate-500">
             <p className="mb-2">No subscriptions found.</p>
             <p className="text-sm">Create a subscription to get started.</p>
           </div>
@@ -97,23 +97,23 @@ export function SubscriptionList({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">
+              <tr className="border-b border-slate-200 dark:border-slate-700">
+                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   Teacher
                 </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   Start Date
                 </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   End Date
                 </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   Status
                 </th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   Payments
                 </th>
-                <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                <th className="text-right py-3 px-4 font-semibold text-slate-900 dark:text-white">
                   Actions
                 </th>
               </tr>
@@ -122,15 +122,15 @@ export function SubscriptionList({
               {subscriptions.map((subscription) => (
                 <tr
                   key={subscription.id}
-                  className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                  className="border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50"
                 >
-                  <td className="py-3 px-4 text-gray-900 dark:text-white">
+                  <td className="py-3 px-4 text-slate-900 dark:text-white">
                     {subscription.teacher.username}
                   </td>
-                  <td className="py-3 px-4 text-gray-700 dark:text-gray-300">
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
                     {formatDate(subscription.startDate)}
                   </td>
-                  <td className="py-3 px-4 text-gray-700 dark:text-gray-300">
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
                     {formatDate(subscription.endDate)}
                   </td>
                   <td className="py-3 px-4">
@@ -150,7 +150,7 @@ export function SubscriptionList({
                       )}
                     </div>
                   </td>
-                  <td className="py-3 px-4 text-gray-700 dark:text-gray-300">
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
                     {formatCurrency(getTotalPayments(subscription.id))}
                   </td>
                   <td className="py-3 px-4">

@@ -71,7 +71,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">Loading alerts...</div>
+          <div className="text-center py-8 text-slate-500">Loading alerts...</div>
         </CardContent>
       </Card>
     );
@@ -97,7 +97,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
           <CardTitle>Low Accuracy Alerts</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-slate-500">
             <p className="mb-2">No active alerts.</p>
             <p className="text-sm">Your children are performing well!</p>
           </div>
@@ -127,14 +127,14 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
         <div className="space-y-6">
           {childrenWithAlerts.map((childData) => (
             <div key={childData.child.id} className="space-y-3">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                 {childData.child.username}
               </h3>
               <div className="space-y-2">
                 {childData.alerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className={`p-4 rounded-lg border ${getSeverityColor(alert.accuracy, alert.threshold)}`}
+                    className={`p-4 rounded-xl border ${getSeverityColor(alert.accuracy, alert.threshold)}`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                       <div className="flex-1">

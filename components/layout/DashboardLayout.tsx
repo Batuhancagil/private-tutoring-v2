@@ -10,14 +10,13 @@ export async function DashboardLayout({ children }: DashboardLayoutProps) {
   const user = await getCurrentUser();
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <Navigation user={user} />
-      <main id="main-content" className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-8 py-4 sm:py-6" role="main">
-        <div className="py-2 sm:py-4 lg:py-8">
+      <div className={user ? 'lg:pl-64' : undefined}>
+        <main id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10" role="main">
           {children}
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
-

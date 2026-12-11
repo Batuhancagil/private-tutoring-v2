@@ -85,7 +85,7 @@ export function ThresholdConfig() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">Loading threshold...</div>
+          <div className="text-center py-8 text-slate-500">Loading threshold...</div>
         </CardContent>
       </Card>
     );
@@ -114,7 +114,7 @@ export function ThresholdConfig() {
               }}
               className="mt-1"
             />
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Set the accuracy threshold for color coding and alerts (0-100%). Default: 70%
             </p>
             {threshold < 0 || threshold > 100 ? (

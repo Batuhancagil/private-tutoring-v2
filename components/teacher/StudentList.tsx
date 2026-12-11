@@ -71,7 +71,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             Loading students...
           </div>
         </CardContent>
@@ -96,7 +96,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             <p className="mb-2">No students found.</p>
             <p className="text-sm">Create your first student account to get started.</p>
           </div>

@@ -57,14 +57,14 @@ export function Dialog({
       <div className="fixed inset-0 bg-black/50" />
 
       {/* Dialog */}
-      <div className="relative z-50 w-full max-w-md rounded-lg bg-white dark:bg-gray-800 shadow-xl p-6 mx-4">
+      <div className="relative z-50 w-full max-w-md rounded-xl bg-white dark:bg-slate-800 shadow-xl p-6 mx-4">
         <div className="mb-4">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
             {title}
           </h2>
         </div>
 
-        <div className="mb-6 text-gray-600 dark:text-gray-400">
+        <div className="mb-6 text-slate-600 dark:text-slate-400">
           {children}
         </div>
 

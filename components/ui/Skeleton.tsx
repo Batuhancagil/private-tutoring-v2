@@ -13,7 +13,7 @@ export function Skeleton({
   width,
   height,
 }: SkeletonProps) {
-  const baseStyles = 'animate-pulse bg-gray-200 dark:bg-gray-700 rounded';
+  const baseStyles = 'animate-pulse bg-slate-200 dark:bg-slate-700 rounded';
 
   const variantStyles = {
     text: 'h-4',

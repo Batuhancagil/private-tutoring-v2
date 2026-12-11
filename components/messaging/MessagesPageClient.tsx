@@ -55,8 +55,8 @@ export function MessagesPageClient() {
         const response = await fetch('/api/auth/me');
         const result = await response.json();
         if (response.ok) {
-          setCurrentUserId(result.data.id);
-          setCurrentUserRole(result.data.role);
+          setCurrentUserId(result.user.id);
+          setCurrentUserRole(result.user.role);
         }
       } catch (err) {
         console.error('Failed to fetch current user:', err);
@@ -238,11 +238,11 @@ export function MessagesPageClient() {
   }
 
   return (
-    <div className="flex flex-col md:flex-row h-[calc(100vh-180px)] sm:h-[calc(100vh-200px)] border rounded-lg overflow-hidden">
-      <div className="flex flex-col w-full md:w-80 border-r dark:border-gray-700">
-        <div className="p-3 sm:p-4 border-b dark:border-gray-700 bg-white dark:bg-gray-800">
+    <div className="flex flex-col md:flex-row h-[calc(100vh-180px)] sm:h-[calc(100vh-200px)] border rounded-xl overflow-hidden">
+      <div className="flex flex-col w-full md:w-80 border-r dark:border-slate-700">
+        <div className="p-3 sm:p-4 border-b dark:border-slate-700 bg-white dark:bg-slate-800">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               Conversations
             </h2>
             <Button
@@ -267,7 +267,7 @@ export function MessagesPageClient() {
                 value={newMessageContent}
                 onChange={(e) => setNewMessageContent(e.target.value)}
                 rows={2}
-                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                 required
               />
               <div className="flex gap-2">

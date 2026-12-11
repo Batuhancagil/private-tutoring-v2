@@ -146,7 +146,7 @@ export function CalendarPageClient() {
         <CardContent className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto mb-4"></div>
-            <p className="text-gray-600 dark:text-gray-400">Loading calendar...</p>
+            <p className="text-slate-600 dark:text-slate-400">Loading calendar...</p>
           </div>
         </CardContent>
       </Card>
@@ -173,7 +173,7 @@ export function CalendarPageClient() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 View Mode:
               </span>
               <Link href="/teacher/timeline">
@@ -204,13 +204,13 @@ export function CalendarPageClient() {
         <CardContent className="p-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Student:
               </label>
               <select
                 value={selectedStudentId || ''}
                 onChange={(e) => setSelectedStudentId(e.target.value || null)}
-                className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                className="px-3 py-1.5 text-sm border border-slate-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
               >
                 <option value="">All Students</option>
                 {students.map((student) => (
@@ -251,7 +251,7 @@ export function CalendarPageClient() {
       {students.length > 0 && (
         <Card>
           <CardContent className="p-4">
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
               Student Colors
             </h3>
             <div className="flex flex-wrap gap-4">
@@ -263,7 +263,7 @@ export function CalendarPageClient() {
                       className="w-4 h-4 rounded"
                       style={{ backgroundColor: color }}
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">
+                    <span className="text-sm text-slate-700 dark:text-slate-300">
                       {student.name}
                     </span>
                   </div>

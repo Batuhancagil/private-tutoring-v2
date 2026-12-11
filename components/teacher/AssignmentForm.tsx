@@ -262,7 +262,7 @@ export function AssignmentForm({
     return (
       <Card>
         <CardContent className="p-6">
-          <p className="text-gray-600 dark:text-gray-400">Loading form data...</p>
+          <p className="text-slate-600 dark:text-slate-400">Loading form data...</p>
         </CardContent>
       </Card>
     );
@@ -305,7 +305,7 @@ export function AssignmentForm({
               id="studentId"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               required
               disabled={isEditMode}
             >
@@ -324,7 +324,7 @@ export function AssignmentForm({
               id="topicId"
               value={topicId}
               onChange={(e) => setTopicId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               required
             >
               <option value="">Select a topic</option>
@@ -342,7 +342,7 @@ export function AssignmentForm({
               id="resourceId"
               value={resourceId}
               onChange={(e) => setResourceId(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="mt-1 block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               disabled={!topicId}
             >
               <option value="">No resource (optional)</option>
@@ -353,7 +353,7 @@ export function AssignmentForm({
               ))}
             </select>
             {!topicId && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Select a topic first to see available resources
               </p>
             )}
@@ -371,7 +371,7 @@ export function AssignmentForm({
               className={isEditMode && examMode ? 'opacity-50 cursor-not-allowed' : ''}
             />
             {isEditMode && examMode && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 Start date cannot be modified for exam mode assignments
               </p>
             )}
@@ -401,7 +401,7 @@ export function AssignmentForm({
               placeholder="e.g., 100"
               required
             />
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               End date will be calculated automatically based on question count and daily target
             </p>
           </div>
@@ -412,7 +412,7 @@ export function AssignmentForm({
               type="checkbox"
               checked={examMode}
               onChange={(e) => setExamMode(e.target.checked)}
-              className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+              className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded"
             />
             <Label htmlFor="examMode" className="ml-2 mb-0">
               Exam Mode (Fixed deadlines)
