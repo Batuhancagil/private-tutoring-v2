@@ -6,6 +6,11 @@ import { trackPerformance } from '@/lib/performance-monitor';
 import { checkSubscriptionAccess } from '@/lib/auth-helpers';
 import { UserRole } from '@prisma/client';
 import { z } from 'zod';
+import { rateLimit, resetRateLimit, getClientIp } from '@/lib/rate-limit';
+
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_IP_LIMIT = 30; // attempts per IP per window
+const LOGIN_USER_LIMIT = 10; // attempts per username per window
 
 const loginSchema = z.object({
   username: z.string().min(1, 'Username is required'),
@@ -21,6 +26,25 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { username, password } = loginSchema.parse(body);
+
+    // Brute-force protection: limit attempts per IP and per username
+    const ip = getClientIp(request.headers);
+    const userKey = `login:user:${username.toLowerCase()}`;
+    const ipLimit = rateLimit(`login:ip:${ip}`, LOGIN_IP_LIMIT, LOGIN_WINDOW_MS);
+    const userLimit = rateLimit(userKey, LOGIN_USER_LIMIT, LOGIN_WINDOW_MS);
+    if (!ipLimit.allowed || !userLimit.allowed) {
+      statusCode = 429;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      const retryAfter = Math.max(ipLimit.retryAfterSeconds, userLimit.retryAfterSeconds);
+      return NextResponse.json(
+        {
+          error: 'Too many login attempts. Please try again later.',
+          code: 'RATE_LIMITED',
+          retryAfterSeconds: retryAfter,
+        },
+        { status: 429, headers: { 'Retry-After': String(retryAfter) } }
+      );
+    }
 
     // Find user by username
     const user = await prisma.user.findUnique({
@@ -78,6 +102,9 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+
+    // Successful login clears the per-username counter
+    resetRateLimit(userKey);
 
     // Generate JWT token
     const token = await generateToken({

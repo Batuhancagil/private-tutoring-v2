@@ -6,6 +6,7 @@ import { logApiError } from '@/lib/error-logger';
 import { trackPerformance } from '@/lib/performance-monitor';
 import { invalidateStudentTopicProgressCache, invalidateDualMetricsCache } from '@/lib/progress-calculator';
 import { z } from 'zod';
+import { parseDateOnly, todayDate, addDays } from '@/lib/date-utils';
 
 const progressLogSchema = z.object({
   assignmentId: z.string().min(1, 'Assignment ID is required'),
@@ -29,12 +30,17 @@ async function GETHandler(request: NextRequest, user: any) {
 
   try {
     const dateParam = request.nextUrl.searchParams.get('date');
-    const targetDate = dateParam ? new Date(dateParam) : new Date();
-    targetDate.setHours(0, 0, 0, 0);
+    let targetDate: Date;
+    try {
+      targetDate = dateParam ? parseDateOnly(dateParam) : todayDate();
+    } catch {
+      statusCode = 400;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+    }
 
     // Validate date is not in the future
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayDate();
     if (targetDate > today) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;
@@ -46,9 +52,7 @@ async function GETHandler(request: NextRequest, user: any) {
     }
 
     // Validate date is not too far in the past (max 1 year)
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    oneYearAgo.setHours(0, 0, 0, 0);
+    const oneYearAgo = addDays(today, -365);
     if (targetDate < oneYearAgo) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;
@@ -160,12 +164,17 @@ async function POSTHandler(request: NextRequest, user: any) {
     }
 
     // Determine target date (default to today if not provided)
-    const targetDate = validatedData.date ? new Date(validatedData.date) : new Date();
-    targetDate.setHours(0, 0, 0, 0);
+    let targetDate: Date;
+    try {
+      targetDate = validatedData.date ? parseDateOnly(validatedData.date) : todayDate();
+    } catch {
+      statusCode = 400;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+    }
 
     // Validate date is not in the future
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayDate();
     if (targetDate > today) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;

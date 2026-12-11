@@ -15,10 +15,8 @@ const nextConfig = {
   experimental: {
     // optimizeCss: true, // Disabled - requires critters package
   },
-  env: {
-    DATABASE_URL: process.env.DATABASE_URL,
-    JWT_SECRET: process.env.JWT_SECRET,
-  },
+  // Note: secrets (DATABASE_URL, JWT_SECRET) are read from process.env at runtime
+  // on the server. Do not list them under `env`, which inlines values into bundles.
   async headers() {
     return [
       {

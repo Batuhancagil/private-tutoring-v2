@@ -7,6 +7,7 @@ import { trackPerformance } from '@/lib/performance-monitor';
 import { invalidateDualMetricsCache } from '@/lib/progress-calculator';
 import { calculateEndDate } from '@/lib/utils';
 import { z } from 'zod';
+import { todayDate, calendarDayOf } from '@/lib/date-utils';
 
 const createAssignmentSchema = z.object({
   studentId: z.string().min(1, 'Student ID is required'),
@@ -94,11 +95,9 @@ async function GETHandler(request: NextRequest, user: any) {
     });
 
     // Add computed isPast field to each assignment
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Reset time to start of day for comparison
+    const today = todayDate();
     const assignmentsWithIsPast = assignments.map((assignment) => {
-      const endDate = new Date(assignment.endDate);
-      endDate.setHours(0, 0, 0, 0);
+      const endDate = calendarDayOf(new Date(assignment.endDate));
       return {
         ...assignment,
         isPast: endDate < today,

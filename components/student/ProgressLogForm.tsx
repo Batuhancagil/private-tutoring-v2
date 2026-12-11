@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { useOnlineStatus } from '@/lib/hooks/useOnlineStatus';
 import { saveOfflineLog } from '@/lib/offline-storage';
 import { syncPendingLogs } from '@/lib/sync-manager';
+import { todayISO, toISODate, addDays, parseDateOnly } from '@/lib/date-utils';
 
 interface TodaysAssignment {
   id: string;
@@ -36,9 +37,7 @@ export function ProgressLogForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string>(
-    new Date().toISOString().split('T')[0]
-  );
+  const [selectedDate, setSelectedDate] = useState<string>(() => todayISO());
 
   const [formData, setFormData] = useState<ProgressLogData>({
     rightCount: 0,
@@ -58,15 +57,13 @@ export function ProgressLogForm() {
 
   // Get today's date in YYYY-MM-DD format
   const getTodayDateString = () => {
-    return new Date().toISOString().split('T')[0];
+    return todayISO();
   };
 
   // Get max date (today) and min date (1 year ago) for date picker
   const getMaxDate = () => getTodayDateString();
   const getMinDate = () => {
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    return oneYearAgo.toISOString().split('T')[0];
+    return toISODate(addDays(parseDateOnly(todayISO()), -365));
   };
 
   // Fetch assignment and existing log for selected date

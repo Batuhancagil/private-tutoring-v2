@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { todayISO } from '@/lib/date-utils';
 
 export type DateRangePreset = '7d' | '30d' | '90d' | 'all' | 'custom';
 
@@ -54,7 +55,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
   ];
 
   // Get today's date in YYYY-MM-DD format for max date
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayISO();
 
   return (
     <Card>

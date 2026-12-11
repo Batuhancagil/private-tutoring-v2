@@ -17,7 +17,7 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is green, status is "On track"
       expect(result.color).toBe('green');
@@ -30,20 +30,20 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is yellow, status is "Attention needed"
       expect(result.color).toBe('yellow');
       expect(result.status).toBe('Attention needed');
     });
 
-    test('[P0] 5.4-UNIT-003: Accuracy 65% < (threshold - 5%) → red', () => {
-      // Given: Accuracy is 65% (below threshold - 5%)
-      const accuracy = 65;
+    test('[P0] 5.4-UNIT-003: Accuracy 60% < (threshold - 5%) → red', () => {
+      // Given: Accuracy is 60% (below threshold - 5%; 65% is the yellow boundary)
+      const accuracy = 60;
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is red, status is "Struggling"
       expect(result.color).toBe('red');
@@ -56,7 +56,7 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is green (≥ threshold)
       expect(result.color).toBe('green');
@@ -69,7 +69,7 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is yellow (in yellow range)
       expect(result.color).toBe('yellow');
@@ -82,7 +82,7 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is red, status is "No data"
       expect(result.color).toBe('red');
@@ -95,7 +95,7 @@ describe('Story 5.4: Progress Helpers [P0]', () => {
       const threshold = 70;
 
       // When: Color is determined
-      const result = getProgressColor(accuracy, threshold);
+      const result = getProgressColor(accuracy as unknown as number | null, threshold);
 
       // Then: Color is red, status is "No data"
       expect(result.color).toBe('red');

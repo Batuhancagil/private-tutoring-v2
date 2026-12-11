@@ -4,6 +4,7 @@ import { withRole } from '@/lib/api-helpers';
 import { UserRole } from '@prisma/client';
 import { logApiError } from '@/lib/error-logger';
 import { trackPerformance } from '@/lib/performance-monitor';
+import { parseDateOnly, todayDate } from '@/lib/date-utils';
 
 /**
  * GET /api/student/assignments
@@ -19,12 +20,17 @@ async function GETHandler(request: NextRequest, user: any) {
   try {
     // Get date parameter or default to today
     const dateParam = request.nextUrl.searchParams.get('date');
-    const targetDate = dateParam ? new Date(dateParam) : new Date();
-    targetDate.setHours(0, 0, 0, 0); // Reset time to start of day for comparison
+    let targetDate: Date;
+    try {
+      targetDate = dateParam ? parseDateOnly(dateParam) : todayDate();
+    } catch {
+      statusCode = 400;
+      trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
+      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+    }
 
     // Validate date is not in the future
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayDate();
     if (targetDate > today) {
       statusCode = 400;
       const responseTime = Date.now() - startTime;

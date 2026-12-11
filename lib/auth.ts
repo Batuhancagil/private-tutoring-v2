@@ -2,8 +2,37 @@ import bcrypt from 'bcryptjs';
 import { SignJWT, jwtVerify } from 'jose';
 import { UserRole } from '@prisma/client';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const DEV_FALLBACK_SECRET = 'dev-only-insecure-secret-change-me';
 const JWT_EXPIRES_IN = '24h';
+
+/**
+ * Resolve the JWT secret at call time (not at import time, so `next build`
+ * never needs it). In production a missing or short secret is a hard error
+ * instead of silently signing tokens with a public default.
+ */
+const KNOWN_INSECURE_SECRETS = new Set([
+  'your-secret-key-change-in-production',
+  DEV_FALLBACK_SECRET,
+]);
+let warnedShortSecret = false;
+
+export function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  if (!secret || KNOWN_INSECURE_SECRETS.has(secret)) {
+    if (isProduction) {
+      throw new Error('JWT_SECRET is missing or uses a known default; set a strong secret');
+    }
+    return DEV_FALLBACK_SECRET;
+  }
+
+  if (secret.length < 32 && isProduction && !warnedShortSecret) {
+    warnedShortSecret = true;
+    console.warn('[auth] JWT_SECRET is shorter than 32 characters; use a longer random secret');
+  }
+  return secret;
+}
 
 export interface JWTPayload {
   userId: string;
@@ -14,7 +43,7 @@ export interface JWTPayload {
 
 // Convert secret string to Uint8Array for jose
 function getSecretKey(): Uint8Array {
-  return new TextEncoder().encode(JWT_SECRET);
+  return new TextEncoder().encode(getJwtSecret());
 }
 
 /**
