@@ -13,6 +13,8 @@ import { ProgressTable } from './ProgressTable';
 import { ResetPasswordButton } from './ResetPasswordButton';
 import { ExamsPanel } from '@/components/exams/ExamsPanel';
 import { AchievementsCard } from '@/components/achievements/AchievementsCard';
+import { AiSuggestionsButton } from '@/components/ai/AiSuggestionsButton';
+import { WeeklySummaryCard } from '@/components/ai/WeeklySummaryCard';
 
 interface Student {
   id: string;
@@ -96,7 +98,10 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
           <CardTitle>Öğrenci Bilgileri</CardTitle>
-          <ResetPasswordButton userId={student.id} username={student.username} />
+          <div className="flex flex-wrap items-center gap-2">
+            <AiSuggestionsButton studentId={student.id} username={student.username} />
+            <ResetPasswordButton userId={student.id} username={student.username} />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -233,6 +238,9 @@ export function StudentDetailClient({ student }: StudentDetailClientProps) {
           <ProgressTable studentId={student.id} threshold={70} />
         </>
       )}
+
+      {/* AI weekly summary (only when AI is configured) */}
+      <WeeklySummaryCard studentId={student.id} description="Öğrencinin son haftasının yapay zekâ ile hazırlanmış özeti" />
 
       {/* Streaks & badges */}
       <AchievementsCard url={`/api/teacher/students/${student.id}/achievements`} />

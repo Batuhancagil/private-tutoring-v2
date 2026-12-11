@@ -5,6 +5,7 @@ import { TodaysAssignmentCard } from '@/components/student/TodaysAssignmentCard'
 import { ProgressLogForm } from '@/components/student/ProgressLogForm';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { AchievementsCard } from '@/components/achievements/AchievementsCard';
+import { WeeklySummaryCard } from '@/components/ai/WeeklySummaryCard';
 
 export default async function StudentDashboardPage() {
   const user = await getCurrentUser();
@@ -32,6 +33,7 @@ export default async function StudentDashboardPage() {
         <TodaysAssignmentCard />
         <ProgressLogForm />
         <AchievementsCard url="/api/student/achievements" />
+        <WeeklySummaryCard description="Geçen haftan nasıl geçti? Yapay zekâ ile hazırlanmış kısa bir özet" />
       </div>
       <OfflineIndicator />
     </DashboardLayout>

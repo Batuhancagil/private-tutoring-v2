@@ -205,6 +205,21 @@ Railway provides:
 
 Access via Railway dashboard → Your Service → Logs/Metrics
 
+### AI features (optional)
+
+AI assignment suggestions and weekly summaries are hidden unless an Anthropic API
+key is set. The key is read at runtime, so no rebuild is needed:
+
+```
+ANTHROPIC_API_KEY=<key from console.anthropic.com>
+# optional, default claude-opus-5-5
+AI_MODEL=claude-opus-5-5
+```
+
+Each user can make at most 30 AI requests per hour; weekly summaries are cached
+for 6 hours per student. Nothing the AI suggests is assigned until the teacher
+approves it.
+
 ### Error monitoring with Sentry (optional)
 
 Sentry is off unless a DSN is set. To turn it on, add these variables and redeploy

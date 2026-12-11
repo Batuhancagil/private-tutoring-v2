@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Skeleton } from '@/components/ui/skeleton';
 import { AchievementsView, AchievementsData } from '@/components/achievements/AchievementsCard';
 import { ExamsPanel, Exam } from '@/components/exams/ExamsPanel';
+import { WeeklySummaryCard } from '@/components/ai/WeeklySummaryCard';
 
 interface ChildAchievements {
   child: { id: string; username: string };
@@ -31,6 +32,7 @@ export function ChildInsights({ studentId }: { studentId: string }) {
 
   return (
     <>
+      <WeeklySummaryCard key={`summary-${studentId}`} studentId={studentId} description="Çocuğunuzun son haftasının yapay zekâ ile hazırlanmış özeti" />
       <Card>
         <CardHeader>
           <CardTitle>Çalışma Düzeni</CardTitle>
