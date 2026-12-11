@@ -62,7 +62,7 @@ export function Navigation({ user }: NavigationProps) {
               href={href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'group flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 active
                   ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                   : 'text-sidebar-foreground hover:bg-muted hover:text-foreground'
@@ -118,7 +118,8 @@ export function Navigation({ user }: NavigationProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur lg:hidden">
+      <header className="pt-safe px-safe sticky top-0 z-40 border-b bg-background/90 backdrop-blur lg:hidden">
+        <div className="flex h-14 items-center justify-between">
         <Brand />
         <Button
           type="button"
@@ -131,11 +132,12 @@ export function Navigation({ user }: NavigationProps) {
           <span className="sr-only">Open menu</span>
           <Menu className="!size-5" aria-hidden="true" />
         </Button>
+        </div>
       </header>
 
       {/* Mobile drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" id="mobile-menu" className="flex w-72 flex-col px-3 py-4">
+        <SheetContent side="left" id="mobile-menu" className="flex w-72 max-w-[85%] flex-col overflow-y-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pt-[max(1rem,env(safe-area-inset-top))]">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">Main navigation links</SheetDescription>
           <Brand />

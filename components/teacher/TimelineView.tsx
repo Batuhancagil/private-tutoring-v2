@@ -469,8 +469,8 @@ export function TimelineView({
       )}
 
       {/* Controls */}
-      <div className="flex items-center justify-between mb-4 rounded-lg border bg-card p-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 rounded-lg border bg-card p-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm font-medium">View:</span>
           <Button
             onClick={() => onViewTypeChange?.('daily')}
@@ -494,7 +494,7 @@ export function TimelineView({
             Monthly
           </Button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Button
             onClick={() => {
               const today = new Date();
