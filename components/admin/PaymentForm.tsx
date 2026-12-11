@@ -148,7 +148,7 @@ export function PaymentForm({
               value={subscriptionId}
               onChange={(e) => setSubscriptionId(e.target.value)}
               disabled={loading || loadingSubscriptions || !!initialSubscriptionId}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               required
             >
               <option value="">Select a subscription</option>
@@ -202,7 +202,7 @@ export function PaymentForm({
               onChange={(e) => setNotes(e.target.value)}
               disabled={loading}
               rows={3}
-              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
             />
           </div>
 

@@ -413,7 +413,7 @@ export function TimelineView({
                 x={startPos + width / 2}
                 y={y + 14}
                 textAnchor="middle"
-                className={`text-xs pointer-events-none ${isPast ? 'fill-gray-600 dark:fill-gray-400' : 'fill-white'}`}
+                className={`text-xs pointer-events-none ${isPast ? 'fill-slate-600 dark:fill-slate-400' : 'fill-white'}`}
                 style={{ fontSize: '11px', fontWeight: 500 }}
               >
                 {item.label.length > 20 ? item.label.substring(0, 20) + '...' : item.label}
@@ -425,7 +425,7 @@ export function TimelineView({
                 x={startPos + 5}
                 y={y + 12}
                 textAnchor="start"
-                className="text-xs fill-gray-500 dark:fill-gray-500 pointer-events-none"
+                className="text-xs fill-slate-500 dark:fill-slate-500 pointer-events-none"
                 style={{ fontSize: '9px' }}
               >
                 Past
@@ -468,7 +468,7 @@ export function TimelineView({
       )}
 
       {/* Controls */}
-      <div className="flex items-center justify-between mb-4 p-2 bg-gray-50 dark:bg-gray-800 rounded">
+      <div className="flex items-center justify-between mb-4 p-2 bg-slate-50 dark:bg-slate-800 rounded">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium">View:</span>
           <button
@@ -476,7 +476,7 @@ export function TimelineView({
             className={`px-3 py-1 text-sm rounded ${
               viewType === 'daily'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Daily
@@ -486,7 +486,7 @@ export function TimelineView({
             className={`px-3 py-1 text-sm rounded ${
               viewType === 'weekly'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Weekly
@@ -496,7 +496,7 @@ export function TimelineView({
             className={`px-3 py-1 text-sm rounded ${
               viewType === 'monthly'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }`}
           >
             Monthly
@@ -511,13 +511,13 @@ export function TimelineView({
                 timelineRef.current.scrollLeft = todayPos - timelineRef.current.clientWidth / 2;
               }
             }}
-            className="px-3 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600"
+            className="px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Today
           </button>
           <button
             onClick={handleZoomOut}
-            className="px-2 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600 disabled:opacity-50"
+            className="px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
             disabled={zoom <= MIN_ZOOM}
           >
             −
@@ -525,14 +525,14 @@ export function TimelineView({
           <span className="text-sm w-16 text-center">{Math.round(zoom * 100)}%</span>
           <button
             onClick={handleZoomIn}
-            className="px-2 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600 disabled:opacity-50"
+            className="px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
             disabled={zoom >= MAX_ZOOM}
           >
             +
           </button>
           <button
             onClick={handleZoomReset}
-            className="px-3 py-1 text-sm bg-white dark:bg-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-600"
+            className="px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
           >
             Reset Zoom
           </button>
@@ -542,7 +542,7 @@ export function TimelineView({
       {/* Timeline Container */}
       <div
         ref={timelineRef}
-        className="flex-1 overflow-auto border border-gray-200 dark:border-gray-700 rounded relative"
+        className="flex-1 overflow-auto border border-slate-200 dark:border-slate-700 rounded relative"
         onScroll={handleScroll}
         style={{ cursor: isDragging ? 'grabbing' : 'default' }}
       >
@@ -570,7 +570,7 @@ export function TimelineView({
                     x={label.position}
                     y={HEADER_HEIGHT - 10}
                     textAnchor="middle"
-                    className="text-xs fill-gray-600 dark:fill-gray-400"
+                    className="text-xs fill-slate-600 dark:fill-slate-400"
                     style={{ fontSize: '11px' }}
                   >
                     {label.date.toLocaleDateString('en-US', {
@@ -594,13 +594,13 @@ export function TimelineView({
                     width={SIDEBAR_WIDTH}
                     height={ROW_HEIGHT}
                     fill="#f9fafb"
-                    className="dark:fill-gray-800"
+                    className="dark:fill-slate-800"
                   />
                   <text
                     x={SIDEBAR_WIDTH - 10}
                     y={y + ROW_HEIGHT / 2 + 4}
                     textAnchor="end"
-                    className="text-sm fill-gray-700 dark:fill-gray-300"
+                    className="text-sm fill-slate-700 dark:fill-slate-300"
                     style={{ fontSize: '12px', fontWeight: 500 }}
                   >
                     {student.name}
@@ -650,7 +650,7 @@ export function TimelineView({
 
       {/* Empty state */}
       {items.length === 0 && (
-        <div className="flex items-center justify-center h-64 text-gray-500 dark:text-gray-400">
+        <div className="flex items-center justify-center h-64 text-slate-500 dark:text-slate-400">
           <div className="text-center">
             <p className="text-lg font-medium mb-2">No assignments found</p>
             <p className="text-sm">Create assignments to see them on the timeline</p>

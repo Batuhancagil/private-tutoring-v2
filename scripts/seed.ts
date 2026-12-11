@@ -35,6 +35,17 @@ async function main() {
   });
   console.log('✅ Created teacher:', teacher.username);
 
+  // Give the demo teacher an active 1-year subscription so they can log in
+  const now = new Date();
+  const oneYearLater = new Date(now);
+  oneYearLater.setFullYear(now.getFullYear() + 1);
+  await prisma.subscription.upsert({
+    where: { teacherId: teacher.id },
+    update: { endDate: oneYearLater },
+    create: { teacherId: teacher.id, startDate: now, endDate: oneYearLater },
+  });
+  console.log('✅ Created active subscription for teacher');
+
   // Create Student (linked to teacher)
   const student = await prisma.user.upsert({
     where: { username: 'student' },

@@ -319,10 +319,10 @@ export function ProgressLogForm() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4 animate-pulse">
-            <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
-            <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
-            <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
-            <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
+            <div className="h-12 bg-slate-200 dark:bg-slate-700 rounded-md"></div>
           </div>
         </CardContent>
       </Card>
@@ -336,7 +336,7 @@ export function ProgressLogForm() {
           <CardTitle>Log Progress</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             No assignment available for today. Check back later!
           </p>
         </CardContent>
@@ -370,7 +370,7 @@ export function ProgressLogForm() {
                 className="h-12 text-lg"
               />
               {selectedDate !== getTodayDateString() && (
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   Logging for a past date
                 </p>
               )}
@@ -378,10 +378,10 @@ export function ProgressLogForm() {
 
           {assignment && (
             <div>
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Topic: {assignment.topic}
               </p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                 Daily Target: {assignment.questionTarget} questions
               </p>
             </div>
@@ -457,9 +457,9 @@ export function ProgressLogForm() {
             />
           </div>
 
-          <div className="pt-2 border-t border-gray-200 dark:border-gray-700 space-y-2">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
             <div className="flex justify-between items-center">
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-slate-700 dark:text-slate-300">
                 Assigned: <span className="font-semibold">{totalQuestions - formData.bonusCount}</span>
               </p>
               {formData.bonusCount > 0 && (
@@ -468,7 +468,7 @@ export function ProgressLogForm() {
                 </p>
               )}
             </div>
-            <p className="text-base font-semibold text-gray-900 dark:text-white">
+            <p className="text-base font-semibold text-slate-900 dark:text-white">
               Total: <span className="text-lg">{totalQuestions}</span> questions
             </p>
             {validationErrors.total && (

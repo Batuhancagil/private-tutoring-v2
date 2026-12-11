@@ -221,7 +221,7 @@ export function AdminResourcesPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-gray-600 dark:text-gray-400">
+          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
             Loading global resources...
           </div>
         </CardContent>
@@ -257,7 +257,7 @@ export function AdminResourcesPageClient() {
               className="space-y-4"
             >
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Lesson Name
                 </label>
                 <input
@@ -265,10 +265,10 @@ export function AdminResourcesPageClient() {
                   name="name"
                   defaultValue={editingLesson?.name || ''}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white"
                   placeholder="Enter lesson name"
                 />
-                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   {editingLesson
                     ? 'This is a global lesson accessible to all teachers'
                     : 'This will be a global lesson accessible to all teachers'}

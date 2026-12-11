@@ -10,7 +10,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-lg bg-white dark:bg-gray-800 shadow p-6',
+        'rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none',
         className
       )}
     >
@@ -39,7 +39,7 @@ export function CardTitle({ children, className }: CardTitleProps) {
   return (
     <h3
       className={cn(
-        'text-lg font-semibold text-gray-900 dark:text-white',
+        'text-base font-semibold tracking-tight text-slate-900 dark:text-white',
         className
       )}
     >
@@ -54,6 +54,6 @@ interface CardContentProps {
 }
 
 export function CardContent({ children, className }: CardContentProps) {
-  return <div className={cn('text-gray-600 dark:text-gray-400', className)}>{children}</div>;
+  return <div className={cn('text-slate-600 dark:text-slate-400', className)}>{children}</div>;
 }
 

@@ -77,8 +77,8 @@ export function RecipientSelector({
           }
 
           // Get teacher ID from student's teacherId
-          if (result.data.teacherId) {
-            const teacherResponse = await fetch(`/api/users/${result.data.teacherId}`);
+          if (result.user.teacherId) {
+            const teacherResponse = await fetch(`/api/users/${result.user.teacherId}`);
             const teacherResult = await teacherResponse.json();
 
             if (teacherResponse.ok && teacherResult.data) {
@@ -130,7 +130,7 @@ export function RecipientSelector({
 
   if (loading) {
     return (
-      <div className="text-sm text-gray-500 dark:text-gray-400">
+      <div className="text-sm text-slate-500 dark:text-slate-400">
         Loading recipients...
       </div>
     );
@@ -146,7 +146,7 @@ export function RecipientSelector({
 
   if (recipients.length === 0) {
     return (
-      <div className="text-sm text-gray-500 dark:text-gray-400">
+      <div className="text-sm text-slate-500 dark:text-slate-400">
         {currentUserRole === 'TEACHER'
           ? 'No students or parents available'
           : currentUserRole === 'STUDENT'
@@ -158,7 +158,7 @@ export function RecipientSelector({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
         {currentUserRole === 'TEACHER' ? 'Select Recipient' : currentUserRole === 'PARENT' ? 'Teacher' : 'Teacher'}
       </label>
       {currentUserRole === 'TEACHER' ? (
@@ -166,7 +166,7 @@ export function RecipientSelector({
           value={selectedRecipientId || ''}
           onChange={(e) => onSelectRecipient(e.target.value)}
           disabled={disabled}
-          className="w-full px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">Select a recipient...</option>
           <optgroup label="Students">
@@ -187,7 +187,7 @@ export function RecipientSelector({
           )}
         </select>
       ) : (
-        <div className="px-3 py-2 border rounded-md bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white">
+        <div className="px-3 py-2 border rounded-md bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white">
           {recipients.length > 0 ? (
             recipients.length === 1 ? (
               recipients[0].username
@@ -196,7 +196,7 @@ export function RecipientSelector({
                 value={selectedRecipientId || ''}
                 onChange={(e) => onSelectRecipient(e.target.value)}
                 disabled={disabled}
-                className="w-full bg-transparent border-0 text-gray-900 dark:text-white"
+                className="w-full bg-transparent border-0 text-slate-900 dark:text-white"
               >
                 <option value="">Select a teacher...</option>
                 {recipients.map((recipient) => (

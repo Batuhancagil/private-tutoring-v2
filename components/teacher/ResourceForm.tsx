@@ -165,7 +165,7 @@ export function ResourceForm({
               disabled={loading}
               placeholder="Enter number of questions"
             />
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Leave blank if not applicable
             </p>
           </div>

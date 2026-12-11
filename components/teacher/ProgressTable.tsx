@@ -125,7 +125,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">Loading progress table...</div>
+          <div className="text-center py-8 text-slate-500">Loading progress table...</div>
         </CardContent>
       </Card>
     );
@@ -159,7 +159,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
         {/* Filters */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
               Lesson:
             </label>
             <select
@@ -176,7 +176,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
             </select>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
               Status:
             </label>
             <select
@@ -191,7 +191,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
             </select>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
               Sort by:
             </label>
             <select
@@ -210,26 +210,26 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+              <tr className="border-b border-slate-200 dark:border-slate-700">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Lesson
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Topic
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Status
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Accuracy
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Questions
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Breakdown
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 dark:text-gray-300">
+                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
                   Last Updated
                 </th>
               </tr>
@@ -237,7 +237,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
             <tbody>
               {tableRows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                     No progress data found
                   </td>
                 </tr>
@@ -247,7 +247,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                   return (
                     <tr
                       key={`${row.lessonId}-${row.topicId}`}
-                      className={`border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 ${
+                      className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
                         row.color === 'red'
                           ? 'bg-red-50/50 dark:bg-red-900/10'
                           : row.color === 'yellow'
@@ -255,10 +255,10 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                           : ''
                       }`}
                     >
-                      <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">
+                      <td className="px-4 py-3 text-sm text-slate-900 dark:text-white">
                         {row.lessonName}
                       </td>
-                      <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-white">
+                      <td className="px-4 py-3 text-sm font-medium text-slate-900 dark:text-white">
                         {row.topicName}
                       </td>
                       <td className="px-4 py-3">
@@ -269,17 +269,17 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                           size="sm"
                         />
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
                         {row.accuracy !== null ? `${row.accuracy.toFixed(1)}%` : 'N/A'}
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
+                      <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
                         {row.totalQuestions.toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-500">
+                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-500">
                         R:{row.rightCount} W:{row.wrongCount} E:{row.emptyCount}
                         {row.bonusCount > 0 && ` B:${row.bonusCount}`}
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-500">
+                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-500">
                         {row.lastUpdated
                           ? new Date(row.lastUpdated).toLocaleDateString()
                           : 'Never'}

@@ -71,12 +71,12 @@ export function PastAssignmentsView({ onEdit, onDelete }: PastAssignmentsViewPro
           <CardTitle>Past Assignments</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
             View and manage assignments that have ended. You can adjust question counts and other details for past assignments.
           </p>
 
           {/* Date Range Picker */}
-          <div className="mb-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+          <div className="mb-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
             <Label className="mb-2 block">Filter by Date Range (Optional)</Label>
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">

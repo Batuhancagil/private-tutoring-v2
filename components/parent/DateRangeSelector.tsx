@@ -73,7 +73,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                 className={
                   selectedRange === preset.key
                     ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                 }
               >
                 {preset.label}
@@ -83,12 +83,12 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
 
           {/* Custom Date Range Picker */}
           {selectedRange === 'custom' && (
-            <div className="space-y-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label
                     htmlFor="start-date"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
                   >
                     Start Date
                   </label>
@@ -98,13 +98,13 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                     value={customStartDate}
                     onChange={(e) => setCustomStartDate(e.target.value)}
                     max={customEndDate || today}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="end-date"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
                   >
                     End Date
                   </label>
@@ -115,7 +115,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                     onChange={(e) => setCustomEndDate(e.target.value)}
                     min={customStartDate}
                     max={today}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -130,7 +130,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
           )}
 
           {loading && (
-            <div className="text-sm text-gray-500 dark:text-gray-400 text-center py-2">
+            <div className="text-sm text-slate-500 dark:text-slate-400 text-center py-2">
               Loading data...
             </div>
           )}

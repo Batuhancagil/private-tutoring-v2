@@ -66,7 +66,7 @@ export function OfflineIndicator() {
     <div className="fixed bottom-0 left-0 right-0 z-50 md:left-auto md:right-4 md:bottom-4 md:w-80">
       <div
         className={`
-          p-3 sm:p-4 shadow-lg rounded-t-lg md:rounded-lg border-t md:border
+          p-3 sm:p-4 shadow-lg rounded-t-lg md:rounded-xl border-t md:border
           ${
             isOffline
               ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'
@@ -76,7 +76,7 @@ export function OfflineIndicator() {
               ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
               : isSyncing
               ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800'
-              : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700'
+              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
           }
         `}
       >
@@ -180,7 +180,7 @@ export function OfflineIndicator() {
           <div className="flex items-center gap-2">
             <div className="flex-shrink-0">
               <svg
-                className="h-5 w-5 text-gray-600 dark:text-gray-400"
+                className="h-5 w-5 text-slate-600 dark:text-slate-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -194,12 +194,12 @@ export function OfflineIndicator() {
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
+              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
                 {pendingCount} log{pendingCount !== 1 ? 's' : ''} pending sync
               </p>
               <button
                 onClick={handleSync}
-                className="mt-1 text-xs font-medium text-gray-700 dark:text-gray-300 underline"
+                className="mt-1 text-xs font-medium text-slate-700 dark:text-slate-300 underline"
               >
                 Sync now
               </button>

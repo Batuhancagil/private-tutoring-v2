@@ -94,7 +94,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">Loading notes...</div>
+          <div className="text-center py-8 text-slate-500">Loading notes...</div>
         </CardContent>
       </Card>
     );
@@ -139,7 +139,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
           <CardTitle>Teacher Notes</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-slate-500">
             <p className="mb-2">No teacher notes available.</p>
             <p className="text-sm">
               {searchQuery
@@ -164,7 +164,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
               placeholder="Search notes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="px-3 py-2 border rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm"
+              className="px-3 py-2 border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
             />
             {/* Sort */}
             <div className="flex gap-2">
@@ -173,7 +173,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                 className={
                   sortOrder === 'newest'
                     ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                 }
               >
                 Newest
@@ -183,7 +183,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                 className={
                   sortOrder === 'oldest'
                     ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                 }
               >
                 Oldest
@@ -196,21 +196,21 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
         <div className="space-y-6">
           {childrenWithNotes.map((childData) => (
             <div key={childData.child.id} className="space-y-3">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                 {childData.child.username}
               </h3>
               <div className="space-y-4">
                 {childData.notes.map((note) => (
                   <div
                     key={note.id}
-                    className="p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
                       <div className="flex-1">
-                        <div className="text-sm font-medium text-gray-900 dark:text-white mb-1">
+                        <div className="text-sm font-medium text-slate-900 dark:text-white mb-1">
                           {note.teacher.username}
                         </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400">
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
                           {formatDate(note.createdAt)}
                           {note.updatedAt.getTime() !== note.createdAt.getTime() && (
                             <span className="ml-2">(updated)</span>
@@ -218,7 +218,7 @@ export function TeacherNotes({ studentId }: TeacherNotesProps) {
                         </div>
                       </div>
                     </div>
-                    <div className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+                    <div className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {formatNoteContent(note.note)}
                     </div>
                   </div>
