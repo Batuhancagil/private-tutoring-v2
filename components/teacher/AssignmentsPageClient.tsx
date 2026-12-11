@@ -54,7 +54,7 @@ export function AssignmentsPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete assignment');
+        throw new Error(data.error || 'Ödev silinemedi');
       }
 
       // Refresh the assignment list
@@ -65,7 +65,7 @@ export function AssignmentsPageClient() {
       alert(
         error instanceof Error
           ? error.message
-          : 'Failed to delete assignment. Please try again.'
+          : 'Ödev silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -97,7 +97,7 @@ export function AssignmentsPageClient() {
                     : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
-                All Assignments
+                Tüm Ödevler
               </button>
               <button
                 onClick={() => setViewType('past')}
@@ -107,10 +107,10 @@ export function AssignmentsPageClient() {
                     : 'border-transparent text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Past Assignments
+                Geçmiş Ödevler
               </button>
             </div>
-            <Button onClick={handleCreateClick}>Create Assignment</Button>
+            <Button onClick={handleCreateClick}>Ödev Oluştur</Button>
           </div>
 
           {viewType === 'all' ? (
@@ -134,10 +134,10 @@ export function AssignmentsPageClient() {
           setDeletingAssignment(null);
         }}
         onConfirm={handleDeleteConfirm}
-        title="Delete Assignment"
-        message={`Are you sure you want to delete this assignment? This action cannot be undone and will also delete all associated progress logs.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title="Ödevi Sil"
+        message={`Bu ödevi silmek istediğinize emin misiniz? Bu işlem geri alınamaz ve ödevle ilgili tüm ilerleme kayıtları da silinir.`}
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

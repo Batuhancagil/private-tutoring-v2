@@ -18,7 +18,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: templates.map(serializeTemplate) });
   } catch (error) {
     logApiError('[TemplatesGet]', 'Failed to fetch templates', error, request);
-    return NextResponse.json({ error: 'Failed to fetch templates' }, { status: 500 });
+    return NextResponse.json({ error: 'Şablonlar alınamadı' }, { status: 500 });
   }
 }
 
@@ -28,7 +28,7 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     const input = templateInputSchema.parse(await request.json());
     const bad = await findInaccessibleItems(user.userId, input.items);
     if (bad.length) {
-      return NextResponse.json({ error: 'Topic or resource not found or access denied', details: bad }, { status: 403 });
+      return NextResponse.json({ error: 'Konu veya kaynak bulunamadı ya da erişim yok', details: bad }, { status: 403 });
     }
     const template = await prisma.assignmentTemplate.create({
       data: {
@@ -44,10 +44,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: serializeTemplate(template) }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[TemplatesPost]', 'Failed to create template', error, request);
-    return NextResponse.json({ error: 'Failed to create template' }, { status: 500 });
+    return NextResponse.json({ error: 'Şablon oluşturulamadı' }, { status: 500 });
   }
 }
 

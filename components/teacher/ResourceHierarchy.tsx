@@ -86,8 +86,8 @@ export function ResourceHierarchy({
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            <p className="mb-2">No lessons found.</p>
-            <p className="text-sm">Create your first lesson to get started.</p>
+            <p className="mb-2">Ders bulunamadı.</p>
+            <p className="text-sm">Başlamak için ilk dersinizi oluşturun.</p>
           </div>
         </CardContent>
       </Card>
@@ -97,7 +97,7 @@ export function ResourceHierarchy({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Lessons → Topics → Resources</CardTitle>
+        <CardTitle>Dersler → Konular → Kaynaklar</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -119,12 +119,12 @@ export function ResourceHierarchy({
                   </h3>
                   {(lesson.isGlobal ?? lesson.teacherId === null) && (
                     <span className="px-2 py-1 text-xs font-medium bg-accent text-accent-foreground rounded border border-primary/20">
-                      🌐 Global
+                      🌐 Genel
                     </span>
                   )}
                   {!(lesson.isGlobal ?? lesson.teacherId === null) && (
                     <span className="px-2 py-1 text-xs font-medium bg-muted text-foreground rounded border border-border">
-                      Custom
+                      Özel
                     </span>
                   )}
                 </div>
@@ -134,7 +134,7 @@ export function ResourceHierarchy({
                     size="sm"
                     onClick={() => onCreateTopic(lesson.id)}
                   >
-                    Add Topic
+                    Konu Ekle
                   </Button>
                   {/* Admin can edit/delete global lessons, teachers can only edit/delete custom lessons */}
                   {(isAdmin || !(lesson.isGlobal ?? lesson.teacherId === null)) && (
@@ -144,14 +144,14 @@ export function ResourceHierarchy({
                         size="sm"
                         onClick={() => onEditLesson(lesson)}
                       >
-                        Edit
+                        Düzenle
                       </Button>
                       <Button
                         variant="destructive"
                         size="sm"
                         onClick={() => onDeleteLesson(lesson)}
                       >
-                        Delete
+                        Sil
                       </Button>
                     </>
                   )}
@@ -188,21 +188,21 @@ export function ResourceHierarchy({
                               size="sm"
                               onClick={() => onCreateResource(topic.id)}
                             >
-                              Add Resource
+                              Kaynak Ekle
                             </Button>
                             <Button
                               variant="outline"
                               size="sm"
                               onClick={() => onEditTopic(topic)}
                             >
-                              Edit
+                              Düzenle
                             </Button>
                             <Button
                               variant="destructive"
                               size="sm"
                               onClick={() => onDeleteTopic(topic)}
                             >
-                              Delete
+                              Sil
                             </Button>
                           </div>
                         </div>
@@ -226,7 +226,7 @@ export function ResourceHierarchy({
                                     {resource.questionCount !== null &&
                                       resource.questionCount !== undefined && (
                                         <p className="text-xs text-muted-foreground">
-                                          {resource.questionCount} questions
+                                          {resource.questionCount} soru
                                         </p>
                                       )}
                                   </div>
@@ -236,14 +236,14 @@ export function ResourceHierarchy({
                                       size="sm"
                                       onClick={() => onEditResource(resource)}
                                     >
-                                      Edit
+                                      Düzenle
                                     </Button>
                                     <Button
                                       variant="destructive"
                                       size="sm"
                                       onClick={() => onDeleteResource(resource)}
                                     >
-                                      Delete
+                                      Sil
                                     </Button>
                                   </div>
                                 </div>

@@ -26,7 +26,7 @@ async function GETHandler(request: NextRequest, user: any) {
     } catch {
       statusCode = 400;
       trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
-      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
     }
 
     // Validate date is not in the future
@@ -36,7 +36,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot retrieve assignments for future dates' },
+        { error: 'Gelecek tarihler için ödev alınamaz' },
         { status: 400 }
       );
     }
@@ -182,7 +182,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch assignments: ${errorMessage}` },
+      { error: `Ödevler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

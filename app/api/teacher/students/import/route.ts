@@ -38,10 +38,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     const { csv, dryRun } = bodySchema.parse(await request.json());
     const records = parseCsvObjects(csv);
     if (records.length === 0) {
-      return NextResponse.json({ error: 'CSV has no data rows' }, { status: 400 });
+      return NextResponse.json({ error: 'CSV dosyasında veri satırı yok' }, { status: 400 });
     }
     if (records.length > MAX_ROWS) {
-      return NextResponse.json({ error: `At most ${MAX_ROWS} rows per import` }, { status: 400 });
+      return NextResponse.json({ error: `Bir seferde en fazla ${MAX_ROWS} satır içe aktarılabilir` }, { status: 400 });
     }
 
     const get = (r: Record<string, string>, ...keys: string[]) =>
@@ -85,11 +85,11 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
       };
 
       if (!USERNAME_RE.test(r.username)) {
-        fail('Invalid username (3-40 chars: letters, digits, . _ -)');
+        fail('Geçersiz kullanıcı adı (3-40 karakter: harf, rakam, . _ -)');
         continue;
       }
       if (taken.has(r.username) || seen.has(r.username) || seen.has(`parent:${r.username}`)) {
-        fail('Username already exists');
+        fail('Bu kullanıcı adı zaten kullanılıyor');
         continue;
       }
       const password = r.password || generatePassword();
@@ -105,11 +105,11 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
         const reuse = ownParents.has(r.parentUsername) || seen.has(`parent:${r.parentUsername}`);
         if (!reuse) {
           if (!USERNAME_RE.test(r.parentUsername)) {
-            fail('Invalid parent username');
+            fail('Geçersiz veli kullanıcı adı');
             continue;
           }
           if (taken.has(r.parentUsername) || seen.has(r.parentUsername)) {
-            fail('Parent username already exists');
+            fail('Veli kullanıcı adı zaten kullanılıyor');
             continue;
           }
           parentPassword = r.parentPassword || generatePassword();
@@ -140,7 +140,7 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     const errors = results.filter((r) => r.status === 'error');
     if (errors.length) {
       return NextResponse.json(
-        { error: 'Some rows are invalid; nothing was imported', data: { results } },
+        { error: 'Bazı satırlar hatalı; hiçbir kayıt içe aktarılmadı', data: { results } },
         { status: 400 }
       );
     }
@@ -184,10 +184,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     );
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[StudentImport]', 'Failed to import students', error, request);
-    return NextResponse.json({ error: 'Failed to import students' }, { status: 500 });
+    return NextResponse.json({ error: 'Öğrenciler içe aktarılamadı' }, { status: 500 });
   }
 }
 

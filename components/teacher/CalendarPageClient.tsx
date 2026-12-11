@@ -91,12 +91,12 @@ export function CalendarPageClient() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch calendar');
+        throw new Error(data.error || 'Takvim alınamadı');
       }
 
       setAssignments(data.data || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load calendar');
+      setError(err instanceof Error ? err.message : 'Takvim yüklenemedi');
     } finally {
       setLoading(false);
     }
@@ -147,7 +147,7 @@ export function CalendarPageClient() {
         <CardContent className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Loading calendar...</p>
+            <p className="text-muted-foreground">Takvim yükleniyor...</p>
           </div>
         </CardContent>
       </Card>
@@ -160,7 +160,7 @@ export function CalendarPageClient() {
         <CardContent className="flex items-center justify-center h-64">
           <div className="text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchCalendar}>Retry</Button>
+            <Button onClick={fetchCalendar}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -175,7 +175,7 @@ export function CalendarPageClient() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-foreground/80">
-                View Mode:
+                Görünüm:
               </span>
               <Link href="/teacher/timeline">
                 <Button
@@ -183,7 +183,7 @@ export function CalendarPageClient() {
                   size="sm"
                   className={pathname === '/teacher/timeline' ? 'bg-accent' : ''}
                 >
-                  Timeline
+                  Zaman Çizelgesi
                 </Button>
               </Link>
               <Link href="/teacher/calendar">
@@ -192,7 +192,7 @@ export function CalendarPageClient() {
                   size="sm"
                   className={pathname === '/teacher/calendar' ? 'bg-accent' : ''}
                 >
-                  Calendar
+                  Takvim
                 </Button>
               </Link>
             </div>
@@ -206,7 +206,7 @@ export function CalendarPageClient() {
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
               <label className="text-sm font-medium text-foreground/80">
-                Student:
+                Öğrenci:
               </label>
               <NativeSelect
                 value={selectedStudentId || ''}
@@ -214,7 +214,7 @@ export function CalendarPageClient() {
                 containerClassName="w-auto"
                 className="h-9"
               >
-                <option value="">All Students</option>
+                <option value="">Tüm Öğrenciler</option>
                 {students.map((student) => (
                   <option key={student.id} value={student.id}>
                     {student.name}
@@ -224,11 +224,11 @@ export function CalendarPageClient() {
             </div>
 
             <Button onClick={handleClearFilters} variant="outline" size="sm">
-              Clear Filters
+              Filtreleri Temizle
             </Button>
 
             <Button onClick={fetchCalendar} variant="secondary" size="sm">
-              Refresh
+              Yenile
             </Button>
           </div>
         </CardContent>
@@ -254,7 +254,7 @@ export function CalendarPageClient() {
         <Card>
           <CardContent className="p-4">
             <h3 className="text-sm font-semibold text-foreground mb-3">
-              Student Colors
+              Öğrenci Renkleri
             </h3>
             <div className="flex flex-wrap gap-4">
               {students.map((student) => {

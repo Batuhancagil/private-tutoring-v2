@@ -121,7 +121,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[AssignmentList]', `Failed to fetch assignments: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch assignments: ${errorMessage}` },
+      { error: `Ödevler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -161,7 +161,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -190,7 +190,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Topic not found or access denied' },
+        { error: 'Konu bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -223,7 +223,7 @@ async function POSTHandler(request: NextRequest, user: any) {
           request
         );
         return NextResponse.json(
-          { error: 'Resource not found or access denied' },
+          { error: 'Kaynak bulunamadı veya erişim yok' },
           { status: 403 }
         );
       }
@@ -308,7 +308,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[AssignmentCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -318,7 +318,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[AssignmentCreation]', `Failed to create assignment: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create assignment: ${errorMessage}` },
+      { error: `Ödev oluşturulamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

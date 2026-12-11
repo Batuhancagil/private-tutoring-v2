@@ -45,7 +45,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -69,7 +69,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Parent not found' },
+        { error: 'Veli bulunamadı' },
         { status: 404 }
       );
     }
@@ -95,7 +95,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Parent is already assigned to this student' },
+        { error: 'Bu veli zaten bu öğrenciye bağlı' },
         { status: 400 }
       );
     }
@@ -152,7 +152,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[ParentAssignment]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -172,7 +172,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Parent is already assigned to this student' },
+        { error: 'Bu veli zaten bu öğrenciye bağlı' },
         { status: 400 }
       );
     }
@@ -181,7 +181,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[ParentAssignment]', 'Failed to assign parent', error, request);
     return NextResponse.json(
-      { error: 'Failed to assign parent' },
+      { error: 'Veli bağlanamadı' },
       { status: 500 }
     );
   }
@@ -221,7 +221,7 @@ async function DELETEHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -247,7 +247,7 @@ async function DELETEHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Parent-student relationship not found' },
+        { error: 'Veli-öğrenci bağlantısı bulunamadı' },
         { status: 404 }
       );
     }
@@ -281,7 +281,7 @@ async function DELETEHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[ParentUnassignment]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -295,7 +295,7 @@ async function DELETEHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: 'Failed to unassign parent' },
+      { error: 'Veli bağlantısı kaldırılamadı' },
       { status: 500 }
     );
   }

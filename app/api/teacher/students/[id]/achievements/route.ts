@@ -11,12 +11,12 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
   try {
     const studentId = pathParam(request.nextUrl.pathname, 'students');
     if (!studentId || !(await teacherOwnsStudent(user.userId, studentId))) {
-      return NextResponse.json({ error: 'Student not found or access denied' }, { status: 404 });
+      return NextResponse.json({ error: 'Öğrenci bulunamadı veya erişim yok' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: await getStudentAchievements(studentId) });
   } catch (error) {
     logApiError('[TeacherStudentAchievements]', 'Failed to compute achievements', error, request);
-    return NextResponse.json({ error: 'Failed to compute achievements' }, { status: 500 });
+    return NextResponse.json({ error: 'Başarılar hesaplanamadı' }, { status: 500 });
   }
 }
 

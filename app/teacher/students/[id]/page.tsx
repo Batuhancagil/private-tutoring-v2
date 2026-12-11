@@ -49,10 +49,10 @@ export default async function StudentDetailPage({
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Student Details
+            Öğrenci Ayrıntıları
           </h1>
           <p className="mt-2 text-muted-foreground">
-            View and manage student information and parent assignments
+            Öğrenci bilgilerini ve veli bağlantılarını görüntüleyin ve yönetin
           </p>
         </div>
 

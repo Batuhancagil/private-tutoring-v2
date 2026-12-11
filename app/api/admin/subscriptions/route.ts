@@ -102,7 +102,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[SubscriptionList]', `Failed to fetch subscriptions: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch subscriptions: ${errorMessage}` },
+      { error: `Abonelikler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -132,7 +132,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Invalid date format' },
+        { error: 'Geçersiz tarih biçimi' },
         { status: 400 }
       );
     }
@@ -142,7 +142,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'End date must be after start date' },
+        { error: 'Bitiş tarihi başlangıç tarihinden sonra olmalı' },
         { status: 400 }
       );
     }
@@ -158,7 +158,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Teacher not found' },
+        { error: 'Öğretmen bulunamadı' },
         { status: 404 }
       );
     }
@@ -168,7 +168,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'User is not a teacher' },
+        { error: 'Kullanıcı öğretmen değil' },
         { status: 400 }
       );
     }
@@ -183,7 +183,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Subscription already exists for this teacher' },
+        { error: 'Bu öğretmenin zaten bir aboneliği var' },
         { status: 400 }
       );
     }
@@ -224,7 +224,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       statusCode = 400;
       logApiError('[SubscriptionCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -243,7 +243,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Subscription already exists for this teacher' },
+        { error: 'Bu öğretmenin zaten bir aboneliği var' },
         { status: 400 }
       );
     }
@@ -251,7 +251,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[SubscriptionCreation]', `Failed to create subscription: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create subscription: ${errorMessage}` },
+      { error: `Abonelik oluşturulamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

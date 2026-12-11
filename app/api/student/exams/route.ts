@@ -13,7 +13,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: exams });
   } catch (error) {
     logApiError('[StudentExamsGet]', 'Failed to fetch exams', error, request);
-    return NextResponse.json({ error: 'Failed to fetch exams' }, { status: 500 });
+    return NextResponse.json({ error: 'Denemeler alınamadı' }, { status: 500 });
   }
 }
 
@@ -27,10 +27,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: exam }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[StudentExamsPost]', 'Failed to create exam', error, request);
-    return NextResponse.json({ error: 'Failed to create exam' }, { status: 500 });
+    return NextResponse.json({ error: 'Deneme kaydedilemedi' }, { status: 500 });
   }
 }
 

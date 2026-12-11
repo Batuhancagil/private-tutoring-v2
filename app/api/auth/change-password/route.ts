@@ -21,7 +21,7 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     const limit = rateLimit(`change-password:${user.userId}`, 10, 15 * 60 * 1000);
     if (!limit.allowed) {
       return NextResponse.json(
-        { error: 'Too many attempts. Please try again later.', code: 'RATE_LIMITED' },
+        { error: 'Çok fazla deneme. Lütfen biraz sonra tekrar deneyin.', code: 'RATE_LIMITED' },
         { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
       );
     }
@@ -34,20 +34,20 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
       select: { id: true, password: true },
     });
     if (!dbUser) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Kullanıcı bulunamadı' }, { status: 404 });
     }
 
     const currentOk = await verifyPassword(currentPassword, dbUser.password);
     if (!currentOk) {
       return NextResponse.json(
-        { error: 'Current password is incorrect', code: 'INVALID_CURRENT_PASSWORD' },
+        { error: 'Mevcut şifre hatalı', code: 'INVALID_CURRENT_PASSWORD' },
         { status: 400 }
       );
     }
 
     if (currentPassword === newPassword) {
       return NextResponse.json(
-        { error: 'New password must be different from the current password', code: 'SAME_PASSWORD' },
+        { error: 'Yeni şifre mevcut şifreden farklı olmalı', code: 'SAME_PASSWORD' },
         { status: 400 }
       );
     }
@@ -55,7 +55,7 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     const validation = validatePassword(newPassword);
     if (!validation.valid) {
       return NextResponse.json(
-        { error: 'Password does not meet requirements', details: validation.errors },
+        { error: 'Şifre kurallara uymuyor', details: validation.errors },
         { status: 400 }
       );
     }
@@ -69,12 +69,12 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
     logApiError('[ChangePassword]', 'Failed to change password', error, request);
-    return NextResponse.json({ error: 'Failed to change password' }, { status: 500 });
+    return NextResponse.json({ error: 'Şifre değiştirilemedi' }, { status: 500 });
   }
 }
 

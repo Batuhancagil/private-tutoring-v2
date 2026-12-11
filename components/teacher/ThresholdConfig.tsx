@@ -27,12 +27,12 @@ export function ThresholdConfig() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch threshold');
+          throw new Error(result.error || 'Eşik değeri alınamadı');
         }
 
         setThreshold(result.data.threshold);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load threshold');
+        setError(err instanceof Error ? err.message : 'Eşik değeri yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -49,7 +49,7 @@ export function ThresholdConfig() {
 
       // Validate threshold
       if (threshold < 0 || threshold > 100) {
-        setError('Threshold must be between 0 and 100');
+        setError('Eşik 0 ile 100 arasında olmalı');
         setSaving(false);
         return;
       }
@@ -65,13 +65,13 @@ export function ThresholdConfig() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to save threshold');
+        throw new Error(result.error || 'Eşik değeri kaydedilemedi');
       }
 
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save threshold');
+      setError(err instanceof Error ? err.message : 'Eşik değeri kaydedilemedi');
     } finally {
       setSaving(false);
     }
@@ -85,7 +85,7 @@ export function ThresholdConfig() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading threshold...</div>
+          <div className="text-center py-8 text-muted-foreground">Eşik değeri yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -94,12 +94,12 @@ export function ThresholdConfig() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Accuracy Threshold Configuration</CardTitle>
+        <CardTitle>Doğruluk Eşiği Ayarı</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
           <div>
-            <Label htmlFor="threshold">Accuracy Threshold (%)</Label>
+            <Label htmlFor="threshold">Doğruluk Eşiği (%)</Label>
             <Input
               id="threshold"
               type="number"
@@ -115,11 +115,11 @@ export function ThresholdConfig() {
               className="mt-1"
             />
             <p className="mt-1 text-sm text-muted-foreground">
-              Set the accuracy threshold for color coding and alerts (0-100%). Default: 70%
+              Renklendirme ve uyarılar için doğruluk eşiğini belirleyin (%0-100). Varsayılan: %70
             </p>
             {threshold < 0 || threshold > 100 ? (
               <p className="mt-1 text-sm text-red-500">
-                Threshold must be between 0 and 100
+                Eşik 0 ile 100 arasında olmalı
               </p>
             ) : null}
           </div>
@@ -132,16 +132,16 @@ export function ThresholdConfig() {
 
           {success && (
             <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded text-sm text-green-600 dark:text-green-400">
-              Threshold saved successfully! All views will update automatically.
+              Eşik kaydedildi! Tüm görünümler otomatik güncellenecek.
             </div>
           )}
 
           <div className="flex gap-2">
             <Button onClick={handleSave} disabled={saving || threshold < 0 || threshold > 100}>
-              {saving ? 'Saving...' : 'Save Threshold'}
+              {saving ? 'Saving...' : 'Eşiği Kaydet'}
             </Button>
             <Button variant="outline" onClick={handleReset}>
-              Reset to Default (70%)
+              Varsayılana Dön (%70)
             </Button>
           </div>
         </div>

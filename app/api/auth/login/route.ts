@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       const retryAfter = Math.max(ipLimit.retryAfterSeconds, userLimit.retryAfterSeconds);
       return NextResponse.json(
         {
-          error: 'Too many login attempts. Please try again later.',
+          error: 'Çok fazla giriş denemesi. Lütfen biraz sonra tekrar deneyin.',
           code: 'RATE_LIMITED',
           retryAfterSeconds: retryAfter,
         },
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', 'Authentication failed - user not found', new Error('User not found'), request);
       return NextResponse.json(
-        { error: 'Invalid username or password' },
+        { error: 'Kullanıcı adı veya şifre hatalı' },
         { status: 401 }
       );
     }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', `Authentication failed for username: ${username}`, new Error('Invalid password'), request);
       return NextResponse.json(
-        { error: 'Invalid username or password' },
+        { error: 'Kullanıcı adı veya şifre hatalı' },
         { status: 401 }
       );
     }
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
         logApiError('Login', 'Subscription expired', new Error('Subscription expired'), request);
         return NextResponse.json(
           { 
-            error: 'Subscription expired',
+            error: 'Aboneliğin süresi doldu',
             code: 'SUBSCRIPTION_EXPIRED',
             redirect: '/subscription-expired'
           },
@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('Login', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('Login', 'Internal server error during login', error, request);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Sunucu hatası' },
       { status: 500 }
     );
   }

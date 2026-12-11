@@ -43,7 +43,7 @@ export function SubscriptionList({
   onRecordPayment,
 }: SubscriptionListProps) {
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -70,7 +70,7 @@ export function SubscriptionList({
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('tr-TR', {
       style: 'currency',
       currency: 'USD',
     }).format(amount);
@@ -81,8 +81,8 @@ export function SubscriptionList({
       <Card>
         <CardContent>
           <div className="text-center py-12 text-muted-foreground">
-            <p className="mb-2">No subscriptions found.</p>
-            <p className="text-sm">Create a subscription to get started.</p>
+            <p className="mb-2">Abonelik bulunamadı.</p>
+            <p className="text-sm">Başlamak için bir abonelik oluşturun.</p>
           </div>
         </CardContent>
       </Card>
@@ -92,7 +92,7 @@ export function SubscriptionList({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Subscriptions</CardTitle>
+        <CardTitle>Abonelikler</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
@@ -100,22 +100,22 @@ export function SubscriptionList({
             <TableHeader>
               <TableRow>
                 <TableHead>
-                  Teacher
+                  Öğretmen
                 </TableHead>
                 <TableHead>
-                  Start Date
+                  Başlangıç Tarihi
                 </TableHead>
                 <TableHead>
-                  End Date
+                  Bitiş Tarihi
                 </TableHead>
                 <TableHead>
-                  Status
+                  Durum
                 </TableHead>
                 <TableHead>
-                  Payments
+                  Ödemeler
                 </TableHead>
                 <TableHead className="text-right">
-                  Actions
+                  İşlemler
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -161,21 +161,21 @@ export function SubscriptionList({
                         onClick={() => onRecordPayment(subscription.id)}
                         className="text-sm"
                       >
-                        Payment
+                        Ödeme
                       </Button>
                       <Button
                         variant="outline"
                         onClick={() => onEdit(subscription)}
                         className="text-sm"
                       >
-                        Edit
+                        Düzenle
                       </Button>
                       <Button
                         variant="destructive"
                         onClick={() => onDelete(subscription)}
                         className="text-sm"
                       >
-                        Delete
+                        Sil
                       </Button>
                     </div>
                   </TableCell>

@@ -34,13 +34,13 @@ export function MessageComposer({ receiverId, onSend, disabled }: MessageCompose
       <Textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        placeholder="Type your message..."
+        placeholder="Mesajınızı yazın..."
         disabled={sending || disabled}
         rows={3}
         className="flex-1 resize-none"
       />
       <Button type="submit" disabled={!content.trim() || sending || disabled}>
-        {sending ? 'Sending...' : 'Send'}
+        {sending ? 'Sending...' : 'Gönder'}
       </Button>
     </form>
   );

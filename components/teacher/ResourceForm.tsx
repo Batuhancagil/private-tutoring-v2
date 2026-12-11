@@ -45,7 +45,7 @@ export function ResourceForm({
     setError(null);
 
     if (!name.trim()) {
-      setError('Resource name is required');
+      setError('Kaynak adı zorunludur');
       return;
     }
 
@@ -73,7 +73,7 @@ export function ResourceForm({
       if (questionCount.trim()) {
         const count = parseInt(questionCount, 10);
         if (isNaN(count) || count <= 0) {
-          setError('Question count must be a positive number');
+          setError('Soru sayısı pozitif bir sayı olmalı');
           return;
         }
         body.questionCount = count;
@@ -92,7 +92,7 @@ export function ResourceForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save resource');
+        throw new Error(data.error || 'Kaynak kaydedilemedi');
       }
 
       setName('');
@@ -101,7 +101,7 @@ export function ResourceForm({
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -111,7 +111,7 @@ export function ResourceForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Resource' : 'Create Resource'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Kaynağı Düzenle' : 'Kaynak Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -123,16 +123,16 @@ export function ResourceForm({
 
           {topicIsGlobal && !isEditMode && (
             <div className="rounded-md bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-200 border border-yellow-200 dark:border-yellow-800">
-              <p className="font-medium">⚠️ Creating resource under global topic</p>
+              <p className="font-medium">⚠️ Genel konu altında kaynak oluşturuluyor</p>
               <p className="mt-1">
-                This resource will be created under a global (pre-built) topic. All teachers will be able to see and use this resource.
+                Bu kaynak genel (hazır) bir konunun altında oluşturulacak. Tüm öğretmenler bu kaynağı görebilecek ve kullanabilecek.
               </p>
             </div>
           )}
 
           <div>
             <Label htmlFor="name" required>
-              Resource Name
+              Kaynak Adı
             </Label>
             <Input
               id="name"
@@ -145,7 +145,7 @@ export function ResourceForm({
           </div>
 
           <div>
-            <Label htmlFor="description">Description (optional)</Label>
+            <Label htmlFor="description">Açıklama (isteğe bağlı)</Label>
             <Input
               id="description"
               type="text"
@@ -156,7 +156,7 @@ export function ResourceForm({
           </div>
 
           <div>
-            <Label htmlFor="questionCount">Question Count (optional)</Label>
+            <Label htmlFor="questionCount">Soru Sayısı (isteğe bağlı)</Label>
             <Input
               id="questionCount"
               type="number"
@@ -164,19 +164,19 @@ export function ResourceForm({
               value={questionCount}
               onChange={(e) => setQuestionCount(e.target.value)}
               disabled={loading}
-              placeholder="Enter number of questions"
+              placeholder="Soru sayısını girin"
             />
             <p className="mt-1 text-sm text-muted-foreground">
-              Leave blank if not applicable
+              Gerekmiyorsa boş bırakın
             </p>
           </div>
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+              {loading ? 'Saving...' : isEditMode ? 'Güncelle' : 'Oluştur'}
             </Button>
           </div>
         </form>

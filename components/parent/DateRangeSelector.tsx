@@ -48,11 +48,11 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
   };
 
   const presetButtons = [
-    { key: '7d' as const, label: 'Last 7 Days' },
-    { key: '30d' as const, label: 'Last 30 Days' },
-    { key: '90d' as const, label: 'Last 3 Months' },
-    { key: 'all' as const, label: 'All Time' },
-    { key: 'custom' as const, label: 'Custom Range' },
+    { key: '7d' as const, label: 'Son 7 Gün' },
+    { key: '30d' as const, label: 'Son 30 Gün' },
+    { key: '90d' as const, label: 'Son 3 Ay' },
+    { key: 'all' as const, label: 'Tüm Zamanlar' },
+    { key: 'custom' as const, label: 'Özel Aralık' },
   ];
 
   // Get today's date in YYYY-MM-DD format for max date
@@ -61,7 +61,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Date Range</CardTitle>
+        <CardTitle>Tarih Aralığı</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -92,7 +92,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                     htmlFor="start-date"
                     className="block text-sm font-medium text-foreground/80 mb-1"
                   >
-                    Start Date
+                    Başlangıç Tarihi
                   </label>
                   <Input
                     id="start-date"
@@ -107,7 +107,7 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                     htmlFor="end-date"
                     className="block text-sm font-medium text-foreground/80 mb-1"
                   >
-                    End Date
+                    Bitiş Tarihi
                   </label>
                   <Input
                     id="end-date"
@@ -124,14 +124,14 @@ export function DateRangeSelector({ onRangeChange, loading }: DateRangeSelectorP
                 disabled={loading || !customStartDate || !customEndDate}
                 className="w-full sm:w-auto"
               >
-                Apply Custom Range
+                Özel Aralığı Uygula
               </Button>
             </div>
           )}
 
           {loading && (
             <div className="text-sm text-muted-foreground text-center py-2">
-              Loading data...
+              Veriler yükleniyor...
             </div>
           )}
         </div>

@@ -19,38 +19,38 @@ export default async function AdminDashboardPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Superadmin Dashboard
+            Süper Yönetici Paneli
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Manage teachers, subscriptions, and system settings
+            Öğretmenleri, abonelikleri ve sistem ayarlarını yönetin
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle>Teachers</CardTitle>
+              <CardTitle>Öğretmenler</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm">Manage teacher accounts and permissions</p>
+              <p className="text-sm">Öğretmen hesaplarını ve yetkilerini yönetin</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Subscriptions</CardTitle>
+              <CardTitle>Abonelikler</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm">Manage subscription plans and payments</p>
+              <p className="text-sm">Abonelikleri ve ödemeleri yönetin</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>System Settings</CardTitle>
+              <CardTitle>Sistem Ayarları</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm">Configure system-wide settings</p>
+              <p className="text-sm">Sistem genelindeki ayarları yapılandırın</p>
             </CardContent>
           </Card>
         </div>

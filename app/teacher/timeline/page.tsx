@@ -10,10 +10,10 @@ export default async function TimelinePage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Assignment Timeline
+            Ödev Zaman Çizelgesi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Visualize assignments across time for all your students
+            Tüm öğrencilerinizin ödevlerini zaman çizelgesinde görün
           </p>
         </div>
 

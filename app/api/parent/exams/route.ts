@@ -13,7 +13,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     const childIds = await getParentChildIds(user.userId);
     const requested = request.nextUrl.searchParams.get('studentId');
     if (requested && !childIds.includes(requested)) {
-      return NextResponse.json({ error: 'Access denied' }, { status: 403 });
+      return NextResponse.json({ error: 'Erişim yok' }, { status: 403 });
     }
     const ids = requested ? [requested] : childIds;
     const children = await prisma.user.findMany({
@@ -26,7 +26,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data });
   } catch (error) {
     logApiError('[ParentExamsGet]', 'Failed to fetch exams', error, request);
-    return NextResponse.json({ error: 'Failed to fetch exams' }, { status: 500 });
+    return NextResponse.json({ error: 'Denemeler alınamadı' }, { status: 500 });
   }
 }
 

@@ -45,7 +45,7 @@ export function ParentDashboardClient() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch dashboard data');
+          throw new Error(result.error || 'Panel verileri alınamadı');
         }
 
         setDashboardData(result.data);
@@ -54,7 +54,7 @@ export function ParentDashboardClient() {
           setSelectedChildId(result.data.children[0].id);
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load dashboard');
+        setError(err instanceof Error ? err.message : 'Panel yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -87,12 +87,12 @@ export function ParentDashboardClient() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch progress data');
+          throw new Error(result.error || 'İlerleme verileri alınamadı');
         }
 
         setDashboardData(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load progress data');
+        setError(err instanceof Error ? err.message : 'İlerleme verileri yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -105,7 +105,7 @@ export function ParentDashboardClient() {
     return (
       <div className="text-center py-12">
         <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
-        <p className="mt-4 text-muted-foreground">Loading dashboard...</p>
+        <p className="mt-4 text-muted-foreground">Panel yükleniyor...</p>
       </div>
     );
   }
@@ -114,7 +114,7 @@ export function ParentDashboardClient() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -132,7 +132,7 @@ export function ParentDashboardClient() {
       {children.length > 1 && (
         <Card>
           <CardHeader>
-            <CardTitle>Select Child</CardTitle>
+            <CardTitle>Çocuk Seçin</CardTitle>
           </CardHeader>
           <CardContent>
             <NativeSelect

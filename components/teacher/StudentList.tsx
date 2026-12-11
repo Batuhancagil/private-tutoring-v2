@@ -37,13 +37,13 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.error || 'Failed to fetch students');
+          throw new Error(data.error || 'Öğrenciler alınamadı');
         }
 
         setStudents(data.data || []);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : 'Failed to load students'
+          err instanceof Error ? err.message : 'Öğrenciler yüklenemedi'
         );
       } finally {
         setLoading(false);
@@ -60,7 +60,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
     }));
 
     const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -72,7 +72,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            Loading students...
+            Öğrenciler yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -85,7 +85,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
         <CardContent>
           <div className="py-8 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchStudents}>Retry</Button>
+            <Button onClick={fetchStudents}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -97,8 +97,8 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            <p className="mb-2">No students found.</p>
-            <p className="text-sm">Create your first student account to get started.</p>
+            <p className="mb-2">Öğrenci bulunamadı.</p>
+            <p className="text-sm">Başlamak için ilk öğrenci hesabını oluşturun.</p>
           </div>
         </CardContent>
       </Card>

@@ -98,13 +98,13 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.error || 'Failed to fetch assignments');
+          throw new Error(data.error || 'Ödevler alınamadı');
         }
 
         setAssignments(data.data || []);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : 'Failed to load assignments'
+          err instanceof Error ? err.message : 'Ödevler yüklenemedi'
         );
       } finally {
         setLoading(false);
@@ -148,7 +148,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
     }));
 
     const formatDate = (dateString: string) => {
-      return new Date(dateString).toLocaleDateString('en-US', {
+      return new Date(dateString).toLocaleDateString('tr-TR', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -156,7 +156,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
     };
 
     const formatDateTime = (dateString: string) => {
-      return new Date(dateString).toLocaleString('en-US', {
+      return new Date(dateString).toLocaleString('tr-TR', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -170,7 +170,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
         <Card>
           <CardContent>
             <div className="py-8 text-center text-muted-foreground">
-              Loading assignments...
+              Ödevler yükleniyor...
             </div>
           </CardContent>
         </Card>
@@ -184,7 +184,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
             <div className="py-8 text-center">
               <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
               <Button onClick={fetchAssignments} variant="outline">
-                Try Again
+                Tekrar Dene
               </Button>
             </div>
           </CardContent>
@@ -196,13 +196,13 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
       return (
         <Card>
           <CardHeader>
-            <CardTitle>Assignments</CardTitle>
+            <CardTitle>Ödevler</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="py-8 text-center text-muted-foreground">
               {filterType === 'all' 
-                ? 'No assignments found. Create your first assignment to get started.'
-                : `No ${filterType === 'past' ? 'past' : filterType === 'current-future' ? 'current or future' : 'matching'} assignments found.`
+                ? 'Ödev bulunamadı. Başlamak için ilk ödevi oluşturun.'
+                : `${filterType === 'past' ? 'Geçmiş' : filterType === 'current-future' ? 'Güncel veya gelecek' : 'Eşleşen'} ödev bulunamadı.`
               }
             </div>
           </CardContent>
@@ -213,30 +213,30 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Assignments</CardTitle>
+          <CardTitle>Ödevler</CardTitle>
         </CardHeader>
         <CardContent>
           {/* Filter Controls */}
           <div className="mb-4 space-y-4 p-4 bg-muted/50 rounded-xl">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <div className="flex-1">
-                <Label htmlFor="filterType" className="mb-2 block">Filter Assignments</Label>
+                <Label htmlFor="filterType" className="mb-2 block">Ödevleri Filtrele</Label>
                 <NativeSelect
                   id="filterType"
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value as FilterType)}
                 >
-                  <option value="all">All Assignments</option>
-                  <option value="current-future">Current/Future</option>
-                  <option value="past">Past Assignments</option>
-                  <option value="custom-range">Custom Date Range</option>
+                  <option value="all">Tüm Ödevler</option>
+                  <option value="current-future">Güncel/Gelecek</option>
+                  <option value="past">Geçmiş Ödevler</option>
+                  <option value="custom-range">Özel Tarih Aralığı</option>
                 </NativeSelect>
               </div>
 
               {filterType === 'custom-range' && (
                 <div className="flex flex-col sm:flex-row gap-4 flex-1">
                   <div className="flex-1">
-                    <Label htmlFor="customStartDate" className="mb-2 block">Start Date</Label>
+                    <Label htmlFor="customStartDate" className="mb-2 block">Başlangıç Tarihi</Label>
                     <Input
                       id="customStartDate"
                       type="date"
@@ -245,7 +245,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
                     />
                   </div>
                   <div className="flex-1">
-                    <Label htmlFor="customEndDate" className="mb-2 block">End Date</Label>
+                    <Label htmlFor="customEndDate" className="mb-2 block">Bitiş Tarihi</Label>
                     <Input
                       id="customEndDate"
                       type="date"
@@ -263,25 +263,25 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
               <TableHeader>
                 <TableRow>
                   <TableHead>
-                    Student
+                    Öğrenci
                   </TableHead>
                   <TableHead>
-                    Topic
+                    Konu
                   </TableHead>
                   <TableHead>
-                    Start Date
+                    Başlangıç Tarihi
                   </TableHead>
                   <TableHead>
-                    End Date
+                    Bitiş Tarihi
                   </TableHead>
                   <TableHead>
-                    Questions
+                    Sorular
                   </TableHead>
                   <TableHead>
-                    Daily Target
+                    Günlük Hedef
                   </TableHead>
                   <TableHead>
-                    Actions
+                    İşlemler
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -310,12 +310,12 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
                         {assignment.topic.name}
                         {assignment.topic.lesson.teacherId === null && (
                           <span className="text-xs text-muted-foreground">
-                            (Global)
+                            (Genel)
                           </span>
                         )}
                         {isPast && (
                           <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded">
-                            Past
+                            Geçmiş
                           </span>
                         )}
                       </div>
@@ -339,14 +339,14 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
                           size="sm"
                           onClick={() => onEdit(assignment)}
                         >
-                          Edit
+                          Düzenle
                         </Button>
                         <Button
                           variant="destructive"
                           size="sm"
                           onClick={() => onDelete(assignment)}
                         >
-                          Delete
+                          Sil
                         </Button>
                       </div>
                     </TableCell>

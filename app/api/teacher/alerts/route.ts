@@ -47,7 +47,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch alerts: ${errorMessage}` },
+      { error: `Uyarılar alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

@@ -48,9 +48,9 @@ export function checkExamInput(input: MockExamInput): string | null {
   try {
     date = parseDateOnly(input.date);
   } catch {
-    return 'Invalid date format. Expected YYYY-MM-DD';
+    return 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG';
   }
-  if (date > todayDate()) return 'Exam date cannot be in the future';
+  if (date > todayDate()) return 'Deneme tarihi gelecekte olamaz';
   const errors = validateResults(input.examType, input.results);
   return errors.length ? errors.join('; ') : null;
 }

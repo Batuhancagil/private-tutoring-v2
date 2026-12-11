@@ -51,7 +51,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Lesson not found or access denied' },
+        { error: 'Ders bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -72,7 +72,7 @@ async function GETHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[LessonDetail]', 'Failed to fetch lesson', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch lesson' },
+      { error: 'Ders alınamadı' },
       { status: 500 }
     );
   }
@@ -112,7 +112,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Lesson not found or access denied' },
+        { error: 'Ders bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -153,7 +153,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[LessonUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -162,7 +162,7 @@ async function PUTHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[LessonUpdate]', 'Failed to update lesson', error, request);
     return NextResponse.json(
-      { error: 'Failed to update lesson' },
+      { error: 'Ders güncellenemedi' },
       { status: 500 }
     );
   }
@@ -202,7 +202,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Lesson not found or access denied' },
+        { error: 'Ders bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -227,7 +227,7 @@ async function DELETEHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[LessonDelete]', 'Failed to delete lesson', error, request);
     return NextResponse.json(
-      { error: 'Failed to delete lesson' },
+      { error: 'Ders silinemedi' },
       { status: 500 }
     );
   }

@@ -26,25 +26,25 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
       where: { id, teacherId: user.userId },
       include: { items: { orderBy: { order: 'asc' } } },
     });
-    if (!template) return NextResponse.json({ error: 'Template not found' }, { status: 404 });
+    if (!template) return NextResponse.json({ error: 'Şablon bulunamadı' }, { status: 404 });
 
     const { studentIds, startDate } = applySchema.parse(await request.json());
     try {
       parseDateOnly(startDate);
     } catch {
-      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
     }
 
     const owned = await getOwnedStudentIds(user.userId, studentIds);
     const denied = studentIds.filter((s) => !owned.has(s));
     if (denied.length) {
-      return NextResponse.json({ error: 'Student not found or access denied', details: denied }, { status: 403 });
+      return NextResponse.json({ error: 'Öğrenci bulunamadı veya erişim yok', details: denied }, { status: 403 });
     }
 
     // Topics may have been deleted/hidden since the template was saved
     const bad = await findInaccessibleItems(user.userId, template.items);
     if (bad.length) {
-      return NextResponse.json({ error: 'Template uses topics or resources that are no longer available', details: bad }, { status: 409 });
+      return NextResponse.json({ error: 'Şablon artık erişilemeyen konu veya kaynaklar içeriyor', details: bad }, { status: 409 });
     }
 
     const rows = Array.from(owned).flatMap((studentId) => buildAssignmentRows(studentId, startDate, template.items));
@@ -57,10 +57,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     );
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[TemplateApply]', 'Failed to apply template', error, request);
-    return NextResponse.json({ error: 'Failed to apply template' }, { status: 500 });
+    return NextResponse.json({ error: 'Şablon uygulanamadı' }, { status: 500 });
   }
 }
 

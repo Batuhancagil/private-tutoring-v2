@@ -50,7 +50,7 @@ export function MessageThread({
     return (
       <div className="flex-1 flex items-center justify-center bg-muted/50">
         <p className="text-muted-foreground">
-          Select a conversation to start messaging
+          Mesajlaşmak için bir konuşma seçin
         </p>
       </div>
     );
@@ -73,11 +73,11 @@ export function MessageThread({
       {receiverId && (
         <div className="p-4 border-b bg-card">
           <h3 className="text-lg font-semibold text-foreground">
-            {displayName || 'Conversation'}
+            {displayName || 'Konuşma'}
           </h3>
           {displayRole && (
             <p className="text-sm text-muted-foreground">
-              {displayRole === 'TEACHER' ? 'Teacher' : displayRole === 'STUDENT' ? 'Student' : displayRole}
+              {displayRole === 'TEACHER' ? 'Öğretmen' : displayRole === 'STUDENT' ? 'Öğrenci' : displayRole}
             </p>
           )}
         </div>
@@ -85,11 +85,11 @@ export function MessageThread({
       <div className="flex-1 overflow-y-auto p-4">
         {loading && messages.length === 0 ? (
           <div className="text-center text-muted-foreground">
-            Loading messages...
+            Mesajlar yükleniyor...
           </div>
         ) : messages.length === 0 ? (
           <div className="text-center text-muted-foreground">
-            No messages yet. Start the conversation!
+            Henüz mesaj yok. Konuşmayı başlatın!
           </div>
         ) : (
           <>

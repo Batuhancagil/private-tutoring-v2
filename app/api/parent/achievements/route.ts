@@ -18,7 +18,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data });
   } catch (error) {
     logApiError('[ParentAchievements]', 'Failed to compute achievements', error, request);
-    return NextResponse.json({ error: 'Failed to compute achievements' }, { status: 500 });
+    return NextResponse.json({ error: 'Başarılar hesaplanamadı' }, { status: 500 });
   }
 }
 

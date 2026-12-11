@@ -12,12 +12,12 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
   try {
     const studentId = pathParam(request.nextUrl.pathname, 'students');
     if (!studentId || !(await teacherOwnsStudent(user.userId, studentId))) {
-      return NextResponse.json({ error: 'Student not found or access denied' }, { status: 404 });
+      return NextResponse.json({ error: 'Öğrenci bulunamadı veya erişim yok' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: await listExams(studentId) });
   } catch (error) {
     logApiError('[TeacherStudentExamsGet]', 'Failed to fetch exams', error, request);
-    return NextResponse.json({ error: 'Failed to fetch exams' }, { status: 500 });
+    return NextResponse.json({ error: 'Denemeler alınamadı' }, { status: 500 });
   }
 }
 
@@ -26,7 +26,7 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
   try {
     const studentId = pathParam(request.nextUrl.pathname, 'students');
     if (!studentId || !(await teacherOwnsStudent(user.userId, studentId))) {
-      return NextResponse.json({ error: 'Student not found or access denied' }, { status: 404 });
+      return NextResponse.json({ error: 'Öğrenci bulunamadı veya erişim yok' }, { status: 404 });
     }
     const input = mockExamInputSchema.parse(await request.json());
     const problem = checkExamInput(input);
@@ -35,10 +35,10 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: exam }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[TeacherStudentExamsPost]', 'Failed to create exam', error, request);
-    return NextResponse.json({ error: 'Failed to create exam' }, { status: 500 });
+    return NextResponse.json({ error: 'Deneme kaydedilemedi' }, { status: 500 });
   }
 }
 

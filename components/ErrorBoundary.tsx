@@ -78,14 +78,14 @@ export class ErrorBoundary extends Component<Props, State> {
               </svg>
             </div>
             <h2 className="text-xl font-semibold text-foreground text-center mb-2">
-              Something went wrong
+              Bir şeyler ters gitti
             </h2>
             <p className="text-muted-foreground text-center mb-6">
               We&apos;re sorry, but something unexpected happened. Please try refreshing the page.
             </p>
             <div className="flex gap-3">
               <Button className="flex-1" onClick={() => window.location.reload()}>
-                Refresh Page
+                Sayfayı Yenile
               </Button>
               <Button
                 variant="secondary"
@@ -94,13 +94,13 @@ export class ErrorBoundary extends Component<Props, State> {
                   this.setState({ hasError: false, error: null });
                 }}
               >
-                Try Again
+                Tekrar Dene
               </Button>
             </div>
             {process.env.NODE_ENV !== 'production' && this.state.error && (
               <details className="mt-4 p-4 bg-muted/50 rounded-md">
                 <summary className="cursor-pointer text-sm font-medium text-foreground/80 mb-2">
-                  Error Details (Development Only)
+                  Hata Ayrıntıları (Yalnızca Geliştirme)
                 </summary>
                 <pre className="text-xs text-muted-foreground overflow-auto">
                   {this.state.error.toString()}

@@ -14,7 +14,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     );
   } catch (error) {
     logApiError('[Notifications]', 'Failed to load notifications', error, request);
-    return NextResponse.json({ error: 'Failed to load notifications' }, { status: 500 });
+    return NextResponse.json({ error: 'Bildirimler yüklenemedi' }, { status: 500 });
   }
 }
 

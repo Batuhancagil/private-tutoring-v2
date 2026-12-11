@@ -18,7 +18,7 @@ async function GETHandler(request: NextRequest, user: JWTPayload) {
     where: { id: templateId(request) ?? '', teacherId: user.userId },
     include: templateInclude,
   });
-  if (!template) return NextResponse.json({ error: 'Template not found' }, { status: 404 });
+  if (!template) return NextResponse.json({ error: 'Şablon bulunamadı' }, { status: 404 });
   return NextResponse.json({ success: true, data: serializeTemplate(template) });
 }
 
@@ -27,12 +27,12 @@ async function PUTHandler(request: NextRequest, user: JWTPayload) {
   try {
     const id = templateId(request) ?? '';
     const existing = await prisma.assignmentTemplate.findFirst({ where: { id, teacherId: user.userId } });
-    if (!existing) return NextResponse.json({ error: 'Template not found' }, { status: 404 });
+    if (!existing) return NextResponse.json({ error: 'Şablon bulunamadı' }, { status: 404 });
 
     const input = templateInputSchema.parse(await request.json());
     const bad = await findInaccessibleItems(user.userId, input.items);
     if (bad.length) {
-      return NextResponse.json({ error: 'Topic or resource not found or access denied', details: bad }, { status: 403 });
+      return NextResponse.json({ error: 'Konu veya kaynak bulunamadı ya da erişim yok', details: bad }, { status: 403 });
     }
     const template = await prisma.$transaction(async (tx) => {
       await tx.assignmentTemplateItem.deleteMany({ where: { templateId: id } });
@@ -51,10 +51,10 @@ async function PUTHandler(request: NextRequest, user: JWTPayload) {
     return NextResponse.json({ success: true, data: serializeTemplate(template) });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[TemplatePut]', 'Failed to update template', error, request);
-    return NextResponse.json({ error: 'Failed to update template' }, { status: 500 });
+    return NextResponse.json({ error: 'Şablon güncellenemedi' }, { status: 500 });
   }
 }
 
@@ -63,7 +63,7 @@ async function DELETEHandler(request: NextRequest, user: JWTPayload) {
   const result = await prisma.assignmentTemplate.deleteMany({
     where: { id: templateId(request) ?? '', teacherId: user.userId },
   });
-  if (result.count === 0) return NextResponse.json({ error: 'Template not found' }, { status: 404 });
+  if (result.count === 0) return NextResponse.json({ error: 'Şablon bulunamadı' }, { status: 404 });
   return NextResponse.json({ success: true });
 }
 

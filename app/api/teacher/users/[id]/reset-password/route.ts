@@ -35,13 +35,13 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
       (target.role !== UserRole.STUDENT && target.role !== UserRole.PARENT) ||
       target.teacherId !== user.userId
     ) {
-      return NextResponse.json({ error: 'User not found or access denied' }, { status: 404 });
+      return NextResponse.json({ error: 'Kullanıcı bulunamadı veya erişim yok' }, { status: 404 });
     }
 
     const validation = validatePassword(newPassword);
     if (!validation.valid) {
       return NextResponse.json(
-        { error: 'Password does not meet requirements', details: validation.errors },
+        { error: 'Şifre kurallara uymuyor', details: validation.errors },
         { status: 400 }
       );
     }
@@ -55,12 +55,12 @@ async function POSTHandler(request: NextRequest, user: JWTPayload) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
     logApiError('[TeacherResetPassword]', 'Failed to reset password', error, request);
-    return NextResponse.json({ error: 'Failed to reset password' }, { status: 500 });
+    return NextResponse.json({ error: 'Şifre sıfırlanamadı' }, { status: 500 });
   }
 }
 

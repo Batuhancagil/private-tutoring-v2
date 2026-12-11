@@ -19,17 +19,17 @@ async function findExam(request: NextRequest, user: JWTPayload) {
 async function PUTHandler(request: NextRequest, user: JWTPayload) {
   try {
     const exam = await findExam(request, user);
-    if (!exam) return NextResponse.json({ error: 'Exam not found' }, { status: 404 });
+    if (!exam) return NextResponse.json({ error: 'Deneme bulunamadı' }, { status: 404 });
     const input = mockExamInputSchema.parse(await request.json());
     const problem = checkExamInput(input);
     if (problem) return NextResponse.json({ error: problem }, { status: 400 });
     return NextResponse.json({ success: true, data: await updateExam(exam.id, input) });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.errors }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz istek verisi', details: error.errors }, { status: 400 });
     }
     logApiError('[TeacherExamPut]', 'Failed to update exam', error, request);
-    return NextResponse.json({ error: 'Failed to update exam' }, { status: 500 });
+    return NextResponse.json({ error: 'Deneme güncellenemedi' }, { status: 500 });
   }
 }
 
@@ -37,12 +37,12 @@ async function PUTHandler(request: NextRequest, user: JWTPayload) {
 async function DELETEHandler(request: NextRequest, user: JWTPayload) {
   try {
     const exam = await findExam(request, user);
-    if (!exam) return NextResponse.json({ error: 'Exam not found' }, { status: 404 });
+    if (!exam) return NextResponse.json({ error: 'Deneme bulunamadı' }, { status: 404 });
     await prisma.mockExam.delete({ where: { id: exam.id } });
     return NextResponse.json({ success: true });
   } catch (error) {
     logApiError('[TeacherExamDelete]', 'Failed to delete exam', error, request);
-    return NextResponse.json({ error: 'Failed to delete exam' }, { status: 500 });
+    return NextResponse.json({ error: 'Deneme silinemedi' }, { status: 500 });
   }
 }
 

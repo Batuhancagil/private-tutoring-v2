@@ -36,7 +36,7 @@ async function GETHandler(request: NextRequest, user: any) {
     } catch {
       statusCode = 400;
       trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
-      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
     }
 
     // Validate date is not in the future
@@ -46,7 +46,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot retrieve progress for future dates' },
+        { error: 'Gelecek tarihler için ilerleme alınamaz' },
         { status: 400 }
       );
     }
@@ -58,7 +58,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot retrieve progress for dates more than 1 year ago' },
+        { error: '1 yıldan eski tarihler için ilerleme alınamaz' },
         { status: 400 }
       );
     }
@@ -77,7 +77,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'No active assignment found for this date' },
+        { error: 'Bu tarih için aktif ödev bulunamadı' },
         { status: 404 }
       );
     }
@@ -126,7 +126,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch progress: ${errorMessage}` },
+      { error: `İlerleme alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -158,7 +158,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Total questions cannot exceed 1000 per day', details: { totalQuestions } },
+        { error: 'Günlük toplam soru 1000\'i geçemez', details: { totalQuestions } },
         { status: 400 }
       );
     }
@@ -170,7 +170,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     } catch {
       statusCode = 400;
       trackPerformance(endpoint, method, Date.now() - startTime, statusCode);
-      return NextResponse.json({ error: 'Invalid date format. Expected YYYY-MM-DD' }, { status: 400 });
+      return NextResponse.json({ error: 'Geçersiz tarih biçimi. Beklenen: YYYY-AA-GG' }, { status: 400 });
     }
 
     // Validate date is not in the future
@@ -180,7 +180,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Cannot log progress for future dates' },
+        { error: 'Gelecek tarihler için ilerleme girilemez' },
         { status: 400 }
       );
     }
@@ -206,7 +206,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Assignment not found or access denied' },
+        { error: 'Ödev bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -282,7 +282,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[StudentProgressPost]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -297,7 +297,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to save progress: ${errorMessage}` },
+      { error: `İlerleme kaydedilemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

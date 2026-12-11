@@ -22,10 +22,10 @@ export default async function StudentMessagesPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Messages
+            Mesajlar
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Communicate with your teacher
+            Öğretmeninizle iletişim kurun
           </p>
         </div>
 
