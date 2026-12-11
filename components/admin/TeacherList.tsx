@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface Teacher {
   id: string;
@@ -72,7 +73,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
         );
       default:
         return (
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-800 dark:bg-slate-700 dark:text-slate-200">
+          <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
             None
           </span>
         );
@@ -83,7 +84,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             Loading teachers...
           </div>
         </CardContent>
@@ -108,7 +109,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             <p className="mb-2">No teachers found.</p>
             <p className="text-sm">Create your first teacher account to get started.</p>
           </div>
@@ -124,39 +125,39 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-700">
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
                   Username
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Created
-                </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead>
                   Subscription
-                </th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-slate-700 dark:text-slate-300">
+                </TableHead>
+                <TableHead className="text-right">
                   Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {teachers.map((teacher) => (
-                <tr
+                <TableRow
                   key={teacher.id}
-                  className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                  
                 >
-                  <td className="px-4 py-3 text-sm text-slate-900 dark:text-white">
+                  <TableCell>
                     {teacher.username}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+                  </TableCell>
+                  <TableCell>
                     {formatDate(teacher.createdAt)}
-                  </td>
-                  <td className="px-4 py-3 text-sm">
+                  </TableCell>
+                  <TableCell>
                     {getSubscriptionBadge(teacher.subscriptionStatus)}
-                  </td>
-                  <td className="px-4 py-3 text-right">
+                  </TableCell>
+                  <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <Button
                         variant="outline"
@@ -166,18 +167,18 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
                         Edit
                       </Button>
                       <Button
-                        variant="danger"
+                        variant="destructive"
                         size="sm"
                         onClick={() => onDelete(teacher)}
                       >
                         Delete
                       </Button>
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </CardContent>
     </Card>

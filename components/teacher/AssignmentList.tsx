@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useEffect, useImperativeHandle, forwardRef, useMemo } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
-import { Label } from '@/components/ui/Label';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface Assignment {
   id: string;
@@ -167,7 +169,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
       return (
         <Card>
           <CardContent>
-            <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+            <div className="py-8 text-center text-muted-foreground">
               Loading assignments...
             </div>
           </CardContent>
@@ -197,7 +199,7 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
             <CardTitle>Assignments</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+            <div className="py-8 text-center text-muted-foreground">
               {filterType === 'all' 
                 ? 'No assignments found. Create your first assignment to get started.'
                 : `No ${filterType === 'past' ? 'past' : filterType === 'current-future' ? 'current or future' : 'matching'} assignments found.`
@@ -215,21 +217,20 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
         </CardHeader>
         <CardContent>
           {/* Filter Controls */}
-          <div className="mb-4 space-y-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
+          <div className="mb-4 space-y-4 p-4 bg-muted/50 rounded-xl">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <div className="flex-1">
                 <Label htmlFor="filterType" className="mb-2 block">Filter Assignments</Label>
-                <select
+                <NativeSelect
                   id="filterType"
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value as FilterType)}
-                  className="block w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="all">All Assignments</option>
                   <option value="current-future">Current/Future</option>
                   <option value="past">Past Assignments</option>
                   <option value="custom-range">Custom Date Range</option>
-                </select>
+                </NativeSelect>
               </div>
 
               {filterType === 'custom-range' && (
@@ -258,33 +259,33 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-700">
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>
                     Student
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     Topic
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     Start Date
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     End Date
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     Questions
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     Daily Target
-                  </th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm text-slate-700 dark:text-slate-300">
+                  </TableHead>
+                  <TableHead>
                     Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filteredAssignments.map((assignment) => {
                   const isPast = assignment.isPast ?? (() => {
                     const today = new Date();
@@ -295,43 +296,43 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
                   })();
                   
                   return (
-                  <tr
+                  <TableRow
                     key={assignment.id}
-                    className={`border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 ${
-                      isPast ? 'opacity-60 bg-slate-50 dark:bg-slate-900/30' : ''
+                    className={`border-b border-border hover:bg-muted/50 ${
+                      isPast ? 'opacity-60 bg-muted/50' : ''
                     }`}
                   >
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    <TableCell>
                       {assignment.student.username}
-                    </td>
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       <div className="flex items-center gap-2">
                         {assignment.topic.name}
                         {assignment.topic.lesson.teacherId === null && (
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
+                          <span className="text-xs text-muted-foreground">
                             (Global)
                           </span>
                         )}
                         {isPast && (
-                          <span className="text-xs px-2 py-0.5 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 rounded">
+                          <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded">
                             Past
                           </span>
                         )}
                       </div>
-                    </td>
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       {formatDateTime(assignment.startDate)}
-                    </td>
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       {formatDateTime(assignment.endDate)}
-                    </td>
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       {assignment.questionCount}
-                    </td>
-                    <td className="py-3 px-4 text-sm text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell>
                       {assignment.dailyTarget}/day
-                    </td>
-                    <td className="py-3 px-4">
+                    </TableCell>
+                    <TableCell>
                       <div className="flex gap-2">
                         <Button
                           variant="outline"
@@ -341,19 +342,19 @@ export const AssignmentList = forwardRef<AssignmentListRef, AssignmentListProps>
                           Edit
                         </Button>
                         <Button
-                          variant="danger"
+                          variant="destructive"
                           size="sm"
                           onClick={() => onDelete(assignment)}
                         >
                           Delete
                         </Button>
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </CardContent>
       </Card>

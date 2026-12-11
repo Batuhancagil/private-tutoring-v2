@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ProgressGraphs } from './ProgressGraphs';
 import { DateRangeSelector, DateRange } from './DateRangeSelector';
 import { LowAccuracyAlerts } from './LowAccuracyAlerts';
 import { TeacherNotes } from './TeacherNotes';
+import { NativeSelect } from '@/components/ui/native-select';
 
 interface Child {
   id: string;
@@ -103,8 +104,8 @@ export function ParentDashboardClient() {
   if (loading && !dashboardData) {
     return (
       <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900 dark:border-white"></div>
-        <p className="mt-4 text-slate-600 dark:text-slate-400">Loading dashboard...</p>
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
+        <p className="mt-4 text-muted-foreground">Loading dashboard...</p>
       </div>
     );
   }
@@ -134,17 +135,16 @@ export function ParentDashboardClient() {
             <CardTitle>Select Child</CardTitle>
           </CardHeader>
           <CardContent>
-            <select
+            <NativeSelect
               value={selectedChildId || ''}
               onChange={(e) => setSelectedChildId(e.target.value)}
-              className="w-full px-4 py-3 min-h-[44px] text-base border rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-white touch-manipulation"
             >
               {children.map((child) => (
                 <option key={child.id} value={child.id}>
                   {child.username}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </CardContent>
         </Card>
       )}

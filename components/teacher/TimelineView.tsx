@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { TimelineItem, getPixelsPerDay, daysBetween } from '@/lib/utils';
 import { AssignmentDetailTooltip } from './AssignmentDetailTooltip';
 import { calculateDateFromTimelinePosition, validateDragPosition, updateAssignmentDates } from '@/lib/timeline-helpers';
+import { Button } from '@/components/ui/button';
 
 interface TimelineViewProps {
   items: TimelineItem[];
@@ -447,8 +448,8 @@ export function TimelineView({
       {saveStatus !== 'idle' && (
         <div className="mb-2 p-2 rounded text-sm">
           {saveStatus === 'saving' && (
-            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
+            <div className="flex items-center gap-2 text-primary">
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary"></div>
               <span>Saving assignment...</span>
             </div>
           )}
@@ -468,42 +469,33 @@ export function TimelineView({
       )}
 
       {/* Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 p-2 bg-slate-50 dark:bg-slate-800 rounded">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 rounded-lg border bg-card p-2">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm font-medium">View:</span>
-          <button
+          <Button
             onClick={() => onViewTypeChange?.('daily')}
-            className={`min-h-9 px-3 py-1 text-sm rounded ${
-              viewType === 'daily'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-            }`}
+            size="sm"
+            variant={viewType === 'daily' ? 'default' : 'ghost'}
           >
             Daily
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => onViewTypeChange?.('weekly')}
-            className={`min-h-9 px-3 py-1 text-sm rounded ${
-              viewType === 'weekly'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-            }`}
+            size="sm"
+            variant={viewType === 'weekly' ? 'default' : 'ghost'}
           >
             Weekly
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => onViewTypeChange?.('monthly')}
-            className={`min-h-9 px-3 py-1 text-sm rounded ${
-              viewType === 'monthly'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-            }`}
+            size="sm"
+            variant={viewType === 'monthly' ? 'default' : 'ghost'}
           >
             Monthly
-          </button>
+          </Button>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <button
+          <Button
             onClick={() => {
               const today = new Date();
               const todayPos = getDatePosition(today);
@@ -511,38 +503,42 @@ export function TimelineView({
                 timelineRef.current.scrollLeft = todayPos - timelineRef.current.clientWidth / 2;
               }
             }}
-            className="min-h-9 px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
+            variant="outline"
+            size="sm"
           >
             Today
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleZoomOut}
-            className="min-h-9 min-w-9 px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
+            variant="outline"
+            size="sm"
             disabled={zoom <= MIN_ZOOM}
           >
             −
-          </button>
+          </Button>
           <span className="text-sm w-16 text-center">{Math.round(zoom * 100)}%</span>
-          <button
+          <Button
             onClick={handleZoomIn}
-            className="min-h-9 min-w-9 px-2 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-50"
+            variant="outline"
+            size="sm"
             disabled={zoom >= MAX_ZOOM}
           >
             +
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleZoomReset}
-            className="min-h-9 px-3 py-1 text-sm bg-white dark:bg-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-600"
+            variant="outline"
+            size="sm"
           >
             Reset Zoom
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Timeline Container */}
       <div
         ref={timelineRef}
-        className="flex-1 overflow-auto border border-slate-200 dark:border-slate-700 rounded relative"
+        className="flex-1 overflow-auto border border-border rounded relative"
         onScroll={handleScroll}
         style={{ cursor: isDragging ? 'grabbing' : 'default' }}
       >
@@ -650,7 +646,7 @@ export function TimelineView({
 
       {/* Empty state */}
       {items.length === 0 && (
-        <div className="flex items-center justify-center h-64 text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-center h-64 text-muted-foreground">
           <div className="text-center">
             <p className="text-lg font-medium mb-2">No assignments found</p>
             <p className="text-sm">Create assignments to see them on the timeline</p>

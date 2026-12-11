@@ -18,10 +18,10 @@ export default async function AdminResourcesPage() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
             Pre-Built Resource Library
           </h1>
-          <p className="mt-2 text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-muted-foreground">
             Create and manage global resources accessible to all teachers
           </p>
         </div>

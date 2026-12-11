@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { ProgressIndicator } from './ProgressIndicator';
 
 interface Alert {
@@ -107,7 +107,7 @@ export function AlertList({ studentId }: AlertListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-slate-500">Loading alerts...</div>
+          <div className="text-center py-8 text-muted-foreground">Loading alerts...</div>
         </CardContent>
       </Card>
     );
@@ -139,7 +139,7 @@ export function AlertList({ studentId }: AlertListProps) {
       </CardHeader>
       <CardContent>
         {alerts.length === 0 ? (
-          <div className="text-center py-8 text-slate-500">
+          <div className="text-center py-8 text-muted-foreground">
             {showResolved
               ? 'No resolved alerts'
               : 'No active alerts - all students are on track!'}
@@ -154,7 +154,7 @@ export function AlertList({ studentId }: AlertListProps) {
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <h4 className="font-semibold text-slate-900 dark:text-white">
+                      <h4 className="font-semibold text-foreground">
                         {alert.student.username}
                       </h4>
                       <ProgressIndicator
@@ -165,19 +165,19 @@ export function AlertList({ studentId }: AlertListProps) {
                       />
                     </div>
                     {alert.topic && (
-                      <p className="text-sm text-slate-600 dark:text-slate-400">
+                      <p className="text-sm text-muted-foreground">
                         Topic: {alert.topic.name}
                       </p>
                     )}
                     {alert.lesson && !alert.topic && (
-                      <p className="text-sm text-slate-600 dark:text-slate-400">
+                      <p className="text-sm text-muted-foreground">
                         Lesson: {alert.lesson.name}
                       </p>
                     )}
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    <p className="text-sm text-muted-foreground mt-1">
                       Accuracy: {alert.accuracy.toFixed(1)}% (Threshold: {alert.threshold}%)
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-500 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       {alert.resolved
                         ? `Resolved: ${new Date(alert.resolvedAt!).toLocaleString()}`
                         : `Created: ${new Date(alert.createdAt).toLocaleString()}`}

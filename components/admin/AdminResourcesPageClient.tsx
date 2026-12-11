@@ -1,13 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { ResourceHierarchy } from '@/components/teacher/ResourceHierarchy';
 import { LessonForm } from '@/components/teacher/LessonForm';
 import { TopicForm } from '@/components/teacher/TopicForm';
 import { ResourceForm } from '@/components/teacher/ResourceForm';
-import { ConfirmDialog } from '@/components/ui/Dialog';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Input } from '@/components/ui/input';
 
 interface Lesson {
   id: string;
@@ -221,7 +222,7 @@ export function AdminResourcesPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             Loading global resources...
           </div>
         </CardContent>
@@ -257,18 +258,17 @@ export function AdminResourcesPageClient() {
               className="space-y-4"
             >
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-sm font-medium text-foreground/80 mb-1">
                   Lesson Name
                 </label>
-                <input
+                <Input
                   type="text"
                   name="name"
                   defaultValue={editingLesson?.name || ''}
                   required
-                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white"
                   placeholder="Enter lesson name"
                 />
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {editingLesson
                     ? 'This is a global lesson accessible to all teachers'
                     : 'This will be a global lesson accessible to all teachers'}
@@ -351,7 +351,7 @@ export function AdminResourcesPageClient() {
         }`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

@@ -3,8 +3,8 @@
 import { useState, useRef } from 'react';
 import { StudentList, StudentListRef } from './StudentList';
 import { StudentForm } from './StudentForm';
-import { ConfirmDialog } from '@/components/ui/Dialog';
-import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Button } from '@/components/ui/button';
 
 interface Student {
   id: string;
@@ -100,7 +100,7 @@ export function StudentsPageClient() {
         message={`Are you sure you want to delete student "${deletingStudent?.username}"? This action cannot be undone.`}
         confirmText="Delete"
         cancelText="Cancel"
-        variant="danger"
+        variant="destructive"
       />
     </>
   );

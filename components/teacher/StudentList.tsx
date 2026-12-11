@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useImperativeHandle, forwardRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ColorCodedStudentList } from './ColorCodedStudentList';
 
 interface Student {
@@ -71,7 +71,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             Loading students...
           </div>
         </CardContent>
@@ -96,7 +96,7 @@ export const StudentList = forwardRef<StudentListRef, StudentListProps>(
     return (
       <Card>
         <CardContent>
-          <div className="py-8 text-center text-slate-600 dark:text-slate-400">
+          <div className="py-8 text-center text-muted-foreground">
             <p className="mb-2">No students found.</p>
             <p className="text-sm">Create your first student account to get started.</p>
           </div>

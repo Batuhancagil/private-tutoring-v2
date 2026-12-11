@@ -75,8 +75,8 @@ export function OfflineIndicator() {
               : syncSuccess
               ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
               : isSyncing
-              ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800'
-              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+              ? 'bg-accent border-primary/20'
+              : 'bg-muted/50 border-border'
           }
         `}
       >
@@ -111,10 +111,10 @@ export function OfflineIndicator() {
         ) : isSyncing ? (
           <div className="flex items-center gap-2">
             <div className="flex-shrink-0">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600 dark:border-blue-400"></div>
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-blue-800 dark:text-blue-200">
+              <p className="text-sm font-medium text-accent-foreground">
                 Syncing {pendingCount} log{pendingCount !== 1 ? 's' : ''}...
               </p>
             </div>
@@ -180,7 +180,7 @@ export function OfflineIndicator() {
           <div className="flex items-center gap-2">
             <div className="flex-shrink-0">
               <svg
-                className="h-5 w-5 text-slate-600 dark:text-slate-400"
+                className="h-5 w-5 text-muted-foreground"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -194,12 +194,12 @@ export function OfflineIndicator() {
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <p className="text-sm font-medium text-foreground">
                 {pendingCount} log{pendingCount !== 1 ? 's' : ''} pending sync
               </p>
               <button
                 onClick={handleSync}
-                className="mt-1 text-xs font-medium text-slate-700 dark:text-slate-300 underline"
+                className="mt-1 text-xs font-medium text-foreground/80 underline"
               >
                 Sync now
               </button>

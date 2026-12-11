@@ -1,9 +1,10 @@
 'use client';
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { ExpirationWarning } from './ExpirationWarning';
 import type { ExpirationInfo } from '@/lib/subscription-helpers';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 interface Subscription {
   id: string;
@@ -56,9 +57,9 @@ export function SubscriptionList({
       case 'expired':
         return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
       case 'upcoming':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+        return 'bg-accent text-accent-foreground';
       default:
-        return 'bg-slate-100 text-slate-800 dark:bg-slate-900/20 dark:text-slate-400';
+        return 'bg-muted text-foreground';
     }
   };
 
@@ -79,7 +80,7 @@ export function SubscriptionList({
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-slate-500">
+          <div className="text-center py-12 text-muted-foreground">
             <p className="mb-2">No subscriptions found.</p>
             <p className="text-sm">Create a subscription to get started.</p>
           </div>
@@ -95,45 +96,45 @@ export function SubscriptionList({
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-700">
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
                   Teacher
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   Start Date
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   End Date
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   Status
-                </th>
-                <th className="text-left py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead>
                   Payments
-                </th>
-                <th className="text-right py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                </TableHead>
+                <TableHead className="text-right">
                   Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {subscriptions.map((subscription) => (
-                <tr
+                <TableRow
                   key={subscription.id}
-                  className="border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                  
                 >
-                  <td className="py-3 px-4 text-slate-900 dark:text-white">
+                  <TableCell>
                     {subscription.teacher.username}
-                  </td>
-                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                  </TableCell>
+                  <TableCell>
                     {formatDate(subscription.startDate)}
-                  </td>
-                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                  </TableCell>
+                  <TableCell>
                     {formatDate(subscription.endDate)}
-                  </td>
-                  <td className="py-3 px-4">
+                  </TableCell>
+                  <TableCell>
                     <div className="flex flex-col gap-1">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(
@@ -149,11 +150,11 @@ export function SubscriptionList({
                         />
                       )}
                     </div>
-                  </td>
-                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
+                  </TableCell>
+                  <TableCell>
                     {formatCurrency(getTotalPayments(subscription.id))}
-                  </td>
-                  <td className="py-3 px-4">
+                  </TableCell>
+                  <TableCell>
                     <div className="flex justify-end gap-2">
                       <Button
                         variant="outline"
@@ -170,18 +171,18 @@ export function SubscriptionList({
                         Edit
                       </Button>
                       <Button
-                        variant="danger"
+                        variant="destructive"
                         onClick={() => onDelete(subscription)}
                         className="text-sm"
                       >
                         Delete
                       </Button>
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </CardContent>
     </Card>

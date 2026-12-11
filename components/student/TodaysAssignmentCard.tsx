@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
 interface Progress {
   logged: number;
@@ -69,10 +69,10 @@ export function TodaysAssignmentCard() {
           <CardTitle>Today&apos;s Assignment</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="h-5 w-32 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
-          <div className="h-6 w-48 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
-          <div className="h-4 w-24 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
-          <div className="h-2.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full animate-pulse"></div>
+          <div className="h-5 w-32 bg-muted rounded animate-pulse"></div>
+          <div className="h-6 w-48 bg-muted rounded animate-pulse"></div>
+          <div className="h-4 w-24 bg-muted rounded animate-pulse"></div>
+          <div className="h-2.5 w-full bg-muted rounded-full animate-pulse"></div>
         </CardContent>
       </Card>
     );
@@ -98,7 +98,7 @@ export function TodaysAssignmentCard() {
           <CardTitle>Today&apos;s Assignment</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted-foreground">
             No assignment for today. Check back later!
           </p>
         </CardContent>
@@ -117,18 +117,18 @@ export function TodaysAssignmentCard() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Topic</p>
-            <p className="text-lg font-semibold text-slate-900 dark:text-white">
+            <p className="text-sm font-medium text-foreground/80">Topic</p>
+            <p className="text-lg font-semibold text-foreground">
               {today.topic}
             </p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{today.lesson}</p>
+            <p className="text-sm text-muted-foreground">{today.lesson}</p>
           </div>
 
           <div>
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-sm font-medium text-foreground/80">
               Question Target
             </p>
-            <p className="text-lg font-semibold text-slate-900 dark:text-white">
+            <p className="text-lg font-semibold text-foreground">
               {today.questionTarget} questions
             </p>
           </div>
@@ -136,8 +136,8 @@ export function TodaysAssignmentCard() {
           {progress && (
             <div>
               <div className="flex justify-between text-sm mb-2">
-                <span className="text-slate-700 dark:text-slate-300">Progress</span>
-                <span className="font-medium text-slate-900 dark:text-white">
+                <span className="text-foreground/80">Progress</span>
+                <span className="font-medium text-foreground">
                   {progress.logged} / {progress.target}
                   {progress.bonus && progress.bonus > 0 && (
                     <span className="ml-2 text-green-600 dark:text-green-400 font-semibold">
@@ -146,9 +146,9 @@ export function TodaysAssignmentCard() {
                   )}
                 </span>
               </div>
-              <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 relative overflow-hidden">
+              <div className="w-full bg-muted rounded-full h-2.5 relative overflow-hidden">
                 <div
-                  className="bg-indigo-600 h-2.5 rounded-full transition-all"
+                  className="bg-primary h-2.5 rounded-full transition-all"
                   style={{ width: `${Math.min(progress.percentage, 100)}%` }}
                 />
                 {progress.bonus && progress.bonus > 0 && progress.percentage > 100 && (
@@ -161,7 +161,7 @@ export function TodaysAssignmentCard() {
                   />
                 )}
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {progress.percentage.toFixed(0)}% complete
                 {progress.bonus && progress.bonus > 0 && (
                   <span className="text-green-600 dark:text-green-400 ml-1">
@@ -182,14 +182,14 @@ export function TodaysAssignmentCard() {
           <CardContent>
             <ul className="space-y-3">
               {upcoming.map((assignment) => (
-                <li key={assignment.id} className="border-b border-slate-200 dark:border-slate-700 pb-3 last:border-0">
-                  <p className="text-sm font-medium text-slate-900 dark:text-white">
+                <li key={assignment.id} className="border-b border-border pb-3 last:border-0">
+                  <p className="text-sm font-medium text-foreground">
                     {assignment.topic}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-muted-foreground">
                     {assignment.lesson} • {assignment.questionTarget} questions
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-500 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     Starts:{' '}
                     {new Date(assignment.startDate).toLocaleDateString('en-US', {
                       month: 'short',

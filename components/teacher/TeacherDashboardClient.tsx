@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ProgressIndicator } from './ProgressIndicator';
 
@@ -78,18 +78,18 @@ export function TeacherDashboardClient() {
         {/* Skeleton for summary cards */}
         <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-white dark:bg-slate-800 rounded-xl border p-4 sm:p-6">
-              <div className="h-5 w-32 bg-slate-200 dark:bg-slate-700 rounded animate-pulse mb-4"></div>
-              <div className="h-8 w-16 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
+            <div key={i} className="bg-card rounded-xl border p-4 sm:p-6">
+              <div className="h-5 w-32 bg-muted rounded animate-pulse mb-4"></div>
+              <div className="h-8 w-16 bg-muted rounded animate-pulse"></div>
             </div>
           ))}
         </div>
         {/* Skeleton for student list */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl border p-4 sm:p-6">
-          <div className="h-6 w-24 bg-slate-200 dark:bg-slate-700 rounded animate-pulse mb-4"></div>
+        <div className="bg-card rounded-xl border p-4 sm:p-6">
+          <div className="h-6 w-24 bg-muted rounded animate-pulse mb-4"></div>
           <div className="space-y-2 sm:space-y-3">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-16 bg-slate-200 dark:bg-slate-700 rounded animate-pulse"></div>
+              <div key={i} className="h-16 bg-muted rounded animate-pulse"></div>
             ))}
           </div>
         </div>
@@ -122,7 +122,7 @@ export function TeacherDashboardClient() {
             <CardTitle>Total Students</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-bold text-slate-900 dark:text-white">
+            <p className="text-3xl font-bold text-foreground">
               {data.summary.totalStudents}
             </p>
           </CardContent>
@@ -137,7 +137,7 @@ export function TeacherDashboardClient() {
               {data.summary.studentsNeedingAttention}
             </p>
             {data.summary.totalAlerts > 0 && (
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 {data.summary.totalAlerts} active alert{data.summary.totalAlerts !== 1 ? 's' : ''}
               </p>
             )}
@@ -173,7 +173,7 @@ export function TeacherDashboardClient() {
         <CardContent>
           {data.students.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-slate-600 dark:text-slate-400 mb-4">
+              <p className="text-muted-foreground mb-4">
                 You don&apos;t have any students yet.
               </p>
               <Link href="/teacher/students">
@@ -187,16 +187,16 @@ export function TeacherDashboardClient() {
                   <Link
                     key={student.id}
                     href={`/teacher/students/${student.id}`}
-                    className="block p-3 sm:p-4 border rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors touch-manipulation min-h-[60px]"
+                    className="block p-3 sm:p-4 border rounded-xl hover:bg-muted/50 transition-colors touch-manipulation min-h-[60px]"
                   >
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-3">
                         <div>
-                          <h4 className="font-semibold text-slate-900 dark:text-white">
+                          <h4 className="font-semibold text-foreground">
                             {student.username}
                           </h4>
                           {student.programProgress !== null && (
-                            <p className="text-sm text-slate-600 dark:text-slate-400">
+                            <p className="text-sm text-muted-foreground">
                               Progress: {student.programProgress.toFixed(1)}%
                             </p>
                           )}
@@ -231,7 +231,7 @@ export function TeacherDashboardClient() {
                   >
                     Previous
                   </Button>
-                  <span className="text-sm text-slate-600 dark:text-slate-400">
+                  <span className="text-sm text-muted-foreground">
                     Page {currentPage} of {totalPages}
                   </span>
                   <Button
