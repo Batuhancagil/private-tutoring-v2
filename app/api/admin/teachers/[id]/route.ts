@@ -64,7 +64,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Teacher not found' },
+        { error: 'Öğretmen bulunamadı' },
         { status: 404 }
       );
     }
@@ -108,7 +108,7 @@ async function GETHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TeacherDetail]', 'Failed to fetch teacher', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch teacher' },
+      { error: 'Öğretmen alınamadı' },
       { status: 500 }
     );
   }
@@ -148,7 +148,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Teacher not found' },
+        { error: 'Öğretmen bulunamadı' },
         { status: 404 }
       );
     }
@@ -173,7 +173,7 @@ async function PUTHandler(
           request
         );
         return NextResponse.json(
-          { error: 'Username already exists' },
+          { error: 'Bu kullanıcı adı zaten kullanılıyor' },
           { status: 400 }
         );
       }
@@ -195,7 +195,7 @@ async function PUTHandler(
         );
         return NextResponse.json(
           {
-            error: 'Password validation failed',
+            error: 'Şifre kurallara uymuyor',
             details: passwordValidation.errors,
           },
           { status: 400 }
@@ -249,7 +249,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[TeacherUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -268,7 +268,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Username already exists' },
+        { error: 'Bu kullanıcı adı zaten kullanılıyor' },
         { status: 400 }
       );
     }
@@ -277,7 +277,7 @@ async function PUTHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TeacherUpdate]', 'Failed to update teacher', error, request);
     return NextResponse.json(
-      { error: 'Failed to update teacher' },
+      { error: 'Öğretmen güncellenemedi' },
       { status: 500 }
     );
   }
@@ -317,7 +317,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Teacher not found' },
+        { error: 'Öğretmen bulunamadı' },
         { status: 404 }
       );
     }
@@ -342,7 +342,7 @@ async function DELETEHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TeacherDelete]', 'Failed to delete teacher', error, request);
     return NextResponse.json(
-      { error: 'Failed to delete teacher' },
+      { error: 'Öğretmen silinemedi' },
       { status: 500 }
     );
   }

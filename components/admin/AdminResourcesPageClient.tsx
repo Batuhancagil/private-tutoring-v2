@@ -70,7 +70,7 @@ export function AdminResourcesPageClient() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch global resources');
+        throw new Error(data.error || 'Genel kaynaklar alınamadı');
       }
 
       // Transform to match hierarchy structure expected by ResourceHierarchy
@@ -86,7 +86,7 @@ export function AdminResourcesPageClient() {
       setHierarchy({ lessons: lessons.map((lesson) => ({ ...lesson, isGlobal: true })) });
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to load global resources'
+        err instanceof Error ? err.message : 'Genel kaynaklar yüklenemedi'
       );
     } finally {
       setLoading(false);
@@ -147,7 +147,7 @@ export function AdminResourcesPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete');
+        throw new Error(data.error || 'Silinemedi');
       }
 
       fetchHierarchy();
@@ -156,7 +156,7 @@ export function AdminResourcesPageClient() {
       alert(
         err instanceof Error
           ? err.message
-          : 'Failed to delete. Please try again.'
+          : 'Silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -200,7 +200,7 @@ export function AdminResourcesPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to save lesson');
+        throw new Error(data.error || 'Ders kaydedilemedi');
       }
 
       handleFormSuccess();
@@ -208,7 +208,7 @@ export function AdminResourcesPageClient() {
       alert(
         err instanceof Error
           ? err.message
-          : 'Failed to save lesson. Please try again.'
+          : 'Ders kaydedilemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -223,7 +223,7 @@ export function AdminResourcesPageClient() {
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            Loading global resources...
+            Genel kaynaklar yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -236,7 +236,7 @@ export function AdminResourcesPageClient() {
         <CardContent>
           <div className="py-8 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchHierarchy}>Retry</Button>
+            <Button onClick={fetchHierarchy}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -259,27 +259,27 @@ export function AdminResourcesPageClient() {
             >
               <div>
                 <label className="block text-sm font-medium text-foreground/80 mb-1">
-                  Lesson Name
+                  Ders Adı
                 </label>
                 <Input
                   type="text"
                   name="name"
                   defaultValue={editingLesson?.name || ''}
                   required
-                  placeholder="Enter lesson name"
+                  placeholder="Ders adını girin"
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
                   {editingLesson
-                    ? 'This is a global lesson accessible to all teachers'
-                    : 'This will be a global lesson accessible to all teachers'}
+                    ? 'Bu, tüm öğretmenlerin erişebildiği genel bir derstir'
+                    : 'Bu ders tüm öğretmenlerin erişebildiği genel bir ders olacak'}
                 </p>
               </div>
               <div className="flex gap-2">
                 <Button type="submit">
-                  {editingLesson ? 'Update Global Lesson' : 'Create Global Lesson'}
+                  {editingLesson ? 'Genel Dersi Güncelle' : 'Genel Ders Oluştur'}
                 </Button>
                 <Button type="button" variant="outline" onClick={handleFormCancel}>
-                  Cancel
+                  İptal
                 </Button>
               </div>
             </form>
@@ -302,7 +302,7 @@ export function AdminResourcesPageClient() {
       ) : (
         <>
           <div className="flex justify-end mb-4">
-            <Button onClick={handleCreateLesson}>Create Global Lesson</Button>
+            <Button onClick={handleCreateLesson}>Genel Ders Oluştur</Button>
           </div>
           <ResourceHierarchy
             hierarchy={hierarchy}
@@ -341,16 +341,16 @@ export function AdminResourcesPageClient() {
         open={!!deletingItem}
         onClose={() => setDeletingItem(null)}
         onConfirm={handleDelete}
-        title={`Delete ${deletingItem?.type}`}
-        message={`Are you sure you want to delete "${deletingItem?.name}"? ${
+        title={deletingItem?.type === 'lesson' ? 'Dersi Sil' : deletingItem?.type === 'topic' ? 'Konuyu Sil' : 'Kaynağı Sil'}
+        message={`"${deletingItem?.name}" öğesini silmek istediğinize emin misiniz? ${
           deletingItem?.type === 'lesson'
-            ? 'This will permanently delete this global lesson and all its topics and resources. All teachers will lose access to this content immediately. This action cannot be undone.'
+            ? 'Bu genel ders, tüm konu ve kaynaklarıyla birlikte kalıcı olarak silinecek. Tüm öğretmenler bu içeriğe erişimini hemen kaybeder. Bu işlem geri alınamaz.'
             : deletingItem?.type === 'topic'
-            ? 'This will permanently delete this topic and all its resources from the global library. All teachers will lose access to this content immediately. This action cannot be undone.'
-            : 'This will permanently delete this resource from the global library. All teachers will lose access to this content immediately. This action cannot be undone.'
+            ? 'Bu konu, tüm kaynaklarıyla birlikte genel kütüphaneden kalıcı olarak silinecek. Tüm öğretmenler bu içeriğe erişimini hemen kaybeder. Bu işlem geri alınamaz.'
+            : 'Bu kaynak genel kütüphaneden kalıcı olarak silinecek. Tüm öğretmenler bu içeriğe erişimini hemen kaybeder. Bu işlem geri alınamaz.'
         }`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

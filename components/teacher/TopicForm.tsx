@@ -39,7 +39,7 @@ export function TopicForm({
     setError(null);
 
     if (!name.trim()) {
-      setError('Topic name is required');
+      setError('Konu adı zorunludur');
       return;
     }
 
@@ -66,14 +66,14 @@ export function TopicForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save topic');
+        throw new Error(data.error || 'Konu kaydedilemedi');
       }
 
       setName('');
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -83,7 +83,7 @@ export function TopicForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Topic' : 'Create Topic'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Konuyu Düzenle' : 'Konu Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -95,16 +95,16 @@ export function TopicForm({
 
           {lessonIsGlobal && !isEditMode && (
             <div className="rounded-md bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-200 border border-yellow-200 dark:border-yellow-800">
-              <p className="font-medium">⚠️ Creating topic under global lesson</p>
+              <p className="font-medium">⚠️ Genel ders altında konu oluşturuluyor</p>
               <p className="mt-1">
-                This topic will be created under a global (pre-built) lesson. All teachers will be able to see and use this topic.
+                Bu konu genel (hazır) bir dersin altında oluşturulacak. Tüm öğretmenler bu konuyu görebilecek ve kullanabilecek.
               </p>
             </div>
           )}
 
           <div>
             <Label htmlFor="name" required>
-              Topic Name
+              Konu Adı
             </Label>
             <Input
               id="name"
@@ -118,10 +118,10 @@ export function TopicForm({
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+              {loading ? 'Saving...' : isEditMode ? 'Güncelle' : 'Oluştur'}
             </Button>
           </div>
         </form>

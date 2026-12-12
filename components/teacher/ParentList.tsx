@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { ResetPasswordButton } from './ResetPasswordButton';
 
 interface Parent {
   id: string;
@@ -39,13 +40,13 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch parents');
+        throw new Error(data.error || 'Veliler alınamadı');
       }
 
       setParents(data.data || []);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to load parents'
+        err instanceof Error ? err.message : 'Veliler yüklenemedi'
       );
     } finally {
       setLoading(false);
@@ -68,7 +69,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to remove parent');
+        throw new Error(data.error || 'Veli kaldırılamadı');
       }
 
       // Refresh parent list
@@ -78,13 +79,13 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to remove parent'
+        err instanceof Error ? err.message : 'Veli kaldırılamadı'
       );
     }
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -96,7 +97,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
       <Card>
         <CardContent>
           <div className="py-4 text-center text-muted-foreground">
-            Loading parents...
+            Veliler yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -109,7 +110,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
         <CardContent>
           <div className="py-4 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchParents}>Retry</Button>
+            <Button onClick={fetchParents}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -120,11 +121,11 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Assigned Parents</CardTitle>
+          <CardTitle>Bağlı Veliler</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="py-4 text-center text-muted-foreground">
-            <p>No parents assigned to this student.</p>
+            <p>Bu öğrenciye bağlı veli yok.</p>
           </div>
         </CardContent>
       </Card>
@@ -135,7 +136,7 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Assigned Parents</CardTitle>
+          <CardTitle>Bağlı Veliler</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
@@ -149,18 +150,21 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
                     {parent.username}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Added {formatDate(parent.createdAt)}
+                    Eklenme: {formatDate(parent.createdAt)}
                   </p>
                 </div>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() =>
-                    setDeleteConfirm({ open: true, parent })
-                  }
-                >
-                  Remove
-                </Button>
+                <div className="flex gap-2">
+                  <ResetPasswordButton userId={parent.id} username={parent.username} />
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() =>
+                      setDeleteConfirm({ open: true, parent })
+                    }
+                  >
+                    Kaldır
+                  </Button>
+                </div>
               </div>
             ))}
           </div>
@@ -175,10 +179,10 @@ export function ParentList({ studentId, onParentRemoved }: ParentListProps) {
             handleRemove(deleteConfirm.parent);
           }
         }}
-        title="Remove Parent"
-        message={`Are you sure you want to remove ${deleteConfirm.parent?.username} from this student?`}
-        confirmText="Remove"
-        cancelText="Cancel"
+        title="Veliyi Kaldır"
+        message={`${deleteConfirm.parent?.username} velisini bu öğrenciden kaldırmak istediğinize emin misiniz?`}
+        confirmText="Kaldır"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

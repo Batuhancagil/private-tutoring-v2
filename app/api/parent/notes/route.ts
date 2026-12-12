@@ -122,7 +122,7 @@ async function GETHandler(request: NextRequest, user: any) {
       statusCode = 400;
       logApiError('[ParentNotesGet]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid query parameters', details: error.errors },
+        { error: 'Geçersiz sorgu parametreleri', details: error.errors },
         { status: 400 }
       );
     }
@@ -135,7 +135,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch parent notes: ${errorMessage}` },
+      { error: `Notlar alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

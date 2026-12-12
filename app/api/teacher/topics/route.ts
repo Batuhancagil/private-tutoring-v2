@@ -87,7 +87,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[TopicList]', `Failed to fetch topics: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch topics: ${errorMessage}` },
+      { error: `Konular alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -129,7 +129,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Lesson not found or access denied' },
+        { error: 'Ders bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -176,7 +176,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[TopicCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -186,7 +186,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[TopicCreation]', `Failed to create topic: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create topic: ${errorMessage}` },
+      { error: `Konu oluşturulamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

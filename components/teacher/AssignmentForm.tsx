@@ -118,7 +118,7 @@ export function AssignmentForm({
           setTopics(topicsData.data);
         }
       } catch (err) {
-        setError('Failed to load form data');
+        setError('Form verileri yüklenemedi');
       } finally {
         setLoadingData(false);
       }
@@ -161,33 +161,33 @@ export function AssignmentForm({
 
     // Validation
     if (!studentId) {
-      setError('Student is required');
+      setError('Öğrenci zorunludur');
       return;
     }
     if (!topicId) {
-      setError('Topic is required');
+      setError('Konu zorunludur');
       return;
     }
     if (!startDate) {
-      setError('Start date is required');
+      setError('Başlangıç tarihi zorunludur');
       return;
     }
     if (!questionCount.trim()) {
-      setError('Question count is required');
+      setError('Soru sayısı zorunludur');
       return;
     }
     const questionCountNum = parseInt(questionCount, 10);
     if (isNaN(questionCountNum) || questionCountNum <= 0) {
-      setError('Question count must be a positive number');
+      setError('Soru sayısı pozitif bir sayı olmalı');
       return;
     }
     if (!dailyTarget.trim()) {
-      setError('Daily target is required');
+      setError('Günlük hedef zorunludur');
       return;
     }
     const dailyTargetNum = parseInt(dailyTarget, 10);
     if (isNaN(dailyTargetNum) || dailyTargetNum <= 0) {
-      setError('Daily target must be a positive number');
+      setError('Günlük hedef pozitif bir sayı olmalı');
       return;
     }
 
@@ -237,7 +237,7 @@ export function AssignmentForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save assignment');
+        throw new Error(data.error || 'Ödev kaydedilemedi');
       }
 
       // Reset form if creating new assignment
@@ -253,7 +253,7 @@ export function AssignmentForm({
 
       onSuccess();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save assignment');
+      setError(err instanceof Error ? err.message : 'Ödev kaydedilemedi');
     } finally {
       setLoading(false);
     }
@@ -263,7 +263,7 @@ export function AssignmentForm({
     return (
       <Card>
         <CardContent className="p-6">
-          <p className="text-muted-foreground">Loading form data...</p>
+          <p className="text-muted-foreground">Form verileri yükleniyor...</p>
         </CardContent>
       </Card>
     );
@@ -272,7 +272,7 @@ export function AssignmentForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Assignment' : 'Create Assignment'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Ödevi Düzenle' : 'Ödev Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -286,7 +286,7 @@ export function AssignmentForm({
           {isEditMode && isPastAssignment && (
             <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                ⚠️ You are editing a past assignment. Changes will affect historical data and may trigger progress recalculation.
+                ⚠️ Geçmiş bir ödevi düzenliyorsunuz. Değişiklikler geçmiş verileri etkiler ve ilerleme yeniden hesaplanabilir.
               </p>
             </div>
           )}
@@ -295,13 +295,13 @@ export function AssignmentForm({
           {isEditMode && examMode && (
             <div className="p-3 bg-accent border border-primary/20 rounded-md">
               <p className="text-sm text-accent-foreground">
-                🔒 Exam Mode: Date modifications are disabled for exam mode assignments. You can still modify question counts and daily targets.
+                🔒 Sınav Modu: Sınav modundaki ödevlerde tarih değiştirilemez. Soru sayısı ve günlük hedefi yine de değiştirebilirsiniz.
               </p>
             </div>
           )}
 
           <div>
-            <Label htmlFor="studentId">Student *</Label>
+            <Label htmlFor="studentId">Öğrenci *</Label>
             <NativeSelect
               id="studentId"
               value={studentId}
@@ -309,7 +309,7 @@ export function AssignmentForm({
               required
               disabled={isEditMode}
             >
-              <option value="">Select a student</option>
+              <option value="">Bir öğrenci seçin</option>
               {students.map((student) => (
                 <option key={student.id} value={student.id}>
                   {student.username}
@@ -319,14 +319,14 @@ export function AssignmentForm({
           </div>
 
           <div>
-            <Label htmlFor="topicId">Topic *</Label>
+            <Label htmlFor="topicId">Konu *</Label>
             <NativeSelect
               id="topicId"
               value={topicId}
               onChange={(e) => setTopicId(e.target.value)}
               required
             >
-              <option value="">Select a topic</option>
+              <option value="">Bir konu seçin</option>
               {topics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
                   {topic.name} {topic.lesson.teacherId === null ? '(Global)' : ''}
@@ -336,14 +336,14 @@ export function AssignmentForm({
           </div>
 
           <div>
-            <Label htmlFor="resourceId">Resource (Optional)</Label>
+            <Label htmlFor="resourceId">Kaynak (İsteğe bağlı)</Label>
             <NativeSelect
               id="resourceId"
               value={resourceId}
               onChange={(e) => setResourceId(e.target.value)}
               disabled={!topicId}
             >
-              <option value="">No resource (optional)</option>
+              <option value="">Kaynak yok (isteğe bağlı)</option>
               {resources.map((resource) => (
                 <option key={resource.id} value={resource.id}>
                   {resource.name}
@@ -352,13 +352,13 @@ export function AssignmentForm({
             </NativeSelect>
             {!topicId && (
               <p className="mt-1 text-sm text-muted-foreground">
-                Select a topic first to see available resources
+                Kaynakları görmek için önce bir konu seçin
               </p>
             )}
           </div>
 
           <div>
-            <Label htmlFor="startDate">Start Date *</Label>
+            <Label htmlFor="startDate">Başlangıç Tarihi *</Label>
             <Input
               id="startDate"
               type="datetime-local"
@@ -370,13 +370,13 @@ export function AssignmentForm({
             />
             {isEditMode && examMode && (
               <p className="mt-1 text-sm text-muted-foreground">
-                Start date cannot be modified for exam mode assignments
+                Sınav modundaki ödevlerde başlangıç tarihi değiştirilemez
               </p>
             )}
           </div>
 
           <div>
-            <Label htmlFor="questionCount">Question Count *</Label>
+            <Label htmlFor="questionCount">Soru Sayısı *</Label>
             <Input
               id="questionCount"
               type="number"
@@ -389,7 +389,7 @@ export function AssignmentForm({
           </div>
 
           <div>
-            <Label htmlFor="dailyTarget">Daily Target (Questions per day) *</Label>
+            <Label htmlFor="dailyTarget">Günlük Hedef (günde soru) *</Label>
             <Input
               id="dailyTarget"
               type="number"
@@ -400,7 +400,7 @@ export function AssignmentForm({
               required
             />
             <p className="mt-1 text-sm text-muted-foreground">
-              End date will be calculated automatically based on question count and daily target
+              Bitiş tarihi, soru sayısı ve günlük hedefe göre otomatik hesaplanır
             </p>
           </div>
 
@@ -413,16 +413,16 @@ export function AssignmentForm({
               className="h-4 w-4 rounded border-input accent-primary"
             />
             <Label htmlFor="examMode" className="ml-2 mb-0">
-              Exam Mode (Fixed deadlines)
+              Sınav Modu (Sabit bitiş tarihi)
             </Label>
           </div>
 
           <div className="flex gap-3 pt-4">
             <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : isEditMode ? 'Update Assignment' : 'Create Assignment'}
+              {loading ? 'Saving...' : isEditMode ? 'Ödevi Güncelle' : 'Ödev Oluştur'}
             </Button>
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
           </div>
         </form>

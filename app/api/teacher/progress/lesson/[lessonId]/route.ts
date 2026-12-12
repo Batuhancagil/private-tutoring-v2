@@ -29,7 +29,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Lesson ID is required' },
+        { error: 'Ders kimliği zorunludur' },
         { status: 400 }
       );
     }
@@ -41,7 +41,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Student ID is required (query param: ?studentId=xxx)' },
+        { error: 'Öğrenci kimliği zorunludur (?studentId=xxx)' },
         { status: 400 }
       );
     }
@@ -70,7 +70,7 @@ async function GETHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -101,7 +101,7 @@ async function GETHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Lesson not found' },
+        { error: 'Ders bulunamadı' },
         { status: 404 }
       );
     }
@@ -155,7 +155,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch lesson progress: ${errorMessage}` },
+      { error: `Ders ilerlemesi alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

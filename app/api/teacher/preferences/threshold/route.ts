@@ -45,7 +45,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to get threshold: ${errorMessage}` },
+      { error: `Eşik alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -87,7 +87,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[ThresholdPost]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -102,7 +102,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to set threshold: ${errorMessage}` },
+      { error: `Eşik kaydedilemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

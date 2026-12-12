@@ -63,12 +63,12 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.error || 'Failed to fetch students');
+          throw new Error(data.error || 'Öğrenciler alınamadı');
         }
 
         setStudents(data.data || []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load students');
+        setError(err instanceof Error ? err.message : 'Öğrenciler yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -107,7 +107,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
   }, [students, statusFilter, sortBy]);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -119,7 +119,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            Loading students...
+            Öğrenciler yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -132,7 +132,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
         <CardContent>
           <div className="py-8 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={() => window.location.reload()}>Retry</Button>
+            <Button onClick={() => window.location.reload()}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -144,8 +144,8 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            <p className="mb-2">No students found.</p>
-            <p className="text-sm">Create your first student account to get started.</p>
+            <p className="mb-2">Öğrenci bulunamadı.</p>
+            <p className="text-sm">Başlamak için ilk öğrenci hesabını oluşturun.</p>
           </div>
         </CardContent>
       </Card>
@@ -155,14 +155,14 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Students</CardTitle>
+        <CardTitle>Öğrenciler</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Filters and Sorting */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-foreground/80">
-              Filter:
+              Filtre:
             </label>
             <NativeSelect
               value={statusFilter}
@@ -170,15 +170,15 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
               containerClassName="w-auto"
               className="h-9"
             >
-              <option value="all">All</option>
-              <option value="green">On Track</option>
-              <option value="yellow">Needs Attention</option>
-              <option value="red">Struggling</option>
+              <option value="all">Tümü</option>
+              <option value="green">Yolunda</option>
+              <option value="yellow">İlgi Gerekiyor</option>
+              <option value="red">Zorlanıyor</option>
             </NativeSelect>
           </div>
           <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-foreground/80">
-              Sort by:
+              Sırala:
             </label>
             <NativeSelect
               value={sortBy}
@@ -186,9 +186,9 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
               containerClassName="w-auto"
               className="h-9"
             >
-              <option value="name">Name</option>
-              <option value="status">Status</option>
-              <option value="accuracy">Accuracy</option>
+              <option value="name">Ad</option>
+              <option value="status">Durum</option>
+              <option value="accuracy">Doğruluk</option>
             </NativeSelect>
           </div>
         </div>
@@ -199,19 +199,19 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
             <TableHeader>
               <TableRow>
                 <TableHead>
-                  Status
+                  Durum
                 </TableHead>
                 <TableHead>
-                  Username
+                  Kullanıcı adı
                 </TableHead>
                 <TableHead>
-                  Accuracy
+                  Doğruluk
                 </TableHead>
                 <TableHead>
-                  Created
+                  Oluşturulma
                 </TableHead>
                 <TableHead className="text-right">
-                  Actions
+                  İşlemler
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -254,7 +254,7 @@ export function ColorCodedStudentList({ threshold: thresholdProp }: ColorCodedSt
                         size="sm"
                         onClick={() => router.push(`/teacher/students/${student.id}`)}
                       >
-                        View
+                        Görüntüle
                       </Button>
                     </TableCell>
                   </TableRow>

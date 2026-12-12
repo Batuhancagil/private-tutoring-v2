@@ -91,7 +91,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[ParentTeachers]', `Failed to fetch teachers: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch teachers: ${errorMessage}` },
+      { error: `Öğretmenler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

@@ -44,16 +44,16 @@ export function TodaysAssignmentCard() {
       try {
         const response = await fetch('/api/student/assignments');
         if (!response.ok) {
-          throw new Error('Failed to fetch assignments');
+          throw new Error('Ödevler alınamadı');
         }
         const result = await response.json();
         if (result.success) {
           setData(result.data);
         } else {
-          throw new Error(result.error || 'Failed to fetch assignments');
+          throw new Error(result.error || 'Ödevler alınamadı');
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        setError(err instanceof Error ? err.message : 'Bir hata oluştu');
       } finally {
         setLoading(false);
       }
@@ -66,7 +66,7 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="h-5 w-32 bg-muted rounded animate-pulse"></div>
@@ -82,7 +82,7 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
@@ -95,11 +95,11 @@ export function TodaysAssignmentCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            No assignment for today. Check back later!
+            Bugün için ödev yok. Daha sonra tekrar bak!
           </p>
         </CardContent>
       </Card>
@@ -113,11 +113,11 @@ export function TodaysAssignmentCard() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Today&apos;s Assignment</CardTitle>
+          <CardTitle>Bugünkü Ödev</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <p className="text-sm font-medium text-foreground/80">Topic</p>
+            <p className="text-sm font-medium text-foreground/80">Konu</p>
             <p className="text-lg font-semibold text-foreground">
               {today.topic}
             </p>
@@ -126,17 +126,17 @@ export function TodaysAssignmentCard() {
 
           <div>
             <p className="text-sm font-medium text-foreground/80">
-              Question Target
+              Soru Hedefi
             </p>
             <p className="text-lg font-semibold text-foreground">
-              {today.questionTarget} questions
+              {today.questionTarget} soru
             </p>
           </div>
 
           {progress && (
             <div>
               <div className="flex justify-between text-sm mb-2">
-                <span className="text-foreground/80">Progress</span>
+                <span className="text-foreground/80">İlerleme</span>
                 <span className="font-medium text-foreground">
                   {progress.logged} / {progress.target}
                   {progress.bonus && progress.bonus > 0 && (
@@ -162,10 +162,10 @@ export function TodaysAssignmentCard() {
                 )}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                {progress.percentage.toFixed(0)}% complete
+                {progress.percentage.toFixed(0)}% tamamlandı
                 {progress.bonus && progress.bonus > 0 && (
                   <span className="text-green-600 dark:text-green-400 ml-1">
-                    • {progress.bonus} bonus questions
+                    • {progress.bonus} bonus soru
                   </span>
                 )}
               </p>
@@ -177,7 +177,7 @@ export function TodaysAssignmentCard() {
       {upcoming.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Upcoming Assignments</CardTitle>
+            <CardTitle>Yaklaşan Ödevler</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-3">
@@ -187,11 +187,11 @@ export function TodaysAssignmentCard() {
                     {assignment.topic}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {assignment.lesson} • {assignment.questionTarget} questions
+                    {assignment.lesson} • {assignment.questionTarget} soru
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Starts:{' '}
-                    {new Date(assignment.startDate).toLocaleDateString('en-US', {
+                    Başlangıç:{' '}
+                    {new Date(assignment.startDate).toLocaleDateString('tr-TR', {
                       month: 'short',
                       day: 'numeric',
                       year: 'numeric',

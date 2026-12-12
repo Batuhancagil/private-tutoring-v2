@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { StudentList, StudentListRef } from './StudentList';
 import { StudentForm } from './StudentForm';
+import { StudentImportDialog } from './StudentImportDialog';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Button } from '@/components/ui/button';
 
@@ -44,7 +45,7 @@ export function StudentsPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete student');
+        throw new Error(data.error || 'Öğrenci silinemedi');
       }
 
       // Refresh the student list
@@ -55,7 +56,7 @@ export function StudentsPageClient() {
       alert(
         error instanceof Error
           ? error.message
-          : 'Failed to delete student. Please try again.'
+          : 'Öğrenci silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -76,8 +77,9 @@ export function StudentsPageClient() {
     <>
       {!showForm ? (
         <>
-          <div className="flex justify-end mb-4">
-            <Button onClick={handleCreateClick}>Create Student</Button>
+          <div className="flex flex-wrap justify-end gap-2 mb-4">
+            <StudentImportDialog onImported={() => studentListRef.current?.refresh()} />
+            <Button onClick={handleCreateClick}>Öğrenci Oluştur</Button>
           </div>
           <StudentList ref={studentListRef} onEdit={handleEdit} onDelete={handleDelete} />
         </>
@@ -96,10 +98,10 @@ export function StudentsPageClient() {
           setDeletingStudent(null);
         }}
         onConfirm={handleDeleteConfirm}
-        title="Delete Student"
-        message={`Are you sure you want to delete student "${deletingStudent?.username}"? This action cannot be undone.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title="Öğrenciyi Sil"
+        message={`"${deletingStudent?.username}" adlı öğrenciyi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.`}
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

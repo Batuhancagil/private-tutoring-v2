@@ -1,6 +1,7 @@
 'use client';
 
 import { format } from 'date-fns';
+import { tr } from 'date-fns/locale';
 
 interface Conversation {
   id: string;
@@ -30,7 +31,7 @@ export function ConversationList({
     return (
       <div className="w-full md:w-80 border-r bg-card p-4">
         <div className="text-center text-muted-foreground">
-          Loading conversations...
+          Konuşmalar yükleniyor...
         </div>
       </div>
     );
@@ -40,7 +41,7 @@ export function ConversationList({
     return (
       <div className="w-full md:w-80 border-r bg-card p-4">
         <div className="text-center text-muted-foreground">
-          No conversations yet
+          Henüz konuşma yok
         </div>
       </div>
     );
@@ -78,7 +79,7 @@ export function ConversationList({
           )}
           {conversation.lastMessage && (
             <div className="text-xs text-muted-foreground mt-1">
-              {format(new Date(conversation.lastMessage.createdAt), 'MMM dd, HH:mm')}
+              {format(new Date(conversation.lastMessage.createdAt), 'd MMM, HH:mm', { locale: tr })}
             </div>
           )}
         </button>

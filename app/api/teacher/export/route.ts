@@ -147,7 +147,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to export data: ${errorMessage}` },
+      { error: `Veriler dışa aktarılamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

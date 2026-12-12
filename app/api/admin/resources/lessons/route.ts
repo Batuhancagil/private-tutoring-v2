@@ -76,7 +76,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch global lessons: ${errorMessage}` },
+      { error: `Genel dersler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -131,7 +131,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[GlobalLessonCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -146,7 +146,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to create global lesson: ${errorMessage}` },
+      { error: `Genel ders oluşturulamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

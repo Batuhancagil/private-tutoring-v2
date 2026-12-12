@@ -53,12 +53,12 @@ export function SubscriptionForm({
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch teachers');
+          throw new Error(result.error || 'Öğretmenler alınamadı');
         }
 
         setTeachers(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load teachers');
+        setError(err instanceof Error ? err.message : 'Öğretmenler yüklenemedi');
       } finally {
         setLoadingTeachers(false);
       }
@@ -73,17 +73,17 @@ export function SubscriptionForm({
 
     // Validation
     if (!teacherId) {
-      setError('Teacher is required');
+      setError('Öğretmen zorunludur');
       return;
     }
 
     if (!startDate) {
-      setError('Start date is required');
+      setError('Başlangıç tarihi zorunludur');
       return;
     }
 
     if (!endDate) {
-      setError('End date is required');
+      setError('Bitiş tarihi zorunludur');
       return;
     }
 
@@ -91,12 +91,12 @@ export function SubscriptionForm({
     const end = new Date(endDate);
 
     if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      setError('Invalid date format');
+      setError('Geçersiz tarih biçimi');
       return;
     }
 
     if (end <= start) {
-      setError('End date must be after start date');
+      setError('Bitiş tarihi başlangıç tarihinden sonra olmalı');
       return;
     }
 
@@ -139,7 +139,7 @@ export function SubscriptionForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save subscription');
+        throw new Error(data.error || 'Abonelik kaydedilemedi');
       }
 
       // Success - reset form and call callback
@@ -149,7 +149,7 @@ export function SubscriptionForm({
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -159,7 +159,7 @@ export function SubscriptionForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Subscription' : 'Create Subscription'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Aboneliği Düzenle' : 'Abonelik Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -171,7 +171,7 @@ export function SubscriptionForm({
 
           <div>
             <Label htmlFor="teacherId" required>
-              Teacher
+              Öğretmen
             </Label>
             <NativeSelect
               id="teacherId"
@@ -180,7 +180,7 @@ export function SubscriptionForm({
               disabled={loading || loadingTeachers || isEditMode}
               required
             >
-              <option value="">Select a teacher</option>
+              <option value="">Bir öğretmen seçin</option>
               {teachers.map((teacher) => (
                 <option key={teacher.id} value={teacher.id}>
                   {teacher.username}
@@ -189,14 +189,14 @@ export function SubscriptionForm({
             </NativeSelect>
             {isEditMode && (
               <p className="mt-1 text-sm text-muted-foreground">
-                Teacher cannot be changed for existing subscriptions
+                Mevcut aboneliklerde öğretmen değiştirilemez
               </p>
             )}
           </div>
 
           <div>
             <Label htmlFor="startDate" required>
-              Start Date
+              Başlangıç Tarihi
             </Label>
             <Input
               id="startDate"
@@ -210,7 +210,7 @@ export function SubscriptionForm({
 
           <div>
             <Label htmlFor="endDate" required>
-              End Date
+              Bitiş Tarihi
             </Label>
             <Input
               id="endDate"
@@ -223,17 +223,17 @@ export function SubscriptionForm({
             />
             {startDate && endDate && new Date(endDate) <= new Date(startDate) && (
               <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                End date must be after start date
+                Bitiş tarihi başlangıç tarihinden sonra olmalı
               </p>
             )}
           </div>
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading || loadingTeachers}>
-              {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+              {loading ? 'Saving...' : isEditMode ? 'Güncelle' : 'Oluştur'}
             </Button>
           </div>
         </form>

@@ -156,7 +156,7 @@ async function GETHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[TimelineLoad]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request parameters', details: error.errors },
+        { error: 'Geçersiz istek parametreleri', details: error.errors },
         { status: 400 }
       );
     }
@@ -171,7 +171,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to load timeline: ${errorMessage}` },
+      { error: `Zaman çizelgesi yüklenemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

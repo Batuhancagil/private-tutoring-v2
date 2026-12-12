@@ -72,13 +72,13 @@ export function ResourcesPageClient() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch resources');
+        throw new Error(data.error || 'Kaynaklar alınamadı');
       }
 
       setHierarchy(data.data);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to load resources'
+        err instanceof Error ? err.message : 'Kaynaklar yüklenemedi'
       );
     } finally {
       setLoading(false);
@@ -157,7 +157,7 @@ export function ResourcesPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete');
+        throw new Error(data.error || 'Silinemedi');
       }
 
       fetchHierarchy();
@@ -166,7 +166,7 @@ export function ResourcesPageClient() {
       alert(
         err instanceof Error
           ? err.message
-          : 'Failed to delete. Please try again.'
+          : 'Silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -199,7 +199,7 @@ export function ResourcesPageClient() {
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            Loading resources...
+            Kaynaklar yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -212,7 +212,7 @@ export function ResourcesPageClient() {
         <CardContent>
           <div className="py-8 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchHierarchy}>Retry</Button>
+            <Button onClick={fetchHierarchy}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -253,33 +253,33 @@ export function ResourcesPageClient() {
                   size="sm"
                   onClick={() => setScope('all')}
                 >
-                  All
+                  Tümü
                 </Button>
                 <Button
                   variant={scope === 'global' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setScope('global')}
                 >
-                  Global
+                  Genel
                 </Button>
                 <Button
                   variant={scope === 'custom' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setScope('custom')}
                 >
-                  Custom
+                  Özel
                 </Button>
               </div>
               <div className="text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <span className="px-2 py-0.5 text-xs font-medium bg-accent text-accent-foreground rounded">
-                    Global
+                    Genel
                   </span>
                   <span>= Pre-built resources</span>
                 </span>
               </div>
             </div>
-            <Button onClick={handleCreateLesson}>Create Lesson</Button>
+            <Button onClick={handleCreateLesson}>Ders Oluştur</Button>
           </div>
           <ResourceHierarchy
             hierarchy={hierarchy}
@@ -317,16 +317,16 @@ export function ResourcesPageClient() {
         open={!!deletingItem}
         onClose={() => setDeletingItem(null)}
         onConfirm={handleDelete}
-        title={`Delete ${deletingItem?.type}`}
-        message={`Are you sure you want to delete "${deletingItem?.name}"? ${
+        title={deletingItem?.type === 'lesson' ? 'Dersi Sil' : deletingItem?.type === 'topic' ? 'Konuyu Sil' : 'Kaynağı Sil'}
+        message={`"${deletingItem?.name}" öğesini silmek istediğinize emin misiniz? ${
           deletingItem?.type === 'lesson'
-            ? 'This will also delete all topics and resources in this lesson.'
+            ? 'Bu işlem, dersteki tüm konu ve kaynakları da siler.'
             : deletingItem?.type === 'topic'
-            ? 'This will also delete all resources in this topic.'
+            ? 'Bu işlem, konudaki tüm kaynakları da siler.'
             : ''
         } This action cannot be undone.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

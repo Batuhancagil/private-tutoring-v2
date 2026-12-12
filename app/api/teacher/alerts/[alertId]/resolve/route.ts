@@ -27,7 +27,7 @@ async function POSTHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Alert ID is required' },
+        { error: 'Uyarı kimliği zorunludur' },
         { status: 400 }
       );
     }
@@ -69,7 +69,7 @@ async function POSTHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to resolve alert: ${errorMessage}` },
+      { error: `Uyarı çözüldü olarak işaretlenemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

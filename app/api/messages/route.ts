@@ -164,7 +164,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[MessageList]', `Failed to fetch messages: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch messages: ${errorMessage}` },
+      { error: `Mesajlar alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -195,7 +195,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Receiver not found' },
+        { error: 'Alıcı bulunamadı' },
         { status: 404 }
       );
     }
@@ -238,7 +238,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         const responseTime = Date.now() - startTime;
         trackPerformance(endpoint, method, responseTime, statusCode);
         return NextResponse.json(
-          { error: 'Access denied: invalid recipient' },
+          { error: 'Erişim yok: geçersiz alıcı' },
           { status: 403 }
         );
       }
@@ -324,7 +324,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       statusCode = 400;
       logApiError('[MessageCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -332,7 +332,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[MessageCreation]', `Failed to create message: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create message: ${errorMessage}` },
+      { error: `Mesaj gönderilemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

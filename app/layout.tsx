@@ -8,12 +8,12 @@ import "./mobile.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Private Tutoring Dashboard",
-  description: "Track student progress with intelligent daily question logging",
-  applicationName: "Tutoring",
+  title: "Özel Ders Paneli",
+  description: "Akıllı günlük soru takibiyle öğrenci ilerlemesini izleyin",
+  applicationName: "Özel Ders",
   appleWebApp: {
     capable: true,
-    title: "Tutoring",
+    title: "Özel Ders",
     statusBarStyle: "default",
   },
   formatDetection: {
@@ -49,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body className={inter.className}>
         <ErrorBoundary>
           {children}

@@ -53,12 +53,12 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch alerts');
+          throw new Error(result.error || 'Uyarılar alınamadı');
         }
 
         setAlertsData(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load alerts');
+        setError(err instanceof Error ? err.message : 'Uyarılar yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -71,7 +71,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading alerts...</div>
+          <div className="text-center py-8 text-muted-foreground">Uyarılar yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -81,7 +81,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -94,12 +94,12 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Low Accuracy Alerts</CardTitle>
+          <CardTitle>Düşük Doğruluk Uyarıları</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
-            <p className="mb-2">No active alerts.</p>
-            <p className="text-sm">Your children are performing well!</p>
+            <p className="mb-2">Aktif uyarı yok.</p>
+            <p className="text-sm">Çocuklarınız iyi gidiyor!</p>
           </div>
         </CardContent>
       </Card>
@@ -121,7 +121,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Low Accuracy Alerts</CardTitle>
+        <CardTitle>Düşük Doğruluk Uyarıları</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
@@ -139,20 +139,20 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                       <div className="flex-1">
                         <div className="font-semibold mb-1">
-                          {alert.topicName || alert.lessonName || 'Unknown Topic'}
+                          {alert.topicName || alert.lessonName || 'Bilinmeyen Konu'}
                         </div>
                         <div className="text-sm space-y-1">
                           <div>
-                            <span className="font-medium">Accuracy:</span>{' '}
+                            <span className="font-medium">Doğruluk:</span>{' '}
                             <span className="font-bold">{alert.accuracy.toFixed(1)}%</span>
                           </div>
                           <div>
-                            <span className="font-medium">Threshold:</span>{' '}
+                            <span className="font-medium">Eşik:</span>{' '}
                             {alert.threshold}%
                           </div>
                           <div className="text-xs opacity-75">
-                            Alert created:{' '}
-                            {new Date(alert.createdAt).toLocaleDateString('en-US', {
+                            Uyarı tarihi:{' '}
+                            {new Date(alert.createdAt).toLocaleDateString('tr-TR', {
                               month: 'short',
                               day: 'numeric',
                               year: 'numeric',
@@ -162,7 +162,7 @@ export function LowAccuracyAlerts({ studentId }: LowAccuracyAlertsProps) {
                       </div>
                       <div className="flex items-center">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
-                          Needs Help
+                          Yardım Gerekiyor
                         </span>
                       </div>
                     </div>

@@ -155,7 +155,7 @@ export function CalendarView({
 
   // Render monthly view
   const renderMonthlyView = () => {
-    const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const weekDays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
     const weeks: Date[][] = [];
     let currentWeek: Date[] = [];
 
@@ -245,7 +245,7 @@ export function CalendarView({
                       >
                         <span className="hidden sm:inline">{assignment.topic.name}</span>
                         <span className="sm:hidden">•</span>
-                        {isPast && <span className="ml-1 text-[8px]">(Past)</span>}
+                        {isPast && <span className="ml-1 text-[8px]">(Geçmiş)</span>}
                       </div>
                     );
                   })}
@@ -265,8 +265,8 @@ export function CalendarView({
 
   // Render weekly view
   const renderWeeklyView = () => {
-    const weekDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-    const weekDaysShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const weekDays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    const weekDaysShort = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
     return (
       <div className="w-full">
@@ -324,20 +324,20 @@ export function CalendarView({
                       >
                         <div className="font-medium" style={isPast ? { color: '#6B7280' } : { color }}>
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-[10px] text-muted-foreground">(Past)</span>}
+                          {isPast && <span className="ml-2 text-[10px] text-muted-foreground">(Geçmiş)</span>}
                         </div>
                         <div className="text-foreground/80 mt-1">
                           {assignment.topic.name}
                         </div>
                         <div className="text-muted-foreground mt-1">
-                          {assignment.questionCount} questions
+                          {assignment.questionCount} soru
                         </div>
                       </div>
                     );
                   })}
                   {dayAssignments.length === 0 && (
                     <div className="text-xs text-muted-foreground text-center py-4">
-                      No assignments
+                      Ödev yok
                     </div>
                   )}
                 </div>
@@ -399,20 +399,20 @@ export function CalendarView({
                       >
                         <div className="font-medium" style={isPast ? { color: '#6B7280' } : { color }}>
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-xs text-muted-foreground">(Past)</span>}
+                          {isPast && <span className="ml-2 text-xs text-muted-foreground">(Geçmiş)</span>}
                         </div>
                         <div className="text-foreground/80 mt-1">
                           {assignment.topic.name}
                         </div>
                         <div className="text-muted-foreground mt-1">
-                          {assignment.questionCount} questions
+                          {assignment.questionCount} soru
                         </div>
                       </div>
                     );
                   })}
                   {dayAssignments.length === 0 && (
                     <div className="text-sm text-muted-foreground text-center py-4">
-                      No assignments
+                      Ödev yok
                     </div>
                   )}
                 </div>
@@ -441,10 +441,10 @@ export function CalendarView({
         >
           <div className="text-center mb-6">
             <div className="text-2xl font-bold text-foreground">
-              {formatCalendarDate(day, 'EEEE, MMMM d, yyyy')}
+              {formatCalendarDate(day, 'd MMMM yyyy, EEEE')}
             </div>
             {isTodayDate && (
-              <div className="text-sm text-primary mt-1">Today</div>
+              <div className="text-sm text-primary mt-1">Bugün</div>
             )}
           </div>
 
@@ -478,7 +478,7 @@ export function CalendarView({
                         />
                         <span className="font-semibold text-foreground">
                           {assignment.student.username}
-                          {isPast && <span className="ml-2 text-xs text-muted-foreground">(Past)</span>}
+                          {isPast && <span className="ml-2 text-xs text-muted-foreground">(Geçmiş)</span>}
                         </span>
                       </div>
                       <div className="text-lg font-medium text-foreground mb-1">
@@ -488,16 +488,16 @@ export function CalendarView({
                         {assignment.topic.lesson.name}
                       </div>
                       <div className="mt-2 flex gap-4 text-sm text-muted-foreground">
-                        <span>{assignment.questionCount} questions</span>
-                        <span>{assignment.dailyTarget} questions/day</span>
+                        <span>{assignment.questionCount} soru</span>
+                        <span>{assignment.dailyTarget} soru/gün</span>
                         {assignment.examMode && (
                           <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">
-                            Exam Mode
+                            Sınav Modu
                           </span>
                         )}
                         {isPast && (
                           <span className="px-2 py-0.5 bg-muted text-muted-foreground rounded text-xs">
-                            Past Assignment
+                            Geçmiş Ödev
                           </span>
                         )}
                       </div>
@@ -508,7 +508,7 @@ export function CalendarView({
             })}
             {dayAssignments.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
-                No assignments for this day
+                Bu gün için ödev yok
               </div>
             )}
           </div>
@@ -525,9 +525,9 @@ export function CalendarView({
       case 'weekly':
         const weekStart = calendarDays[0];
         const weekEnd = calendarDays[calendarDays.length - 1];
-        return `${formatCalendarDate(weekStart, 'MMM d')} - ${formatCalendarDate(weekEnd, 'MMM d, yyyy')}`;
+        return `${formatCalendarDate(weekStart, 'd MMM')} - ${formatCalendarDate(weekEnd, 'd MMM yyyy')}`;
       case 'daily':
-        return formatCalendarDate(currentDate, 'EEEE, MMMM d, yyyy');
+        return formatCalendarDate(currentDate, 'd MMMM yyyy, EEEE');
       default:
         return '';
     }
@@ -538,27 +538,27 @@ export function CalendarView({
       {/* Controls */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 rounded-lg border bg-card p-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-medium hidden sm:inline">View:</span>
+          <span className="text-sm font-medium hidden sm:inline">Görünüm:</span>
           <Button
             onClick={() => onViewTypeChange?.('monthly')}
             size="sm"
             variant={viewType === 'monthly' ? 'default' : 'ghost'}
           >
-            Monthly
+            Aylık
           </Button>
           <Button
             onClick={() => onViewTypeChange?.('weekly')}
             size="sm"
             variant={viewType === 'weekly' ? 'default' : 'ghost'}
           >
-            Weekly
+            Haftalık
           </Button>
           <Button
             onClick={() => onViewTypeChange?.('daily')}
             size="sm"
             variant={viewType === 'daily' ? 'default' : 'ghost'}
           >
-            Daily
+            Günlük
           </Button>
         </div>
 
@@ -567,7 +567,7 @@ export function CalendarView({
             onClick={handlePrev}
             variant="outline"
             size="sm"
-            aria-label="Previous"
+            aria-label="Önceki"
           >
             <ChevronLeft aria-hidden="true" />
           </Button>
@@ -576,7 +576,7 @@ export function CalendarView({
             variant="outline"
             size="sm"
           >
-            Today
+            Bugün
           </Button>
           <span className="text-xs sm:text-sm font-medium text-foreground/80 min-w-[150px] sm:min-w-[200px] text-center">
             {getPeriodLabel()}
@@ -585,7 +585,7 @@ export function CalendarView({
             onClick={handleNext}
             variant="outline"
             size="sm"
-            aria-label="Next"
+            aria-label="Sonraki"
           >
             <ChevronRight aria-hidden="true" />
           </Button>
@@ -629,13 +629,13 @@ export function CalendarView({
         <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {selectedDay ? formatCalendarDate(selectedDay, 'EEEE, MMMM d, yyyy') : 'Daily Details'}
+            {selectedDay ? formatCalendarDate(selectedDay, 'd MMMM yyyy, EEEE') : 'Günlük Ayrıntılar'}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           {selectedDayAssignments.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              No assignments for this day
+              Bu gün için ödev yok
             </div>
           ) : (
             selectedDayAssignments.map((assignment) => {
@@ -667,32 +667,32 @@ export function CalendarView({
                       </div>
                       <div className="grid grid-cols-2 gap-4 text-sm text-muted-foreground">
                         <div>
-                          <span className="font-medium">Start:</span>{' '}
-                          {startDate.toLocaleDateString('en-US', {
+                          <span className="font-medium">Başlangıç:</span>{' '}
+                          {startDate.toLocaleDateString('tr-TR', {
                             month: 'short',
                             day: 'numeric',
                             year: 'numeric',
                           })}
                         </div>
                         <div>
-                          <span className="font-medium">End:</span>{' '}
-                          {endDate.toLocaleDateString('en-US', {
+                          <span className="font-medium">Bitiş:</span>{' '}
+                          {endDate.toLocaleDateString('tr-TR', {
                             month: 'short',
                             day: 'numeric',
                             year: 'numeric',
                           })}
                         </div>
                         <div>
-                          <span className="font-medium">Questions:</span> {assignment.questionCount}
+                          <span className="font-medium">Sorular:</span> {assignment.questionCount}
                         </div>
                         <div>
-                          <span className="font-medium">Daily Target:</span> {assignment.dailyTarget}
+                          <span className="font-medium">Günlük Hedef:</span> {assignment.dailyTarget}
                         </div>
                       </div>
                       {assignment.examMode && (
                         <div className="mt-2">
                           <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded text-xs">
-                            Exam Mode
+                            Sınav Modu
                           </span>
                         </div>
                       )}
@@ -705,7 +705,7 @@ export function CalendarView({
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Close</Button>
+            <Button variant="outline">Kapat</Button>
           </DialogClose>
         </DialogFooter>
         </DialogContent>

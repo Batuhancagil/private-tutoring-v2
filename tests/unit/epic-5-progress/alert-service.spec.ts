@@ -61,6 +61,7 @@ describe('Story 5.6: Alert Service [P0]', () => {
         data: {
           studentId: mockStudentId,
           topicId: mockTopicId,
+          lessonId: null,
           accuracy,
           threshold,
           resolved: false,

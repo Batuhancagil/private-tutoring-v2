@@ -52,7 +52,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 404 }
       );
     }
@@ -220,7 +220,7 @@ async function GETHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch student detail: ${errorMessage}` },
+      { error: `Öğrenci ayrıntıları alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

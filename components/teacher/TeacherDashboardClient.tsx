@@ -45,13 +45,13 @@ export function TeacherDashboardClient() {
 
         if (!response.ok) {
           const errorData = await response.json();
-          throw new Error(errorData.error || 'Failed to fetch dashboard data');
+          throw new Error(errorData.error || 'Panel verileri alınamadı');
         }
 
         const result = await response.json();
         setData(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load dashboard');
+        setError(err instanceof Error ? err.message : 'Panel yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -102,7 +102,7 @@ export function TeacherDashboardClient() {
       <div className="space-y-6">
         <Card>
           <CardContent>
-            <div className="text-center py-8 text-red-500">Error: {error}</div>
+            <div className="text-center py-8 text-red-500">Hata: {error}</div>
           </CardContent>
         </Card>
       </div>
@@ -119,7 +119,7 @@ export function TeacherDashboardClient() {
       <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle>Total Students</CardTitle>
+            <CardTitle>Toplam Öğrenci</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-3xl font-bold text-foreground">
@@ -130,7 +130,7 @@ export function TeacherDashboardClient() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Students Needing Attention</CardTitle>
+            <CardTitle>İlgi Gereken Öğrenciler</CardTitle>
           </CardHeader>
           <CardContent>
             <p className={`text-3xl font-bold tracking-tight ${data.summary.studentsNeedingAttention > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
@@ -138,7 +138,7 @@ export function TeacherDashboardClient() {
             </p>
             {data.summary.totalAlerts > 0 && (
               <p className="text-sm text-muted-foreground mt-1">
-                {data.summary.totalAlerts} active alert{data.summary.totalAlerts !== 1 ? 's' : ''}
+                {data.summary.totalAlerts} aktif uyarı
               </p>
             )}
           </CardContent>
@@ -146,18 +146,18 @@ export function TeacherDashboardClient() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Quick Actions</CardTitle>
+            <CardTitle>Hızlı İşlemler</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               <Link href="/teacher/students">
                 <Button className="w-full" variant="outline">
-                  Manage Students
+                  Öğrencileri Yönet
                 </Button>
               </Link>
               <Link href="/teacher/assignments">
                 <Button className="w-full" variant="outline">
-                  Create Assignment
+                  Ödev Oluştur
                 </Button>
               </Link>
             </div>
@@ -168,16 +168,16 @@ export function TeacherDashboardClient() {
       {/* Students List */}
       <Card>
         <CardHeader>
-          <CardTitle>Students</CardTitle>
+          <CardTitle>Öğrenciler</CardTitle>
         </CardHeader>
         <CardContent>
           {data.students.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground mb-4">
-                You don&apos;t have any students yet.
+                Henüz öğrenciniz yok.
               </p>
               <Link href="/teacher/students">
-                <Button>Add Your First Student</Button>
+                <Button>İlk Öğrencinizi Ekleyin</Button>
               </Link>
             </div>
           ) : (
@@ -197,7 +197,7 @@ export function TeacherDashboardClient() {
                           </h4>
                           {student.programProgress !== null && (
                             <p className="text-sm text-muted-foreground">
-                              Progress: {student.programProgress.toFixed(1)}%
+                              İlerleme: {student.programProgress.toFixed(1)}%
                             </p>
                           )}
                         </div>
@@ -212,7 +212,7 @@ export function TeacherDashboardClient() {
                       </div>
                       {student.hasAlert && (
                         <span className="px-2 py-1 text-xs font-semibold text-red-700 bg-red-100 dark:bg-red-900/30 dark:text-red-300 rounded">
-                          Alert
+                          Uyarı
                         </span>
                       )}
                     </div>
@@ -229,10 +229,10 @@ export function TeacherDashboardClient() {
                     variant="outline"
                     size="sm"
                   >
-                    Previous
+                    Önceki
                   </Button>
                   <span className="text-sm text-muted-foreground">
-                    Page {currentPage} of {totalPages}
+                    Sayfa {currentPage} / {totalPages}
                   </span>
                   <Button
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
@@ -240,7 +240,7 @@ export function TeacherDashboardClient() {
                     variant="outline"
                     size="sm"
                   >
-                    Next
+                    Sonraki
                   </Button>
                 </div>
               )}

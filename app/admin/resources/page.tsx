@@ -19,10 +19,10 @@ export default async function AdminResourcesPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Pre-Built Resource Library
+            Hazır Kaynak Kütüphanesi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Create and manage global resources accessible to all teachers
+            Tüm öğretmenlerin erişebildiği genel kaynakları oluşturun ve yönetin
           </p>
         </div>
 

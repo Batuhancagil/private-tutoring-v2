@@ -1,4 +1,5 @@
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, eachDayOfInterval, isSameDay, isSameMonth, addMonths, addWeeks, addDays, format, getWeek, startOfYear } from 'date-fns';
+import { tr } from 'date-fns/locale';
 
 /**
  * Get all days for a calendar month view
@@ -50,7 +51,7 @@ export function getAssignmentsForDate(
  * Format date for display
  */
 export function formatCalendarDate(date: Date, formatStr: string = 'd'): string {
-  return format(date, formatStr);
+  return format(date, formatStr, { locale: tr });
 }
 
 /**

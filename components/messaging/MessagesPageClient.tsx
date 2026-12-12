@@ -75,7 +75,7 @@ export function MessagesPageClient() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch conversations');
+          throw new Error(result.error || 'Konuşmalar alınamadı');
         }
 
         // Group messages by receiver/sender to create conversations
@@ -121,7 +121,7 @@ export function MessagesPageClient() {
 
         setConversations(Array.from(messageMap.values()));
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load conversations');
+        setError(err instanceof Error ? err.message : 'Konuşmalar yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -143,12 +143,12 @@ export function MessagesPageClient() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch messages');
+          throw new Error(result.error || 'Mesajlar alınamadı');
         }
 
         setMessages(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load messages');
+        setError(err instanceof Error ? err.message : 'Mesajlar yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -176,7 +176,7 @@ export function MessagesPageClient() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to send message');
+        throw new Error(result.error || 'Mesaj gönderilemedi');
       }
 
       // Add message to local state
@@ -206,7 +206,7 @@ export function MessagesPageClient() {
         return updated;
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send message');
+      setError(err instanceof Error ? err.message : 'Mesaj gönderilemedi');
       throw err;
     } finally {
       setSending(false);
@@ -232,7 +232,7 @@ export function MessagesPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -244,14 +244,14 @@ export function MessagesPageClient() {
         <div className="p-3 sm:p-4 border-b bg-card">
           <div className="flex justify-between items-center mb-2">
             <h2 className="text-lg font-semibold text-foreground">
-              Conversations
+              Konuşmalar
             </h2>
             <Button
               variant="outline"
               size="sm"
               onClick={() => setShowNewMessageForm(!showNewMessageForm)}
             >
-              New
+              Yeni
             </Button>
           </div>
           {showNewMessageForm && currentUserRole && currentUserId && (
@@ -264,7 +264,7 @@ export function MessagesPageClient() {
                 disabled={sending}
               />
               <Textarea
-                placeholder="Message..."
+                placeholder="Mesaj..."
                 value={newMessageContent}
                 onChange={(e) => setNewMessageContent(e.target.value)}
                 rows={2}
@@ -272,7 +272,7 @@ export function MessagesPageClient() {
               />
               <div className="flex gap-2">
                 <Button type="submit" size="sm" disabled={!selectedRecipientId || !newMessageContent.trim()}>
-                  Send
+                  Gönder
                 </Button>
                 <Button
                   type="button"
@@ -284,7 +284,7 @@ export function MessagesPageClient() {
                     setNewMessageContent('');
                   }}
                 >
-                  Cancel
+                  İptal
                 </Button>
               </div>
             </form>

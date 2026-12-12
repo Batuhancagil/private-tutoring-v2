@@ -75,7 +75,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Resource not found or access denied' },
+        { error: 'Kaynak bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -96,7 +96,7 @@ async function GETHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[ResourceDetail]', 'Failed to fetch resource', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch resource' },
+      { error: 'Kaynak alınamadı' },
       { status: 500 }
     );
   }
@@ -143,7 +143,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Resource not found or access denied' },
+        { error: 'Kaynak bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -214,7 +214,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[ResourceUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -223,7 +223,7 @@ async function PUTHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[ResourceUpdate]', 'Failed to update resource', error, request);
     return NextResponse.json(
-      { error: 'Failed to update resource' },
+      { error: 'Kaynak güncellenemedi' },
       { status: 500 }
     );
   }
@@ -270,7 +270,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Resource not found or access denied' },
+        { error: 'Kaynak bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -295,7 +295,7 @@ async function DELETEHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[ResourceDelete]', 'Failed to delete resource', error, request);
     return NextResponse.json(
-      { error: 'Failed to delete resource' },
+      { error: 'Kaynak silinemedi' },
       { status: 500 }
     );
   }

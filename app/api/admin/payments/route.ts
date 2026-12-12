@@ -81,7 +81,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[PaymentList]', `Failed to fetch payments: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch payments: ${errorMessage}` },
+      { error: `Ödemeler alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -108,7 +108,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Invalid date format' },
+        { error: 'Geçersiz tarih biçimi' },
         { status: 400 }
       );
     }
@@ -123,7 +123,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Subscription not found' },
+        { error: 'Abonelik bulunamadı' },
         { status: 404 }
       );
     }
@@ -172,7 +172,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       statusCode = 400;
       logApiError('[PaymentCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -180,7 +180,7 @@ async function POSTHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[PaymentCreation]', `Failed to create payment: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to create payment: ${errorMessage}` },
+      { error: `Ödeme kaydedilemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

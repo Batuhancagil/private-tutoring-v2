@@ -36,19 +36,19 @@ export function TeacherForm({
     const errors: string[] = [];
 
     if (pwd.length < 8) {
-      errors.push('Password must be at least 8 characters long');
+      errors.push('Şifre en az 8 karakter olmalı');
     }
 
     if (!/[A-Z]/.test(pwd)) {
-      errors.push('Password must contain at least one uppercase letter');
+      errors.push('Şifre en az bir büyük harf içermeli');
     }
 
     if (!/[a-z]/.test(pwd)) {
-      errors.push('Password must contain at least one lowercase letter');
+      errors.push('Şifre en az bir küçük harf içermeli');
     }
 
     if (!/[0-9]/.test(pwd)) {
-      errors.push('Password must contain at least one number');
+      errors.push('Şifre en az bir rakam içermeli');
     }
 
     return errors;
@@ -70,22 +70,22 @@ export function TeacherForm({
 
     // Validation
     if (!username.trim()) {
-      setError('Username is required');
+      setError('Kullanıcı adı zorunludur');
       return;
     }
 
     if (!isEditMode && !password) {
-      setError('Password is required');
+      setError('Şifre zorunludur');
       return;
     }
 
     if (password && passwordErrors.length > 0) {
-      setError('Please fix password validation errors');
+      setError('Lütfen şifre hatalarını düzeltin');
       return;
     }
 
     if (password && password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError('Şifreler eşleşmiyor');
       return;
     }
 
@@ -117,7 +117,7 @@ export function TeacherForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save teacher');
+        throw new Error(data.error || 'Öğretmen kaydedilemedi');
       }
 
       // Success - reset form and call callback
@@ -128,7 +128,7 @@ export function TeacherForm({
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -138,7 +138,7 @@ export function TeacherForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{isEditMode ? 'Edit Teacher' : 'Create Teacher'}</CardTitle>
+        <CardTitle>{isEditMode ? 'Öğretmeni Düzenle' : 'Öğretmen Oluştur'}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -150,7 +150,7 @@ export function TeacherForm({
 
           <div>
             <Label htmlFor="username" required>
-              Username
+              Kullanıcı adı
             </Label>
             <Input
               id="username"
@@ -164,7 +164,7 @@ export function TeacherForm({
 
           <div>
             <Label htmlFor="password" required={!isEditMode}>
-              {isEditMode ? 'New Password (leave blank to keep current)' : 'Password'}
+              {isEditMode ? 'Yeni Şifre (değiştirmemek için boş bırakın)' : 'Şifre'}
             </Label>
             <Input
               id="password"
@@ -186,7 +186,7 @@ export function TeacherForm({
           {password && (
             <div>
               <Label htmlFor="confirmPassword" required>
-                Confirm Password
+                Şifre (Tekrar)
               </Label>
               <Input
                 id="confirmPassword"
@@ -198,7 +198,7 @@ export function TeacherForm({
               />
               {password && confirmPassword && password !== confirmPassword && (
                 <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                  Passwords do not match
+                  Şifreler eşleşmiyor
                 </p>
               )}
             </div>
@@ -206,10 +206,10 @@ export function TeacherForm({
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+              {loading ? 'Saving...' : isEditMode ? 'Güncelle' : 'Oluştur'}
             </Button>
           </div>
         </form>

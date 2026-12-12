@@ -10,10 +10,10 @@ export default async function ResourcesPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Resource Management
+            Kaynak Yönetimi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Create and manage lessons, topics, and resources
+            Ders, konu ve kaynakları oluşturun ve yönetin
           </p>
         </div>
 

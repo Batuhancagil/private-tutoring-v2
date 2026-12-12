@@ -44,7 +44,7 @@ export function OfflineIndicator() {
         setSyncError(`${result.failed} log(s) failed to sync`);
       }
     } catch (error) {
-      setSyncError(error instanceof Error ? error.message : 'Sync failed');
+      setSyncError(error instanceof Error ? error.message : 'Senkronizasyon başarısız');
     } finally {
       setIsSyncing(false);
     }
@@ -99,11 +99,11 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
-                You&apos;re offline
+                Çevrimdışısın
               </p>
               {pendingCount > 0 && (
                 <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">
-                  {pendingCount} log{pendingCount !== 1 ? 's' : ''} will sync when online
+                  {pendingCount} kayıt çevrimiçi olunca senkronize edilecek
                 </p>
               )}
             </div>
@@ -115,7 +115,7 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-accent-foreground">
-                Syncing {pendingCount} log{pendingCount !== 1 ? 's' : ''}...
+                {pendingCount} kayıt senkronize ediliyor...
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-green-800 dark:text-green-200">
-                All logs synced successfully
+                Tüm kayıtlar başarıyla senkronize edildi
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-red-800 dark:text-red-200">
-                Sync error
+                Senkronizasyon hatası
               </p>
               <p className="text-xs text-red-700 dark:text-red-300 mt-1">
                 {syncError}
@@ -171,7 +171,7 @@ export function OfflineIndicator() {
                   onClick={handleSync}
                   className="mt-2 text-xs font-medium text-red-800 dark:text-red-200 underline"
                 >
-                  Retry sync
+                  Senkronizasyonu tekrar dene
                 </button>
               )}
             </div>
@@ -195,13 +195,13 @@ export function OfflineIndicator() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground">
-                {pendingCount} log{pendingCount !== 1 ? 's' : ''} pending sync
+                {pendingCount} kayıt senkronizasyon bekliyor
               </p>
               <button
                 onClick={handleSync}
                 className="mt-1 text-xs font-medium text-foreground/80 underline"
               >
-                Sync now
+                Şimdi senkronize et
               </button>
             </div>
           </div>

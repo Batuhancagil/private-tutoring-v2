@@ -82,12 +82,12 @@ export function SubscriptionsPageClient() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to fetch subscriptions');
+        throw new Error(result.error || 'Abonelikler alınamadı');
       }
 
       setSubscriptions(result.data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load subscriptions');
+      setError(err instanceof Error ? err.message : 'Abonelikler yüklenemedi');
     } finally {
       setLoading(false);
     }
@@ -137,7 +137,7 @@ export function SubscriptionsPageClient() {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete subscription');
+        throw new Error(data.error || 'Abonelik silinemedi');
       }
 
       // Refresh the list
@@ -148,7 +148,7 @@ export function SubscriptionsPageClient() {
       alert(
         error instanceof Error
           ? error.message
-          : 'Failed to delete subscription. Please try again.'
+          : 'Abonelik silinemedi. Lütfen tekrar deneyin.'
       );
     }
   };
@@ -186,7 +186,7 @@ export function SubscriptionsPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-muted-foreground">Loading subscriptions...</div>
+          <div className="text-center py-12 text-muted-foreground">Abonelikler yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -196,7 +196,7 @@ export function SubscriptionsPageClient() {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-red-500">Error: {error}</div>
+          <div className="text-center py-12 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -213,20 +213,20 @@ export function SubscriptionsPageClient() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-semibold text-foreground mb-2">
-                      Expiration Summary
+                      Bitiş Özeti
                     </h3>
                     <div className="flex flex-wrap gap-4 text-sm">
                       <span className="text-red-600 dark:text-red-400">
-                        Critical ({subscriptions.filter(s => s.expirationInfo?.status === 'critical').length})
+                        Kritik ({subscriptions.filter(s => s.expirationInfo?.status === 'critical').length})
                       </span>
                       <span className="text-yellow-600 dark:text-yellow-400">
-                        Warning ({subscriptions.filter(s => s.expirationInfo?.status === 'warning').length})
+                        Uyarı ({subscriptions.filter(s => s.expirationInfo?.status === 'warning').length})
                       </span>
                       <span className="text-primary">
-                        Info ({subscriptions.filter(s => s.expirationInfo?.status === 'info').length})
+                        Bilgi ({subscriptions.filter(s => s.expirationInfo?.status === 'info').length})
                       </span>
                       <span className="text-muted-foreground">
-                        Expired ({subscriptions.filter(s => s.expirationInfo?.status === 'expired').length})
+                        Süresi Dolan ({subscriptions.filter(s => s.expirationInfo?.status === 'expired').length})
                       </span>
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export function SubscriptionsPageClient() {
                       variant={showExpiringOnly ? 'default' : 'outline'}
                       onClick={() => setShowExpiringOnly(!showExpiringOnly)}
                     >
-                      {showExpiringOnly ? 'Show All' : 'Show Expiring Only'}
+                      {showExpiringOnly ? 'Tümünü Göster' : 'Yalnızca Süresi Dolacakları Göster'}
                     </Button>
                     <NativeSelect
                       value={sortBy}
@@ -243,8 +243,8 @@ export function SubscriptionsPageClient() {
                       containerClassName="w-auto"
                       className="h-9"
                     >
-                      <option value="created">Sort by Created</option>
-                      <option value="expiration">Sort by Expiration</option>
+                      <option value="created">Oluşturulmaya Göre Sırala</option>
+                      <option value="expiration">Bitişe Göre Sırala</option>
                     </NativeSelect>
                   </div>
                 </div>
@@ -253,12 +253,12 @@ export function SubscriptionsPageClient() {
           )}
 
           <div className="flex justify-end mb-4 gap-2">
-            <Button onClick={handleCreateClick}>Create Subscription</Button>
+            <Button onClick={handleCreateClick}>Abonelik Oluştur</Button>
             <Button variant="secondary" onClick={() => {
               setSelectedSubscriptionForPayment(null);
               setShowPaymentForm(true);
             }}>
-              Record Payment
+              Ödeme Kaydet
             </Button>
           </div>
           <SubscriptionList
@@ -293,10 +293,10 @@ export function SubscriptionsPageClient() {
           setDeletingSubscription(null);
         }}
         onConfirm={handleDeleteConfirm}
-        title="Delete Subscription"
-        message={`Are you sure you want to delete the subscription for "${deletingSubscription?.teacher.username}"? This action cannot be undone.`}
-        confirmText="Delete"
-        cancelText="Cancel"
+        title="Aboneliği Sil"
+        message={`"${deletingSubscription?.teacher.username}" için aboneliği silmek istediğinize emin misiniz? Bu işlem geri alınamaz.`}
+        confirmText="Sil"
+        cancelText="İptal"
         variant="destructive"
       />
     </>

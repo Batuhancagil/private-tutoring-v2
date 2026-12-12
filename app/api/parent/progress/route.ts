@@ -5,6 +5,7 @@ import { logApiError } from '@/lib/error-logger';
 import { trackPerformance } from '@/lib/performance-monitor';
 import { prisma } from '@/lib/prisma';
 import { z } from 'zod';
+import { parseDateOnly, todayDate, addDays } from '@/lib/date-utils';
 
 // Date range presets
 const DATE_RANGE_PRESETS = {
@@ -23,17 +24,13 @@ const querySchema = z.object({
 
 // Helper function to validate and parse dates
 function parseDate(dateString: string): Date {
-  const date = new Date(dateString);
-  if (isNaN(date.getTime())) {
-    throw new Error(`Invalid date format: ${dateString}. Expected YYYY-MM-DD`);
-  }
-  return date;
+  return parseDateOnly(dateString);
 }
 
 // Helper function to get date range from preset or custom dates
 function getDateRange(range?: string, startDate?: string, endDate?: string): { start: Date | null; end: Date | null } {
-  const today = new Date();
-  today.setHours(23, 59, 59, 999); // End of today
+  // Calendar day in the app time zone (progress log dates are date-only)
+  const today = todayDate();
   
   // If custom range is specified, use provided dates
   if (range === 'custom' || (!range && (startDate || endDate))) {
@@ -59,9 +56,7 @@ function getDateRange(range?: string, startDate?: string, endDate?: string): { s
       return { start: null, end: null };
     }
     
-    const start = new Date(today);
-    start.setDate(start.getDate() - days);
-    start.setHours(0, 0, 0, 0);
+    const start = addDays(today, -days);
     
     return { start, end: today };
   }
@@ -171,12 +166,11 @@ async function GETHandler(request: NextRequest, user: any) {
     // Helper function to get week key (YYYY-WW format)
     function getWeekKey(date: Date): string {
       const d = new Date(date);
-      d.setHours(0, 0, 0, 0);
-      // Get the week number
-      const oneJan = new Date(d.getFullYear(), 0, 1);
+      // Get the week number (log dates are UTC-midnight calendar days)
+      const oneJan = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
       const numberOfDays = Math.floor((d.getTime() - oneJan.getTime()) / (24 * 60 * 60 * 1000));
-      const week = Math.ceil((numberOfDays + oneJan.getDay() + 1) / 7);
-      return `${d.getFullYear()}-W${week.toString().padStart(2, '0')}`;
+      const week = Math.ceil((numberOfDays + oneJan.getUTCDay() + 1) / 7);
+      return `${d.getUTCFullYear()}-W${week.toString().padStart(2, '0')}`;
     }
 
     // Aggregate progress data by date or week
@@ -259,7 +253,7 @@ async function GETHandler(request: NextRequest, user: any) {
       statusCode = 400;
       logApiError('[ParentProgressGet]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid query parameters', details: error.errors },
+        { error: 'Geçersiz sorgu parametreleri', details: error.errors },
         { status: 400 }
       );
     }
@@ -272,7 +266,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch parent progress: ${errorMessage}` },
+      { error: `İlerleme verileri alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

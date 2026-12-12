@@ -24,7 +24,7 @@ export const GET = withAuth(async (request: NextRequest, user) => {
     if (!userData) {
       logApiError('Auth', `User not found: ${user.userId}`, new Error('User not found'), request, user);
       return NextResponse.json(
-        { error: 'User not found' },
+        { error: 'Kullanıcı bulunamadı' },
         { status: 404 }
       );
     }
@@ -33,7 +33,7 @@ export const GET = withAuth(async (request: NextRequest, user) => {
   } catch (error) {
     logApiError('Auth', 'Error fetching user data', error, request, user);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Sunucu hatası' },
       { status: 500 }
     );
   }

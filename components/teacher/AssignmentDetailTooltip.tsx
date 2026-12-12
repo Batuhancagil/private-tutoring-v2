@@ -62,16 +62,16 @@ export function AssignmentDetailTooltip({
 
         <div className="border-t border-border pt-2 space-y-1.5">
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">Student:</span>
+            <span className="text-muted-foreground">Öğrenci:</span>
             <span className="text-foreground font-medium">
               {assignment.student.username}
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">Start Date:</span>
+            <span className="text-muted-foreground">Başlangıç Tarihi:</span>
             <span className="text-foreground">
-              {startDate.toLocaleDateString('en-US', {
+              {startDate.toLocaleDateString('tr-TR', {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
@@ -80,9 +80,9 @@ export function AssignmentDetailTooltip({
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">End Date:</span>
+            <span className="text-muted-foreground">Bitiş Tarihi:</span>
             <span className="text-foreground">
-              {endDate.toLocaleDateString('en-US', {
+              {endDate.toLocaleDateString('tr-TR', {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
@@ -91,30 +91,30 @@ export function AssignmentDetailTooltip({
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">Duration:</span>
+            <span className="text-muted-foreground">Süre:</span>
             <span className="text-foreground">
-              {duration} {duration === 1 ? 'day' : 'days'}
+              {duration} gün
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">Questions:</span>
+            <span className="text-muted-foreground">Sorular:</span>
             <span className="text-foreground font-medium">
               {assignment.questionCount}
             </span>
           </div>
 
           <div className="flex justify-between text-xs">
-            <span className="text-muted-foreground">Daily Target:</span>
+            <span className="text-muted-foreground">Günlük Hedef:</span>
             <span className="text-foreground">
-              {assignment.dailyTarget} questions/day
+              {assignment.dailyTarget} soru/gün
             </span>
           </div>
 
           {assignment.examMode && (
             <div className="flex items-center gap-1 text-xs">
               <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded">
-                Exam Mode
+                Sınav Modu
               </span>
             </div>
           )}
@@ -125,7 +125,7 @@ export function AssignmentDetailTooltip({
             href={`/teacher/assignments/${assignment.id}`}
             className="text-xs text-primary hover:underline"
           >
-            View Details →
+            Ayrıntılar →
           </Link>
         </div>
       </div>

@@ -131,7 +131,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
         dateLabel = item.date;
       } else {
         // Daily format
-        dateLabel = date.toLocaleDateString('en-US', {
+        dateLabel = date.toLocaleDateString('tr-TR', {
           month: 'short',
           day: 'numeric',
         });
@@ -154,7 +154,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-12 text-muted-foreground">Loading graphs...</div>
+          <div className="text-center py-12 text-muted-foreground">Grafikler yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -164,12 +164,12 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Progress Graphs</CardTitle>
+          <CardTitle>İlerleme Grafikleri</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12 text-muted-foreground">
-            <p className="mb-2">No progress data available for the selected date range.</p>
-            <p className="text-sm">Try selecting a different date range or wait for progress data to be logged.</p>
+            <p className="mb-2">Seçilen tarih aralığında ilerleme verisi yok.</p>
+            <p className="text-sm">Farklı bir tarih aralığı seçin ya da ilerleme verisi girilmesini bekleyin.</p>
           </div>
         </CardContent>
       </Card>
@@ -208,31 +208,31 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
       {trendAnalysis.weekOverWeek !== null || trendAnalysis.monthOverMonth !== null ? (
         <Card>
           <CardHeader>
-            <CardTitle>Trend Analysis</CardTitle>
+            <CardTitle>Eğilim Analizi</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               <div className="flex flex-wrap gap-4">
                 <TrendIndicator 
-                  label="Week-over-Week" 
+                  label="Haftalık Değişim" 
                   value={trendAnalysis.weekOverWeek} 
                   trend={trendAnalysis.overallTrend} 
                 />
                 <TrendIndicator 
-                  label="Month-over-Month" 
+                  label="Aylık Değişim" 
                   value={trendAnalysis.monthOverMonth} 
                   trend={trendAnalysis.overallTrend} 
                 />
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-muted-foreground">Overall Trend:</span>
+                  <span className="text-sm text-muted-foreground">Genel Eğilim:</span>
                   <span className={`text-sm font-semibold ${
                     trendAnalysis.overallTrend === 'improving' ? 'text-green-600' :
                     trendAnalysis.overallTrend === 'declining' ? 'text-red-600' :
                     'text-muted-foreground'
                   }`}>
-                    {trendAnalysis.overallTrend === 'improving' ? '↑ Improving' :
-                     trendAnalysis.overallTrend === 'declining' ? '↓ Declining' :
-                     '→ Stable'}
+                    {trendAnalysis.overallTrend === 'improving' ? '↑ Yükseliyor' :
+                     trendAnalysis.overallTrend === 'declining' ? '↓ Düşüyor' :
+                     '→ Sabit'}
                   </span>
                 </div>
               </div>
@@ -245,15 +245,15 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
         <CardHeader>
           <CardTitle>
             {dateRange?.range === '90d' || dateRange?.range === 'all' 
-              ? 'Weekly Question Count' 
-              : 'Daily Question Count'}
+              ? 'Haftalık Soru Sayısı' 
+              : 'Günlük Soru Sayısı'}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div 
             role="img" 
             aria-labelledby="question-count-title"
-            aria-label={`${dateRange?.range === '90d' || dateRange?.range === 'all' ? 'Weekly' : 'Daily'} question count graph showing right answers in green, wrong answers in red, empty answers in gray, and bonus questions in blue`}
+            aria-label={`${dateRange?.range === '90d' || dateRange?.range === 'all' ? 'Haftalık' : 'Günlük'} soru sayısı grafiği: doğrular yeşil, yanlışlar kırmızı, boşlar gri, bonus sorular mavi`}
             tabIndex={0}
           >
             <ResponsiveContainer width="100%" height={300}>
@@ -275,17 +275,17 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
                   }}
                 />
                 <Legend />
-                <Bar dataKey="right" stackId="a" fill="#10b981" name="Right" />
-                <Bar dataKey="wrong" stackId="a" fill="#ef4444" name="Wrong" />
-                <Bar dataKey="empty" stackId="a" fill="#6b7280" name="Empty" />
+                <Bar dataKey="right" stackId="a" fill="#10b981" name="Doğru" />
+                <Bar dataKey="wrong" stackId="a" fill="#ef4444" name="Yanlış" />
+                <Bar dataKey="empty" stackId="a" fill="#6b7280" name="Boş" />
                 <Bar dataKey="bonus" stackId="a" fill="#3b82f6" name="Bonus" />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <p className="sr-only">
-            Interactive bar chart showing daily question counts. Use arrow keys to navigate between data points. 
-            Green bars represent correct answers, red bars represent wrong answers, gray bars represent empty answers, 
-            and blue bars represent bonus questions.
+            Günlük soru sayılarını gösteren etkileşimli çubuk grafik. Veri noktaları arasında gezinmek için ok tuşlarını kullanın. 
+            Yeşil çubuklar doğru, kırmızı çubuklar yanlış, gri çubuklar boş cevapları, 
+            mavi çubuklar ise bonus soruları gösterir.
           </p>
         </CardContent>
       </Card>
@@ -293,13 +293,13 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
       {/* Accuracy Trend Graph */}
       <Card>
         <CardHeader>
-          <CardTitle>Accuracy Trend</CardTitle>
+          <CardTitle>Doğruluk Eğilimi</CardTitle>
         </CardHeader>
         <CardContent>
           <div 
             role="img" 
             aria-labelledby="accuracy-trend-title"
-            aria-label="Accuracy trend line graph showing performance over time. Blue line represents accuracy percentage from 0 to 100 percent."
+            aria-label="Zaman içindeki performansı gösteren doğruluk eğilimi grafiği. Mavi çizgi yüzde 0 ile 100 arasındaki doğruluk oranını gösterir."
             tabIndex={0}
           >
             <ResponsiveContainer width="100%" height={300}>
@@ -315,7 +315,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
                 <YAxis
                   tick={{ fontSize: 12 }}
                   domain={[0, 100]}
-                  label={{ value: 'Accuracy (%)', angle: -90, position: 'insideLeft' }}
+                  label={{ value: 'Doğruluk (%)', angle: -90, position: 'insideLeft' }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -323,7 +323,7 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
                     border: '1px solid #e5e7eb',
                     borderRadius: '6px',
                   }}
-                  formatter={(value: number) => [`${value.toFixed(1)}%`, 'Accuracy']}
+                  formatter={(value: number) => [`${value.toFixed(1)}%`, 'Doğruluk']}
                 />
                 <Legend />
                 <Line
@@ -333,14 +333,14 @@ export function ProgressGraphs({ data, loading, dateRange }: ProgressGraphsProps
                   strokeWidth={2}
                   dot={{ r: 4 }}
                   activeDot={{ r: 6 }}
-                  name="Accuracy"
+                  name="Doğruluk"
                 />
               </LineChart>
             </ResponsiveContainer>
           </div>
           <p className="sr-only">
-            Interactive line chart showing accuracy trend over time. Use arrow keys to navigate between data points. 
-            The blue line shows accuracy percentage, with higher values indicating better performance.
+            Zaman içindeki doğruluk eğilimini gösteren etkileşimli çizgi grafik. Veri noktaları arasında gezinmek için ok tuşlarını kullanın. 
+            Mavi çizgi doğruluk yüzdesini gösterir; yüksek değerler daha iyi performans demektir.
           </p>
         </CardContent>
       </Card>

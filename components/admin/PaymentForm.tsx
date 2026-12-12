@@ -58,12 +58,12 @@ export function PaymentForm({
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch subscriptions');
+          throw new Error(result.error || 'Abonelikler alınamadı');
         }
 
         setSubscriptions(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load subscriptions');
+        setError(err instanceof Error ? err.message : 'Abonelikler yüklenemedi');
       } finally {
         setLoadingSubscriptions(false);
       }
@@ -78,17 +78,17 @@ export function PaymentForm({
 
     // Validation
     if (!subscriptionId) {
-      setError('Subscription is required');
+      setError('Abonelik zorunludur');
       return;
     }
 
     if (!amount || parseFloat(amount) <= 0) {
-      setError('Amount must be greater than 0');
+      setError('Tutar 0\'dan büyük olmalı');
       return;
     }
 
     if (!paymentDate) {
-      setError('Payment date is required');
+      setError('Ödeme tarihi zorunludur');
       return;
     }
 
@@ -111,7 +111,7 @@ export function PaymentForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to save payment');
+        throw new Error(data.error || 'Ödeme kaydedilemedi');
       }
 
       // Success - reset form and call callback
@@ -122,7 +122,7 @@ export function PaymentForm({
       onSuccess();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -132,7 +132,7 @@ export function PaymentForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Record Payment</CardTitle>
+        <CardTitle>Ödeme Kaydet</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -144,7 +144,7 @@ export function PaymentForm({
 
           <div>
             <Label htmlFor="subscriptionId" required>
-              Subscription
+              Abonelik
             </Label>
             <NativeSelect
               id="subscriptionId"
@@ -153,10 +153,10 @@ export function PaymentForm({
               disabled={loading || loadingSubscriptions || !!initialSubscriptionId}
               required
             >
-              <option value="">Select a subscription</option>
+              <option value="">Bir abonelik seçin</option>
               {subscriptions.map((sub) => (
                 <option key={sub.id} value={sub.id}>
-                  {sub.teacher.username} ({new Date(sub.startDate).toLocaleDateString()} - {new Date(sub.endDate).toLocaleDateString()})
+                  {sub.teacher.username} ({new Date(sub.startDate).toLocaleDateString('tr-TR')} - {new Date(sub.endDate).toLocaleDateString('tr-TR')})
                 </option>
               ))}
             </NativeSelect>
@@ -164,7 +164,7 @@ export function PaymentForm({
 
           <div>
             <Label htmlFor="amount" required>
-              Amount
+              Tutar
             </Label>
             <Input
               id="amount"
@@ -181,7 +181,7 @@ export function PaymentForm({
 
           <div>
             <Label htmlFor="paymentDate" required>
-              Payment Date
+              Ödeme Tarihi
             </Label>
             <Input
               id="paymentDate"
@@ -196,7 +196,7 @@ export function PaymentForm({
 
           <div>
             <Label htmlFor="notes">
-              Notes (Optional)
+              Notlar (İsteğe bağlı)
             </Label>
             <Textarea
               id="notes"
@@ -209,10 +209,10 @@ export function PaymentForm({
 
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={onCancel} disabled={loading}>
-              Cancel
+              İptal
             </Button>
             <Button type="submit" disabled={loading || loadingSubscriptions}>
-              {loading ? 'Saving...' : 'Record Payment'}
+              {loading ? 'Saving...' : 'Ödeme Kaydet'}
             </Button>
           </div>
         </form>

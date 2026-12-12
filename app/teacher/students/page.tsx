@@ -10,10 +10,10 @@ export default async function StudentsPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Student Management
+            Öğrenci Yönetimi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Create and manage student accounts
+            Öğrenci hesaplarını oluşturun ve yönetin
           </p>
         </div>
 

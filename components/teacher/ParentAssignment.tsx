@@ -45,13 +45,13 @@ export function ParentAssignment({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch parents');
+        throw new Error(data.error || 'Veliler alınamadı');
       }
 
       setAvailableParents(data.data || []);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to load parents'
+        err instanceof Error ? err.message : 'Veliler yüklenemedi'
       );
     } finally {
       setLoading(false);
@@ -63,7 +63,7 @@ export function ParentAssignment({
     setError(null);
 
     if (!selectedParentId) {
-      setError('Please select a parent');
+      setError('Lütfen bir veli seçin');
       return;
     }
 
@@ -84,7 +84,7 @@ export function ParentAssignment({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to assign parent');
+        throw new Error(data.error || 'Veli bağlanamadı');
       }
 
       // Success - reset form and call callback
@@ -95,7 +95,7 @@ export function ParentAssignment({
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'An error occurred. Please try again.'
+        err instanceof Error ? err.message : 'Bir hata oluştu. Lütfen tekrar deneyin.'
       );
     } finally {
       setLoading(false);
@@ -122,7 +122,7 @@ export function ParentAssignment({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to assign parent');
+        throw new Error(data.error || 'Veli bağlanamadı');
       }
 
       // Success - reset form and call callback
@@ -132,7 +132,7 @@ export function ParentAssignment({
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to assign parent'
+        err instanceof Error ? err.message : 'Veli bağlanamadı'
       );
     } finally {
       setLoading(false);
@@ -143,7 +143,7 @@ export function ParentAssignment({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Create and Assign Parent</CardTitle>
+          <CardTitle>Veli Oluştur ve Bağla</CardTitle>
         </CardHeader>
         <CardContent>
           {error && (
@@ -167,7 +167,7 @@ export function ParentAssignment({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Assign Existing Parent</CardTitle>
+          <CardTitle>Mevcut Veliyi Bağla</CardTitle>
         </CardHeader>
         <CardContent>
           {error && (
@@ -178,23 +178,23 @@ export function ParentAssignment({
 
           {loading && availableParents.length === 0 ? (
             <div className="py-4 text-center text-muted-foreground">
-              Loading parents...
+              Veliler yükleniyor...
             </div>
           ) : availableParents.length === 0 ? (
             <div className="py-4 text-center text-muted-foreground">
-              <p className="mb-4">No parents available.</p>
+              <p className="mb-4">Uygun veli yok.</p>
               <Button onClick={() => {
                 setShowSelectForm(false);
                 setShowCreateForm(true);
               }}>
-                Create New Parent
+                Yeni Veli Oluştur
               </Button>
             </div>
           ) : (
             <form onSubmit={handleAssignExisting} className="space-y-4">
               <div>
                 <Label htmlFor="parent" required>
-                  Select Parent
+                  Veli Seçin
                 </Label>
                 <NativeSelect
                   id="parent"
@@ -203,7 +203,7 @@ export function ParentAssignment({
                   disabled={loading}
                   required
                 >
-                  <option value="">-- Select a parent --</option>
+                  <option value="">-- Veli seçin --</option>
                   {availableParents.map((parent) => (
                     <option key={parent.id} value={parent.id}>
                       {parent.username}
@@ -223,10 +223,10 @@ export function ParentAssignment({
                   }}
                   disabled={loading}
                 >
-                  Cancel
+                  İptal
                 </Button>
                 <Button type="submit" disabled={loading}>
-                  {loading ? 'Assigning...' : 'Assign Parent'}
+                  {loading ? 'Assigning...' : 'Veli Bağla'}
                 </Button>
               </div>
             </form>
@@ -239,7 +239,7 @@ export function ParentAssignment({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Assign Parent</CardTitle>
+        <CardTitle>Veli Bağla</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex gap-3">
@@ -247,10 +247,10 @@ export function ParentAssignment({
             onClick={() => setShowCreateForm(true)}
             variant="outline"
           >
-            Create New Parent
+            Yeni Veli Oluştur
           </Button>
           <Button onClick={() => setShowSelectForm(true)}>
-            Assign Existing Parent
+            Mevcut Veliyi Bağla
           </Button>
         </div>
       </CardContent>

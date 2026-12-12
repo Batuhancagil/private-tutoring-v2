@@ -78,7 +78,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Assignment not found or access denied' },
+        { error: 'Ödev bulunamadı veya erişim yok' },
         { status: 404 }
       );
     }
@@ -100,7 +100,7 @@ async function GETHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[AssignmentDetail]', `Failed to fetch assignment: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch assignment: ${errorMessage}` },
+      { error: `Ödev alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -146,7 +146,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Assignment not found or access denied' },
+        { error: 'Ödev bulunamadı veya erişim yok' },
         { status: 404 }
       );
     }
@@ -201,7 +201,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Cannot change dates for exam mode assignment. Exam mode assignments have fixed deadlines.' },
+        { error: 'Sınav modundaki ödevin tarihleri değiştirilemez.' },
         { status: 400 }
       );
     }
@@ -219,7 +219,7 @@ async function PUTHandler(
           request
         );
         return NextResponse.json(
-          { error: 'Invalid date range: end date must be after start date' },
+          { error: 'Geçersiz tarih aralığı: bitiş tarihi başlangıçtan sonra olmalı' },
           { status: 400 }
         );
       }
@@ -289,7 +289,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[AssignmentUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -299,7 +299,7 @@ async function PUTHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[AssignmentUpdate]', `Failed to update assignment: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to update assignment: ${errorMessage}` },
+      { error: `Ödev güncellenemedi: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -344,7 +344,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Assignment not found or access denied' },
+        { error: 'Ödev bulunamadı veya erişim yok' },
         { status: 404 }
       );
     }
@@ -385,7 +385,7 @@ async function DELETEHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[AssignmentDelete]', `Failed to delete assignment: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to delete assignment: ${errorMessage}` },
+      { error: `Ödev silinemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

@@ -38,7 +38,7 @@ async function GETHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'User not found' },
+        { error: 'Kullanıcı bulunamadı' },
         { status: 404 }
       );
     }
@@ -51,7 +51,7 @@ async function GETHandler(
         const responseTime = Date.now() - startTime;
         trackPerformance(endpoint, method, responseTime, statusCode);
         return NextResponse.json(
-          { error: 'Access denied' },
+          { error: 'Erişim yok' },
           { status: 403 }
         );
       }
@@ -62,7 +62,7 @@ async function GETHandler(
         const responseTime = Date.now() - startTime;
         trackPerformance(endpoint, method, responseTime, statusCode);
         return NextResponse.json(
-          { error: 'Access denied' },
+          { error: 'Erişim yok' },
           { status: 403 }
         );
       }
@@ -85,7 +85,7 @@ async function GETHandler(
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[UserInfo]', `Failed to fetch user: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch user: ${errorMessage}` },
+      { error: `Kullanıcı alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

@@ -49,7 +49,7 @@ async function GETHandler(
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 404 }
       );
     }
@@ -111,7 +111,7 @@ async function GETHandler(
                 wrongCount: 0,
                 emptyCount: 0,
                 bonusCount: 0,
-                status: 'No data',
+                status: 'Veri yok',
                 color: 'red' as const,
                 lastUpdated: null,
               };
@@ -149,7 +149,7 @@ async function GETHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch progress table: ${errorMessage}` },
+      { error: `İlerleme tablosu alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

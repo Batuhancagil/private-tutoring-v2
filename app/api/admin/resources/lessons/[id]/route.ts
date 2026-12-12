@@ -53,7 +53,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Global lesson not found' },
+        { error: 'Genel ders bulunamadı' },
         { status: 404 }
       );
     }
@@ -80,7 +80,7 @@ async function GETHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch global lesson: ${errorMessage}` },
+      { error: `Genel ders alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -124,7 +124,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Global lesson not found' },
+        { error: 'Genel ders bulunamadı' },
         { status: 404 }
       );
     }
@@ -162,7 +162,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[GlobalLessonUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -177,7 +177,7 @@ async function PUTHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to update global lesson: ${errorMessage}` },
+      { error: `Genel ders güncellenemedi: ${errorMessage}` },
       { status: 500 }
     );
   }
@@ -219,7 +219,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Global lesson not found' },
+        { error: 'Genel ders bulunamadı' },
         { status: 404 }
       );
     }
@@ -251,7 +251,7 @@ async function DELETEHandler(
       request
     );
     return NextResponse.json(
-      { error: `Failed to delete global lesson: ${errorMessage}` },
+      { error: `Genel ders silinemedi: ${errorMessage}` },
       { status: 500 }
     );
   }

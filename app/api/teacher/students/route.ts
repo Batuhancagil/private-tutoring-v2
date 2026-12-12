@@ -58,7 +58,7 @@ async function GETHandler(request: NextRequest, user: any) {
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[StudentList]', 'Failed to fetch students', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch students' },
+      { error: 'Öğrenciler alınamadı' },
       { status: 500 }
     );
   }
@@ -92,7 +92,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       );
       return NextResponse.json(
         {
-          error: 'Password validation failed',
+          error: 'Şifre kurallara uymuyor',
           details: passwordValidation.errors,
         },
         { status: 400 }
@@ -118,7 +118,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Username already exists' },
+        { error: 'Bu kullanıcı adı zaten kullanılıyor' },
         { status: 400 }
       );
     }
@@ -164,7 +164,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[StudentCreation]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -183,7 +183,7 @@ async function POSTHandler(request: NextRequest, user: any) {
         request
       );
       return NextResponse.json(
-        { error: 'Username already exists' },
+        { error: 'Bu kullanıcı adı zaten kullanılıyor' },
         { status: 400 }
       );
     }
@@ -197,7 +197,7 @@ async function POSTHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: 'Failed to create student' },
+      { error: 'Öğrenci oluşturulamadı' },
       { status: 500 }
     );
   }

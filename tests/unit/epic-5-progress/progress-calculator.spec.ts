@@ -15,6 +15,7 @@ import {
   TopicProgress,
   LessonProgress,
   DualMetrics,
+  invalidateStudentTopicProgressCache,
 } from '@/lib/progress-calculator';
 import { prisma } from '@/lib/prisma';
 import { UserRole } from '@prisma/client';
@@ -360,8 +361,25 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
   const mockLessonId = 'lesson-123';
   const mockTeacherId = 'teacher-123';
 
+  // calculateLessonProgress calls calculateTopicProgress internally, so the
+  // topic results are driven through the prisma mocks it reads from.
+  function mockTopicLogs(
+    topics: { id: string; name: string; right: number; wrong: number; empty: number; bonus: number }[]
+  ) {
+    for (const t of topics) {
+      (prisma.topic.findUnique as jest.Mock).mockResolvedValueOnce({ id: t.id, name: t.name });
+      const total = t.right + t.wrong + t.empty + t.bonus;
+      (prisma.progressLog.findMany as jest.Mock).mockResolvedValueOnce(
+        total === 0
+          ? []
+          : [{ rightCount: t.right, wrongCount: t.wrong, emptyCount: t.empty, bonusCount: t.bonus, updatedAt: new Date() }]
+      );
+    }
+  }
+
   beforeEach(() => {
     jest.clearAllMocks();
+    invalidateStudentTopicProgressCache(mockStudentId);
   });
 
   describe('Aggregation Logic', () => {
@@ -383,41 +401,12 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
       ]);
 
       // Mock calculateTopicProgress for each topic
-      const { calculateTopicProgress } = require('@/lib/progress-calculator');
-      jest.spyOn(require('@/lib/progress-calculator'), 'calculateTopicProgress')
-        .mockResolvedValueOnce({
-          topicId: 'topic-1',
-          topicName: 'Topic 1',
-          accuracy: 80,
-          totalQuestions: 100,
-          rightCount: 80,
-          wrongCount: 10,
-          emptyCount: 10,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        })
-        .mockResolvedValueOnce({
-          topicId: 'topic-2',
-          topicName: 'Topic 2',
-          accuracy: 85,
-          totalQuestions: 150,
-          rightCount: 127.5,
-          wrongCount: 15,
-          emptyCount: 7.5,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        })
-        .mockResolvedValueOnce({
-          topicId: 'topic-3',
-          topicName: 'Topic 3',
-          accuracy: 90,
-          totalQuestions: 200,
-          rightCount: 180,
-          wrongCount: 10,
-          emptyCount: 10,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        });
+      // Mock the data calculateTopicProgress reads for each topic
+      mockTopicLogs([
+        { id: 'topic-1', name: 'Topic 1', right: 80, wrong: 10, empty: 10, bonus: 0 },
+        { id: 'topic-2', name: 'Topic 2', right: 127.5, wrong: 15, empty: 7.5, bonus: 0 },
+        { id: 'topic-3', name: 'Topic 3', right: 180, wrong: 10, empty: 10, bonus: 0 },
+      ]);
 
       // When: Lesson progress is calculated
       const result = await calculateLessonProgress(mockStudentId, mockLessonId, mockTeacherId);
@@ -444,29 +433,11 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
         { id: 'topic-2', name: 'Topic 2' },
       ]);
 
-      jest.spyOn(require('@/lib/progress-calculator'), 'calculateTopicProgress')
-        .mockResolvedValueOnce({
-          topicId: 'topic-1',
-          topicName: 'Topic 1',
-          accuracy: 80,
-          totalQuestions: 100,
-          rightCount: 80,
-          wrongCount: 10,
-          emptyCount: 10,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        })
-        .mockResolvedValueOnce({
-          topicId: 'topic-2',
-          topicName: 'Topic 2',
-          accuracy: 85,
-          totalQuestions: 150,
-          rightCount: 127.5,
-          wrongCount: 15,
-          emptyCount: 7.5,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        });
+      // Mock the data calculateTopicProgress reads for each topic
+      mockTopicLogs([
+        { id: 'topic-1', name: 'Topic 1', right: 80, wrong: 10, empty: 10, bonus: 0 },
+        { id: 'topic-2', name: 'Topic 2', right: 127.5, wrong: 15, empty: 7.5, bonus: 0 },
+      ]);
 
       // When: Lesson progress is calculated
       const result = await calculateLessonProgress(mockStudentId, mockLessonId, mockTeacherId);
@@ -491,29 +462,11 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
         { id: 'topic-2', name: 'Topic 2' },
       ]);
 
-      jest.spyOn(require('@/lib/progress-calculator'), 'calculateTopicProgress')
-        .mockResolvedValueOnce({
-          topicId: 'topic-1',
-          topicName: 'Topic 1',
-          accuracy: 80,
-          totalQuestions: 10, // Small count
-          rightCount: 8,
-          wrongCount: 1,
-          emptyCount: 1,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        })
-        .mockResolvedValueOnce({
-          topicId: 'topic-2',
-          topicName: 'Topic 2',
-          accuracy: 80,
-          totalQuestions: 1000, // Large count
-          rightCount: 800,
-          wrongCount: 100,
-          emptyCount: 100,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        });
+      // Mock the data calculateTopicProgress reads for each topic
+      mockTopicLogs([
+        { id: 'topic-1', name: 'Topic 1', right: 8, wrong: 1, empty: 1, bonus: 0 },
+        { id: 'topic-2', name: 'Topic 2', right: 800, wrong: 100, empty: 100, bonus: 0 },
+      ]);
 
       // When: Lesson progress is calculated
       const result = await calculateLessonProgress(mockStudentId, mockLessonId, mockTeacherId);
@@ -562,18 +515,10 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
         { id: 'topic-1', name: 'Topic 1' },
       ]);
 
-      jest.spyOn(require('@/lib/progress-calculator'), 'calculateTopicProgress')
-        .mockResolvedValueOnce({
-          topicId: 'topic-1',
-          topicName: 'Topic 1',
-          accuracy: 0,
-          totalQuestions: 0,
-          rightCount: 0,
-          wrongCount: 0,
-          emptyCount: 0,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        });
+      // Mock the data calculateTopicProgress reads for each topic
+      mockTopicLogs([
+        { id: 'topic-1', name: 'Topic 1', right: 0, wrong: 0, empty: 0, bonus: 0 },
+      ]);
 
       // When: Lesson progress is calculated
       const result = await calculateLessonProgress(mockStudentId, mockLessonId, mockTeacherId);
@@ -597,18 +542,10 @@ describe('Story 5.2: Lesson-Level Aggregation [P0]', () => {
         { id: 'topic-1', name: 'Topic 1' },
       ]);
 
-      jest.spyOn(require('@/lib/progress-calculator'), 'calculateTopicProgress')
-        .mockResolvedValueOnce({
-          topicId: 'topic-1',
-          topicName: 'Topic 1',
-          accuracy: 85,
-          totalQuestions: 100,
-          rightCount: 85,
-          wrongCount: 10,
-          emptyCount: 5,
-          bonusCount: 0,
-          lastUpdated: new Date(),
-        });
+      // Mock the data calculateTopicProgress reads for each topic
+      mockTopicLogs([
+        { id: 'topic-1', name: 'Topic 1', right: 85, wrong: 10, empty: 5, bonus: 0 },
+      ]);
 
       // When: Lesson progress is calculated
       const result = await calculateLessonProgress(mockStudentId, mockLessonId, mockTeacherId);

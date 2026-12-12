@@ -27,14 +27,14 @@ interface PaymentHistoryProps {
 export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps) {
   const formatCurrency = (amount: string) => {
     const num = parseFloat(amount);
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('tr-TR', {
       style: 'currency',
       currency: 'USD',
     }).format(num);
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -55,11 +55,11 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Payment History</CardTitle>
+          <CardTitle>Ödeme Geçmişi</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-muted-foreground">
-            <p>No payments recorded yet.</p>
+            <p>Henüz ödeme kaydı yok.</p>
           </div>
         </CardContent>
       </Card>
@@ -70,10 +70,10 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
     <Card>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle>Payment History</CardTitle>
+          <CardTitle>Ödeme Geçmişi</CardTitle>
           {filteredPayments.length > 0 && (
             <div className="text-sm font-semibold text-foreground/80">
-              Total: {formatCurrency(totalAmount.toString())}
+              Toplam: {formatCurrency(totalAmount.toString())}
             </div>
           )}
         </div>
@@ -85,17 +85,17 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
               <TableRow>
                 {!subscriptionId && (
                   <TableHead>
-                    Teacher
+                    Öğretmen
                   </TableHead>
                 )}
                 <TableHead>
-                  Date
+                  Tarih
                 </TableHead>
                 <TableHead>
-                  Amount
+                  Tutar
                 </TableHead>
                 <TableHead>
-                  Notes
+                  Notlar
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -126,7 +126,7 @@ export function PaymentHistory({ payments, subscriptionId }: PaymentHistoryProps
               <TableFooter>
                 <TableRow className="border-t-2 font-semibold">
                   {!subscriptionId && <TableCell></TableCell>}
-                  <TableCell>Total</TableCell>
+                  <TableCell>Toplam</TableCell>
                   <TableCell>
                     {formatCurrency(totalAmount.toString())}
                   </TableCell>

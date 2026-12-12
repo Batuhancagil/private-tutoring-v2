@@ -34,7 +34,7 @@ function LoginForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Login failed');
+        setError(data.error || 'Giriş başarısız');
         setLoading(false);
         return;
       }
@@ -63,7 +63,7 @@ function LoginForm() {
       }
       router.refresh();
     } catch (err) {
-      setError('An error occurred. Please try again.');
+      setError('Bir hata oluştu. Lütfen tekrar deneyin.');
       setLoading(false);
     }
   };
@@ -78,14 +78,14 @@ function LoginForm() {
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25 backdrop-blur">
             <GraduationCap className="h-6 w-6" aria-hidden="true" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">Tutoring</span>
+          <span className="text-lg font-semibold tracking-tight">Özel Ders</span>
         </div>
         <div className="relative max-w-md">
           <h1 className="text-4xl font-bold leading-tight tracking-tight">
-            Every question logged, every student on track.
+            Her soru kayıtlı, her öğrenci yolunda.
           </h1>
           <p className="mt-4 text-lg text-primary-foreground/80">
-            Assignments, daily progress, accuracy alerts and parent updates in one place.
+            Ödevler, günlük ilerleme, doğruluk uyarıları ve veli bilgilendirmeleri tek yerde.
           </p>
         </div>
         <div className="relative grid grid-cols-3 gap-4 text-sm">
@@ -106,32 +106,32 @@ function LoginForm() {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </span>
-            <span className="text-lg font-semibold tracking-tight">Tutoring</span>
+            <span className="text-lg font-semibold tracking-tight">Özel Ders</span>
           </div>
 
           <Card className="p-0 shadow-md">
             <CardHeader className="mb-0 p-6 pb-2">
-              <CardTitle className="text-2xl">Welcome back</CardTitle>
-              <CardDescription>Sign in to continue to your dashboard.</CardDescription>
+              <CardTitle className="text-2xl">Tekrar hoş geldin</CardTitle>
+              <CardDescription>Paneline devam etmek için giriş yap.</CardDescription>
             </CardHeader>
             <CardContent className="p-6 pt-4">
               <form className="space-y-5" onSubmit={handleSubmit}>
                 <div>
-                  <Label htmlFor="username">Username</Label>
+                  <Label htmlFor="username">Kullanıcı adı</Label>
                   <Input
                     id="username"
                     name="username"
                     type="text"
                     autoComplete="username"
                     required
-                    placeholder="your.username"
+                    placeholder="kullanici.adi"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     disabled={loading}
                   />
                 </div>
                 <div>
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">Şifre</Label>
                   <Input
                     id="password"
                     name="password"
@@ -154,16 +154,16 @@ function LoginForm() {
 
                 <Button type="submit" disabled={loading} className="w-full">
                   {loading && <Loader2 className="animate-spin" aria-hidden="true" />}
-                  {loading ? 'Signing in…' : 'Sign in'}
+                  {loading ? 'Giriş yapılıyor…' : 'Giriş yap'}
                 </Button>
               </form>
             </CardContent>
           </Card>
 
           <p className="mt-8 text-center text-xs text-muted-foreground">
-            <a href="/privacy" className="hover:text-foreground">Privacy</a>
+            <a href="/privacy" className="hover:text-foreground">Gizlilik</a>
             <span className="mx-2">·</span>
-            <a href="/terms" className="hover:text-foreground">Terms</a>
+            <a href="/terms" className="hover:text-foreground">Koşullar</a>
           </p>
         </div>
       </div>
@@ -172,9 +172,9 @@ function LoginForm() {
 }
 
 const FEATURES = [
-  { title: 'Daily logs', text: 'Students track questions solved', icon: ClipboardCheck },
-  { title: 'Smart alerts', text: 'Spot low accuracy early', icon: BellRing },
-  { title: 'Parent view', text: 'Families see real progress', icon: Users },
+  { title: 'Günlük kayıtlar', text: 'Öğrenciler çözdüğü soruları kaydeder', icon: ClipboardCheck },
+  { title: 'Akıllı uyarılar', text: 'Düşük doğruluğu erken yakala', icon: BellRing },
+  { title: 'Veli görünümü', text: 'Aileler gerçek ilerlemeyi görür', icon: Users },
 ];
 
 export default function LoginPage() {
@@ -182,7 +182,7 @@ export default function LoginPage() {
     <Suspense fallback={
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">Yükleniyor...</p>
         </div>
       </div>
     }>

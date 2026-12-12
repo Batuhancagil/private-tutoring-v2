@@ -36,13 +36,13 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch teachers');
+        throw new Error(data.error || 'Öğretmenler alınamadı');
       }
 
       setTeachers(data.data || []);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Failed to load teachers'
+        err instanceof Error ? err.message : 'Öğretmenler yüklenemedi'
       );
     } finally {
       setLoading(false);
@@ -50,7 +50,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString('tr-TR', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -62,19 +62,19 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
       case 'active':
         return (
           <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
-            Active
+            Aktif
           </span>
         );
       case 'expired':
         return (
           <span className="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800 dark:bg-red-900 dark:text-red-200">
-            Expired
+            Süresi Doldu
           </span>
         );
       default:
         return (
           <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
-            None
+            Yok
           </span>
         );
     }
@@ -85,7 +85,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            Loading teachers...
+            Öğretmenler yükleniyor...
           </div>
         </CardContent>
       </Card>
@@ -98,7 +98,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
         <CardContent>
           <div className="py-8 text-center">
             <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
-            <Button onClick={fetchTeachers}>Retry</Button>
+            <Button onClick={fetchTeachers}>Tekrar Dene</Button>
           </div>
         </CardContent>
       </Card>
@@ -110,8 +110,8 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
       <Card>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
-            <p className="mb-2">No teachers found.</p>
-            <p className="text-sm">Create your first teacher account to get started.</p>
+            <p className="mb-2">Öğretmen bulunamadı.</p>
+            <p className="text-sm">Başlamak için ilk öğretmen hesabını oluşturun.</p>
           </div>
         </CardContent>
       </Card>
@@ -121,7 +121,7 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Teachers</CardTitle>
+        <CardTitle>Öğretmenler</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
@@ -129,16 +129,16 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
             <TableHeader>
               <TableRow>
                 <TableHead>
-                  Username
+                  Kullanıcı adı
                 </TableHead>
                 <TableHead>
-                  Created
+                  Oluşturulma
                 </TableHead>
                 <TableHead>
-                  Subscription
+                  Abonelik
                 </TableHead>
                 <TableHead className="text-right">
-                  Actions
+                  İşlemler
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -164,14 +164,14 @@ export function TeacherList({ onEdit, onDelete }: TeacherListProps) {
                         size="sm"
                         onClick={() => onEdit(teacher)}
                       >
-                        Edit
+                        Düzenle
                       </Button>
                       <Button
                         variant="destructive"
                         size="sm"
                         onClick={() => onDelete(teacher)}
                       >
-                        Delete
+                        Sil
                       </Button>
                     </div>
                   </TableCell>

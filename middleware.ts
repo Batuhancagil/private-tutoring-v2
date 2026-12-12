@@ -47,7 +47,7 @@ export async function middleware(request: NextRequest) {
       // Redirect to login if not authenticated
       if (pathname.startsWith('/api')) {
         return NextResponse.json(
-          { error: 'Authentication required' },
+          { error: 'Giriş yapmanız gerekiyor' },
           { status: 401 }
         );
       }
@@ -61,7 +61,7 @@ export async function middleware(request: NextRequest) {
     if (!payload) {
       // Invalid token, clear cookie and redirect
       const response = pathname.startsWith('/api')
-        ? NextResponse.json({ error: 'Invalid token' }, { status: 401 })
+        ? NextResponse.json({ error: 'Oturum geçersiz' }, { status: 401 })
         : NextResponse.redirect(new URL('/login', request.url));
 
       response.cookies.delete('auth-token');
@@ -91,7 +91,7 @@ export async function middleware(request: NextRequest) {
         // User doesn't have required role
         if (pathname.startsWith('/api')) {
           return NextResponse.json(
-            { error: 'Access denied: insufficient permissions' },
+            { error: 'Erişim yok: yetkiniz yetersiz' },
             { status: 403 }
           );
         }

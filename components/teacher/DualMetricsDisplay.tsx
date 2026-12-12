@@ -41,13 +41,13 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
 
         if (!response.ok) {
           const data = await response.json();
-          throw new Error(data.error || 'Failed to fetch metrics');
+          throw new Error(data.error || 'Metrikler alınamadı');
         }
 
         const result = await response.json();
         setMetrics(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load metrics');
+        setError(err instanceof Error ? err.message : 'Metrikler yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -62,7 +62,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading metrics...</div>
+          <div className="text-center py-8 text-muted-foreground">Metrikler yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -72,7 +72,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -82,7 +82,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">No metrics available</div>
+          <div className="text-center py-8 text-muted-foreground">Metrik yok</div>
         </CardContent>
       </Card>
     );
@@ -94,7 +94,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
         <Card>
           <CardContent>
             <div className="text-center py-8 text-red-500">
-              Error loading progress metrics. Please try refreshing the page.
+              İlerleme metrikleri yüklenemedi. Lütfen sayfayı yenileyin.
             </div>
           </CardContent>
         </Card>
@@ -102,7 +102,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
     >
       <Card>
         <CardHeader>
-          <CardTitle>Student Progress Metrics</CardTitle>
+          <CardTitle>Öğrenci İlerleme Metrikleri</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -110,7 +110,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <h4 className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-                  Program Progress
+                  Program İlerlemesi
                   <ProgressIndicator
                     accuracy={metrics.programProgress}
                     threshold={70}
@@ -127,7 +127,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
                 threshold={70}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                {metrics.totalSolved.toLocaleString()} / {metrics.totalAssigned.toLocaleString()} questions solved
+                {metrics.totalSolved.toLocaleString('tr-TR')} / {metrics.totalAssigned.toLocaleString('tr-TR')} soru çözüldü
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <h4 className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-                  Concept Mastery
+                  Konu Hakimiyeti
                   {metrics.conceptMastery !== null && (
                     <ProgressIndicator
                       accuracy={metrics.conceptMastery}
@@ -154,7 +154,7 @@ export function DualMetricsDisplay({ studentId }: DualMetricsDisplayProps) {
                 threshold={70}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                {metrics.totalRight.toLocaleString()} / {metrics.totalAttempted.toLocaleString()} correct
+                {metrics.totalRight.toLocaleString('tr-TR')} / {metrics.totalAttempted.toLocaleString('tr-TR')} doğru
               </p>
             </div>
           </div>

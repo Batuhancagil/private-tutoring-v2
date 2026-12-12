@@ -19,10 +19,10 @@ export default async function ParentDashboardPage() {
       <div className="space-y-4 sm:space-y-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Parent Dashboard
+            Veli Paneli
           </h1>
           <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">
-            View your child&apos;s progress and communicate with teachers
+            Çocuğunuzun ilerlemesini görün ve öğretmenlerle iletişim kurun
           </p>
         </div>
 

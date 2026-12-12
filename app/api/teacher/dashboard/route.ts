@@ -100,7 +100,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch dashboard data: ${errorMessage}` },
+      { error: `Panel verileri alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

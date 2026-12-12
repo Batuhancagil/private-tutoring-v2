@@ -10,10 +10,10 @@ export default async function AssignmentsPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Assignment Management
+            Ödev Yönetimi
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Create and manage assignments for your students
+            Öğrencileriniz için ödev oluşturun ve yönetin
           </p>
         </div>
 

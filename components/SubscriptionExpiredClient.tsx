@@ -14,7 +14,7 @@ export function SubscriptionExpiredClient() {
         }}
         className="w-full"
       >
-        Return to Login
+        Girişe Dön
       </Button>
     </div>
   );

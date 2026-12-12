@@ -34,7 +34,7 @@ async function GETHandler(request: NextRequest, user: any) {
       const responseTime = Date.now() - startTime;
       trackPerformance(endpoint, method, responseTime, statusCode);
       return NextResponse.json(
-        { error: 'startDate and endDate query parameters are required' },
+        { error: 'startDate ve endDate parametreleri zorunludur' },
         { status: 400 }
       );
     }
@@ -133,7 +133,7 @@ async function GETHandler(request: NextRequest, user: any) {
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[Calendar]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -143,7 +143,7 @@ async function GETHandler(request: NextRequest, user: any) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logApiError('[Calendar]', `Failed to fetch calendar assignments: ${errorMessage}`, error, request);
     return NextResponse.json(
-      { error: `Failed to fetch calendar assignments: ${errorMessage}` },
+      { error: `Takvim ödevleri alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

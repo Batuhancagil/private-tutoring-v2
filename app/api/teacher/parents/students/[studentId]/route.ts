@@ -40,7 +40,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Student not found or access denied' },
+        { error: 'Öğrenci bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -91,7 +91,7 @@ async function GETHandler(
       request
     );
     return NextResponse.json(
-      { error: 'Failed to fetch parents for student' },
+      { error: 'Öğrencinin velileri alınamadı' },
       { status: 500 }
     );
   }

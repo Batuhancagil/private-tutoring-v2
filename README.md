@@ -153,7 +153,7 @@ See `docs/epics.md` for detailed implementation plan.
 
 - [Product Requirements Document](./docs/PRD.md)
 - [Epic Breakdown](./docs/epics.md)
-- [Product Brief](./docs/product-brief-private-tutoring-v2-2025-11-13.md)
+- [Product Brief](./docs/archive/planning/product-brief-private-tutoring-v2-2025-11-13.md)
 
 ## License
 

@@ -63,7 +63,7 @@ async function GETHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Topic not found or access denied' },
+        { error: 'Konu bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -84,7 +84,7 @@ async function GETHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TopicDetail]', 'Failed to fetch topic', error, request);
     return NextResponse.json(
-      { error: 'Failed to fetch topic' },
+      { error: 'Konu alınamadı' },
       { status: 500 }
     );
   }
@@ -129,7 +129,7 @@ async function PUTHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Topic not found or access denied' },
+        { error: 'Konu bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -177,7 +177,7 @@ async function PUTHandler(
       trackPerformance(endpoint, method, responseTime, statusCode);
       logApiError('[TopicUpdate]', 'Validation error', error, request);
       return NextResponse.json(
-        { error: 'Invalid request data', details: error.errors },
+        { error: 'Geçersiz istek verisi', details: error.errors },
         { status: 400 }
       );
     }
@@ -186,7 +186,7 @@ async function PUTHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TopicUpdate]', 'Failed to update topic', error, request);
     return NextResponse.json(
-      { error: 'Failed to update topic' },
+      { error: 'Konu güncellenemedi' },
       { status: 500 }
     );
   }
@@ -231,7 +231,7 @@ async function DELETEHandler(
         request
       );
       return NextResponse.json(
-        { error: 'Topic not found or access denied' },
+        { error: 'Konu bulunamadı veya erişim yok' },
         { status: 403 }
       );
     }
@@ -256,7 +256,7 @@ async function DELETEHandler(
     trackPerformance(endpoint, method, responseTime, statusCode);
     logApiError('[TopicDelete]', 'Failed to delete topic', error, request);
     return NextResponse.json(
-      { error: 'Failed to delete topic' },
+      { error: 'Konu silinemedi' },
       { status: 500 }
     );
   }

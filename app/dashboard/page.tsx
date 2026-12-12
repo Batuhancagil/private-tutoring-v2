@@ -23,9 +23,9 @@ export default async function DashboardPage() {
       return (
         <div className="flex min-h-screen items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold tracking-tight mb-4">Dashboard</h1>
-            <p className="mb-4">Welcome, {user.username}!</p>
-            <p className="mb-4">Role: {user.role}</p>
+            <h1 className="text-2xl font-bold tracking-tight mb-4">Panel</h1>
+            <p className="mb-4">Hoş geldin, {user.username}!</p>
+            <p className="mb-4">Rol: {user.role}</p>
             <LogoutButton />
           </div>
         </div>

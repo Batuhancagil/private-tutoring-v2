@@ -22,7 +22,7 @@ export function getProgressColor(
   if (accuracy === null || accuracy === undefined) {
     return {
       color: 'red',
-      status: 'No data',
+      status: 'Veri yok',
     };
   }
 
@@ -30,7 +30,7 @@ export function getProgressColor(
   if (accuracy >= threshold) {
     return {
       color: 'green',
-      status: 'On track',
+      status: 'Yolunda',
     };
   }
 
@@ -38,14 +38,14 @@ export function getProgressColor(
   if (accuracy >= threshold - 5) {
     return {
       color: 'yellow',
-      status: 'Attention needed',
+      status: 'Dikkat gerekiyor',
     };
   }
 
   // Red: accuracy < threshold - 5%
   return {
     color: 'red',
-    status: 'Struggling',
+    status: 'Zorlanıyor',
   };
 }
 

@@ -93,7 +93,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch student progress: ${errorMessage}` },
+      { error: `Öğrenci ilerlemesi alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

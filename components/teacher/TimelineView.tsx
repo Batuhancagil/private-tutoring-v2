@@ -223,7 +223,7 @@ export function TimelineView({
     if (!validation.valid) {
       // Revert to original position
       setSaveStatus('error');
-      setSaveError(validation.error || 'Invalid drag position');
+      setSaveError(validation.error || 'Geçersiz sürükleme konumu');
       setTimeout(() => {
         setSaveStatus('idle');
         setSaveError(null);
@@ -263,7 +263,7 @@ export function TimelineView({
       }, 1000);
     } catch (error) {
       setSaveStatus('error');
-      setSaveError(error instanceof Error ? error.message : 'Failed to save assignment');
+      setSaveError(error instanceof Error ? error.message : 'Ödev kaydedilemedi');
       
       // Revert to original position
       setIsDragging(false);
@@ -396,10 +396,10 @@ export function TimelineView({
               role="button"
               aria-label={
                 isExamMode 
-                  ? `Assignment: ${item.label} (Exam Mode - Dates locked)` 
+                  ? `Ödev: ${item.label} (Sınav Modu - Tarihler kilitli)` 
                   : isPast
-                  ? `Past Assignment: ${item.label}`
-                  : `Drag to reschedule assignment: ${item.label}`
+                  ? `Geçmiş Ödev: ${item.label}`
+                  : `Ödevi yeniden planlamak için sürükleyin: ${item.label}`
               }
               tabIndex={isExamMode || isPast ? -1 : 0}
               onKeyDown={(e) => {
@@ -429,7 +429,7 @@ export function TimelineView({
                 className="text-xs fill-slate-500 dark:fill-slate-500 pointer-events-none"
                 style={{ fontSize: '9px' }}
               >
-                Past
+                Geçmiş
               </text>
             )}
           </g>
@@ -450,13 +450,13 @@ export function TimelineView({
           {saveStatus === 'saving' && (
             <div className="flex items-center gap-2 text-primary">
               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary"></div>
-              <span>Saving assignment...</span>
+              <span>Ödev kaydediliyor...</span>
             </div>
           )}
           {saveStatus === 'success' && (
             <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
               <span>✓</span>
-              <span>Assignment saved successfully</span>
+              <span>Ödev başarıyla kaydedildi</span>
             </div>
           )}
           {saveStatus === 'error' && saveError && (
@@ -471,27 +471,27 @@ export function TimelineView({
       {/* Controls */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-4 rounded-lg border bg-card p-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-medium">View:</span>
+          <span className="text-sm font-medium">Görünüm:</span>
           <Button
             onClick={() => onViewTypeChange?.('daily')}
             size="sm"
             variant={viewType === 'daily' ? 'default' : 'ghost'}
           >
-            Daily
+            Günlük
           </Button>
           <Button
             onClick={() => onViewTypeChange?.('weekly')}
             size="sm"
             variant={viewType === 'weekly' ? 'default' : 'ghost'}
           >
-            Weekly
+            Haftalık
           </Button>
           <Button
             onClick={() => onViewTypeChange?.('monthly')}
             size="sm"
             variant={viewType === 'monthly' ? 'default' : 'ghost'}
           >
-            Monthly
+            Aylık
           </Button>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -506,7 +506,7 @@ export function TimelineView({
             variant="outline"
             size="sm"
           >
-            Today
+            Bugün
           </Button>
           <Button
             onClick={handleZoomOut}
@@ -530,7 +530,7 @@ export function TimelineView({
             variant="outline"
             size="sm"
           >
-            Reset Zoom
+            Yakınlaştırmayı Sıfırla
           </Button>
         </div>
       </div>
@@ -569,7 +569,7 @@ export function TimelineView({
                     className="text-xs fill-slate-600 dark:fill-slate-400"
                     style={{ fontSize: '11px' }}
                   >
-                    {label.date.toLocaleDateString('en-US', {
+                    {label.date.toLocaleDateString('tr-TR', {
                       month: 'short',
                       day: 'numeric',
                     })}
@@ -648,8 +648,8 @@ export function TimelineView({
       {items.length === 0 && (
         <div className="flex items-center justify-center h-64 text-muted-foreground">
           <div className="text-center">
-            <p className="text-lg font-medium mb-2">No assignments found</p>
-            <p className="text-sm">Create assignments to see them on the timeline</p>
+            <p className="text-lg font-medium mb-2">Ödev bulunamadı</p>
+            <p className="text-sm">Zaman çizelgesinde görmek için ödev oluşturun</p>
           </div>
         </div>
       )}

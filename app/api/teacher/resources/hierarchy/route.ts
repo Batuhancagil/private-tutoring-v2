@@ -112,7 +112,7 @@ async function GETHandler(request: NextRequest, user: any) {
       request
     );
     return NextResponse.json(
-      { error: `Failed to fetch resource hierarchy: ${errorMessage}` },
+      { error: `Kaynak yapısı alınamadı: ${errorMessage}` },
       { status: 500 }
     );
   }

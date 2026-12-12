@@ -71,12 +71,12 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || 'Failed to fetch progress table');
+          throw new Error(result.error || 'İlerleme tablosu alınamadı');
         }
 
         setData(result.data || []);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load progress table');
+        setError(err instanceof Error ? err.message : 'İlerleme tablosu yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -127,7 +127,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading progress table...</div>
+          <div className="text-center py-8 text-muted-foreground">İlerleme tablosu yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -137,7 +137,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -155,14 +155,14 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Progress Table</CardTitle>
+        <CardTitle>İlerleme Tablosu</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Filters */}
         <div className="mb-4 flex flex-wrap gap-4 items-center">
           <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-foreground/80">
-              Lesson:
+              Ders:
             </label>
             <NativeSelect
               value={lessonFilter}
@@ -170,7 +170,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
               containerClassName="w-auto"
               className="h-9"
             >
-              <option value="all">All Lessons</option>
+              <option value="all">Tüm Dersler</option>
               {data.map((lesson) => (
                 <option key={lesson.lessonId} value={lesson.lessonId}>
                   {lesson.lessonName}
@@ -180,7 +180,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
           </div>
           <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-foreground/80">
-              Status:
+              Durum:
             </label>
             <NativeSelect
               value={statusFilter}
@@ -188,15 +188,15 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
               containerClassName="w-auto"
               className="h-9"
             >
-              <option value="all">All</option>
-              <option value="green">On Track</option>
-              <option value="yellow">Needs Attention</option>
-              <option value="red">Struggling</option>
+              <option value="all">Tümü</option>
+              <option value="green">Yolunda</option>
+              <option value="yellow">İlgi Gerekiyor</option>
+              <option value="red">Zorlanıyor</option>
             </NativeSelect>
           </div>
           <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-foreground/80">
-              Sort by:
+              Sırala:
             </label>
             <NativeSelect
               value={sortBy}
@@ -204,9 +204,9 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
               containerClassName="w-auto"
               className="h-9"
             >
-              <option value="lesson">Lesson</option>
-              <option value="topic">Topic</option>
-              <option value="accuracy">Accuracy</option>
+              <option value="lesson">Ders</option>
+              <option value="topic">Konu</option>
+              <option value="accuracy">Doğruluk</option>
             </NativeSelect>
           </div>
         </div>
@@ -217,25 +217,25 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
             <TableHeader>
               <TableRow>
                 <TableHead>
-                  Lesson
+                  Ders
                 </TableHead>
                 <TableHead>
-                  Topic
+                  Konu
                 </TableHead>
                 <TableHead>
-                  Status
+                  Durum
                 </TableHead>
                 <TableHead>
-                  Accuracy
+                  Doğruluk
                 </TableHead>
                 <TableHead>
-                  Questions
+                  Sorular
                 </TableHead>
                 <TableHead>
-                  Breakdown
+                  Dağılım
                 </TableHead>
                 <TableHead>
-                  Last Updated
+                  Son Güncelleme
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -243,7 +243,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
               {tableRows.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
-                    No progress data found
+                    İlerleme verisi bulunamadı
                   </TableCell>
                 </TableRow>
               ) : (
@@ -278,7 +278,7 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                         {row.accuracy !== null ? `${row.accuracy.toFixed(1)}%` : 'N/A'}
                       </TableCell>
                       <TableCell>
-                        {row.totalQuestions.toLocaleString()}
+                        {row.totalQuestions.toLocaleString('tr-TR')}
                       </TableCell>
                       <TableCell>
                         R:{row.rightCount} W:{row.wrongCount} E:{row.emptyCount}
@@ -286,8 +286,8 @@ export function ProgressTable({ studentId, threshold: thresholdProp }: ProgressT
                       </TableCell>
                       <TableCell>
                         {row.lastUpdated
-                          ? new Date(row.lastUpdated).toLocaleDateString()
-                          : 'Never'}
+                          ? new Date(row.lastUpdated).toLocaleDateString('tr-TR')
+                          : 'Hiç'}
                       </TableCell>
                     </TableRow>
                   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { format } from 'date-fns';
+import { tr } from 'date-fns/locale';
 import { UserRole } from '@prisma/client';
 
 interface MessageBubbleProps {
@@ -36,7 +37,7 @@ export function MessageBubble({ message, isOwnMessage }: MessageBubbleProps) {
         )}
         <div className="text-sm whitespace-pre-wrap">{message.content}</div>
         <div className={`text-xs mt-1 ${isOwnMessage ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
-          {format(new Date(message.createdAt), 'MMM dd, yyyy HH:mm')}
+          {format(new Date(message.createdAt), 'd MMM yyyy HH:mm', { locale: tr })}
         </div>
       </div>
     </div>

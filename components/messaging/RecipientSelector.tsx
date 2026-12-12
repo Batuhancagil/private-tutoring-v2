@@ -47,7 +47,7 @@ export function RecipientSelector({
           const parentsResult = await parentsResponse.json();
 
           if (!studentsResponse.ok) {
-            throw new Error(studentsResult.error || 'Failed to fetch students');
+            throw new Error(studentsResult.error || 'Öğrenciler alınamadı');
           }
 
           const studentRecipients = studentsResult.data.map((student: any) => ({
@@ -74,7 +74,7 @@ export function RecipientSelector({
           const result = await response.json();
 
           if (!response.ok) {
-            throw new Error(result.error || 'Failed to fetch current user');
+            throw new Error(result.error || 'Kullanıcı bilgisi alınamadı');
           }
 
           // Get teacher ID from student's teacherId
@@ -98,7 +98,7 @@ export function RecipientSelector({
           const result = await response.json();
 
           if (!response.ok) {
-            throw new Error(result.error || 'Failed to fetch teachers');
+            throw new Error(result.error || 'Öğretmenler alınamadı');
           }
 
           setRecipients(
@@ -110,7 +110,7 @@ export function RecipientSelector({
           );
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load recipients');
+        setError(err instanceof Error ? err.message : 'Alıcılar yüklenemedi');
         console.error('Failed to fetch recipients:', err);
       } finally {
         setLoading(false);
@@ -132,7 +132,7 @@ export function RecipientSelector({
   if (loading) {
     return (
       <div className="text-sm text-muted-foreground">
-        Loading recipients...
+        Alıcılar yükleniyor...
       </div>
     );
   }
@@ -140,7 +140,7 @@ export function RecipientSelector({
   if (error) {
     return (
       <div className="text-sm text-red-500 dark:text-red-400">
-        Error: {error}
+        Hata: {error}
       </div>
     );
   }
@@ -149,10 +149,10 @@ export function RecipientSelector({
     return (
       <div className="text-sm text-muted-foreground">
         {currentUserRole === 'TEACHER'
-          ? 'No students or parents available'
+          ? 'Uygun öğrenci veya veli yok'
           : currentUserRole === 'STUDENT'
-          ? 'No teacher assigned'
-          : 'No teacher assigned'}
+          ? 'Atanmış öğretmen yok'
+          : 'Atanmış öğretmen yok'}
       </div>
     );
   }
@@ -160,7 +160,7 @@ export function RecipientSelector({
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-foreground/80">
-        {currentUserRole === 'TEACHER' ? 'Select Recipient' : currentUserRole === 'PARENT' ? 'Teacher' : 'Teacher'}
+        {currentUserRole === 'TEACHER' ? 'Alıcı Seçin' : currentUserRole === 'PARENT' ? 'Öğretmen' : 'Öğretmen'}
       </label>
       {currentUserRole === 'TEACHER' ? (
         <NativeSelect
@@ -168,8 +168,8 @@ export function RecipientSelector({
           onChange={(e) => onSelectRecipient(e.target.value)}
           disabled={disabled}
         >
-          <option value="">Select a recipient...</option>
-          <optgroup label="Students">
+          <option value="">Bir alıcı seçin...</option>
+          <optgroup label="Öğrenciler">
             {recipients.filter((r) => r.role === 'STUDENT').map((recipient) => (
               <option key={recipient.id} value={recipient.id}>
                 {recipient.username}
@@ -177,7 +177,7 @@ export function RecipientSelector({
             ))}
           </optgroup>
           {recipients.filter((r) => r.role === 'PARENT').length > 0 && (
-            <optgroup label="Parents">
+            <optgroup label="Veliler">
               {recipients.filter((r) => r.role === 'PARENT').map((recipient) => (
                 <option key={recipient.id} value={recipient.id}>
                   {recipient.username}{recipient.studentName ? ` (${recipient.studentName})` : ''}
@@ -192,7 +192,7 @@ export function RecipientSelector({
           onChange={(e) => onSelectRecipient(e.target.value)}
           disabled={disabled}
         >
-          <option value="">Select a teacher...</option>
+          <option value="">Bir öğretmen seçin...</option>
           {recipients.map((recipient) => (
             <option key={recipient.id} value={recipient.id}>
               {recipient.username}
@@ -201,7 +201,7 @@ export function RecipientSelector({
         </NativeSelect>
       ) : (
         <div className="flex h-10 items-center rounded-lg border bg-muted/50 px-3 text-sm text-foreground">
-          {recipients.length === 1 ? recipients[0].username : 'No teacher assigned'}
+          {recipients.length === 1 ? recipients[0].username : 'Atanmış öğretmen yok'}
         </div>
       )}
     </div>

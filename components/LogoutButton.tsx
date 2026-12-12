@@ -30,10 +30,10 @@ export function LogoutButton() {
       size="icon"
       onClick={handleLogout}
       disabled={loading}
-      title="Log out"
+      title="Çıkış yap"
       className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
     >
-      <span className="sr-only">{loading ? 'Logging out…' : 'Log out'}</span>
+      <span className="sr-only">{loading ? 'Çıkış yapılıyor…' : 'Çıkış yap'}</span>
       <LogOut aria-hidden="true" />
     </Button>
   );

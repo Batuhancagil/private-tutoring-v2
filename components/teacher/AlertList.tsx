@@ -59,13 +59,13 @@ export function AlertList({ studentId }: AlertListProps) {
 
         if (!response.ok) {
           const data = await response.json();
-          throw new Error(data.error || 'Failed to fetch alerts');
+          throw new Error(data.error || 'Uyarılar alınamadı');
         }
 
         const result = await response.json();
         setAlerts(result.data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load alerts');
+        setError(err instanceof Error ? err.message : 'Uyarılar yüklenemedi');
       } finally {
         setLoading(false);
       }
@@ -82,7 +82,7 @@ export function AlertList({ studentId }: AlertListProps) {
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to resolve alert');
+        throw new Error(data.error || 'Uyarı çözüldü olarak işaretlenemedi');
       }
 
       // Remove resolved alert from list if showing unresolved only
@@ -99,7 +99,7 @@ export function AlertList({ studentId }: AlertListProps) {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to resolve alert');
+      setError(err instanceof Error ? err.message : 'Uyarı çözüldü olarak işaretlenemedi');
     }
   }
 
@@ -107,7 +107,7 @@ export function AlertList({ studentId }: AlertListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-muted-foreground">Loading alerts...</div>
+          <div className="text-center py-8 text-muted-foreground">Uyarılar yükleniyor...</div>
         </CardContent>
       </Card>
     );
@@ -117,7 +117,7 @@ export function AlertList({ studentId }: AlertListProps) {
     return (
       <Card>
         <CardContent>
-          <div className="text-center py-8 text-red-500">Error: {error}</div>
+          <div className="text-center py-8 text-red-500">Hata: {error}</div>
         </CardContent>
       </Card>
     );
@@ -127,13 +127,13 @@ export function AlertList({ studentId }: AlertListProps) {
     <Card>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle>Low Accuracy Alerts</CardTitle>
+          <CardTitle>Düşük Doğruluk Uyarıları</CardTitle>
           <Button
             onClick={() => setShowResolved(!showResolved)}
             variant="outline"
             size="sm"
           >
-            {showResolved ? 'Show Unresolved' : 'Show Resolved'}
+            {showResolved ? 'Çözülmeyenleri Göster' : 'Çözülenleri Göster'}
           </Button>
         </div>
       </CardHeader>
@@ -141,8 +141,8 @@ export function AlertList({ studentId }: AlertListProps) {
         {alerts.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             {showResolved
-              ? 'No resolved alerts'
-              : 'No active alerts - all students are on track!'}
+              ? 'Çözülmüş uyarı yok'
+              : 'Aktif uyarı yok, tüm öğrenciler yolunda!'}
           </div>
         ) : (
           <div className="space-y-4">
@@ -166,21 +166,21 @@ export function AlertList({ studentId }: AlertListProps) {
                     </div>
                     {alert.topic && (
                       <p className="text-sm text-muted-foreground">
-                        Topic: {alert.topic.name}
+                        Konu: {alert.topic.name}
                       </p>
                     )}
                     {alert.lesson && !alert.topic && (
                       <p className="text-sm text-muted-foreground">
-                        Lesson: {alert.lesson.name}
+                        Ders: {alert.lesson.name}
                       </p>
                     )}
                     <p className="text-sm text-muted-foreground mt-1">
-                      Accuracy: {alert.accuracy.toFixed(1)}% (Threshold: {alert.threshold}%)
+                      Doğruluk: {alert.accuracy.toFixed(1)}% (Eşik: {alert.threshold}%)
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
                       {alert.resolved
-                        ? `Resolved: ${new Date(alert.resolvedAt!).toLocaleString()}`
-                        : `Created: ${new Date(alert.createdAt).toLocaleString()}`}
+                        ? `Resolved: ${new Date(alert.resolvedAt!).toLocaleString('tr-TR')}`
+                        : `Oluşturulma: ${new Date(alert.createdAt).toLocaleString('tr-TR')}`}
                     </p>
                   </div>
                   {!alert.resolved && (
@@ -189,7 +189,7 @@ export function AlertList({ studentId }: AlertListProps) {
                       variant="outline"
                       size="sm"
                     >
-                      Resolve
+                      Çözüldü
                     </Button>
                   )}
                 </div>
